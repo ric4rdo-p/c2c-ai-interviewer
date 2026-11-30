@@ -1,0 +1,32 @@
+{
+  "_note": "PLACEHOLDER bank for the skeleton. Replace with the question bank Zachary approves.",
+  "categories": {
+    "behavioral": [
+      {"id": "b1", "text": "Tell me a little about yourself.", "category": "behavioral", "difficulty": "E"},
+      {"id": "b2", "text": "Tell me about a time you were stuck on a bug or problem. What did you do?", "category": "behavioral", "difficulty": "E"},
+      {"id": "b3", "text": "Describe a disagreement with a teammate. How did you handle it?", "category": "behavioral", "difficulty": "M"},
+      {"id": "b4", "text": "Tell me about a time you had to learn something quickly. How did you approach it?", "category": "behavioral", "difficulty": "M"}
+    ],
+    "technical": [
+      {"id": "t1", "text": "What is a function, and why do we use them?", "category": "technical", "difficulty": "E"},
+      {"id": "t2", "text": "How would you find duplicate values in a list? Can you think of more than one approach?", "category": "technical", "difficulty": "M"},
+      {"id": "t3", "text": "What's the difference between a stack and a queue? Give a real-world example of each.", "category": "technical", "difficulty": "M"},
+      {"id": "t4", "text": "What does Big-O notation describe? Why does it matter?", "category": "technical", "difficulty": "M"}
+    ],
+    "front_end": [
+      {"id": "f1", "text": "What do HTML, CSS, and JavaScript each do on a web page?", "category": "front_end", "difficulty": "E"},
+      {"id": "f2", "text": "What is the DOM? How does JavaScript interact with it?", "category": "front_end", "difficulty": "M"},
+      {"id": "f3", "text": "What's the difference between Flexbox and Grid? When would you use each?", "category": "front_end", "difficulty": "M"}
+    ],
+    "back_end": [
+      {"id": "k1", "text": "What's the difference between GET, POST, PUT, and DELETE requests?", "category": "back_end", "difficulty": "E"},
+      {"id": "k2", "text": "Why should you never store a password in plain text? What should you do instead?", "category": "back_end", "difficulty": "M"},
+      {"id": "k3", "text": "What does a database do? What's the difference between SQL and NoSQL?", "category": "back_end", "difficulty": "M"}
+    ],
+    "ml": [
+      {"id": "m1", "text": "What is machine learning, and how is it different from traditional programming?", "category": "ml", "difficulty": "E"},
+      {"id": "m2", "text": "What are training data and test data? Why do we split them?", "category": "ml", "difficulty": "M"},
+      {"id": "m3", "text": "What is overfitting? How can you tell it's happening, and how might you reduce it?", "category": "ml", "difficulty": "M"}
+    ]
+  }
+}

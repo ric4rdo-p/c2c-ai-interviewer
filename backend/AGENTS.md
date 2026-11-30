@@ -65,7 +65,16 @@ backend/
 
 ## Commands
 
-None are set up yet. The plan is uv for dependencies, plus Ruff and pytest. Add the exact commands here once they're set up.
+Run these from `backend/`.
+
+- Install: `uv sync --locked`
+- Set up or update the database: `uv run alembic upgrade head`
+- Run the server: `uv run uvicorn app.main:create_app --factory --reload`
+- Demo a fake interview: `uv run python -m scripts.demo_interview`
+- Test: `uv run pytest`
+- Lint: `uv run ruff check .`
+- Format: `uv run ruff format .`
+- New migration: `uv run alembic revision --autogenerate -m "<summary>"`
 
 ## What CI expects
 
