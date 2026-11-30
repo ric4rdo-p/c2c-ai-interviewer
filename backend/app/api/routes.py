@@ -14,6 +14,7 @@ from app.api.schemas import (
     StartResponse,
     current_item,
 )
+from app.interview.cost import session_cost
 from app.interview.service import ActionNotAllowed, InterviewService, NoQuestions, SessionNotFound
 from app.interview.state import InvalidTransition
 from app.storage.records import State
@@ -50,6 +51,8 @@ def build_router(service: InterviewService) -> APIRouter:
             started_at=session.started_at,
             updated_at=session.updated_at,
             current=current_item(session),
+            llm_calls=len(session.llm_calls),
+            cost_usd=session_cost(session),
         )
 
     @router.post("/sessions/{session_id}/answers", response_model=AnswerResponse)

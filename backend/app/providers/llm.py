@@ -1,7 +1,7 @@
 """LLM adapter. It accepts only RedactedText, and only text verified as clean.
 
-STUB: StubLLM returns a fixed string at zero cost. The real model adapter and price table
-come with the LLM and cost-per-session tasks.
+STUB: StubLLM returns a fixed string. The real model adapter comes with the LLM task.
+Providers report token counts only; app/interview/cost.py prices them.
 """
 
 from dataclasses import dataclass
@@ -20,7 +20,6 @@ class LLMResult:
     model: str
     input_tokens: int
     output_tokens: int
-    cost_usd: float
 
 
 class LLMProvider(Protocol):
@@ -43,5 +42,4 @@ class StubLLM:
             model="stub-model",
             input_tokens=_estimate_tokens(prompt.text),
             output_tokens=_estimate_tokens(output),
-            cost_usd=0.0,
         )

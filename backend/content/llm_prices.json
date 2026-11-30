@@ -1,0 +1,7 @@
+{
+  "note": "USD per 1 million tokens. GPT-6 Luna list prices as reported on 2026-11-30; check OpenAI's pricing page before relying on them. Every model the app calls needs an entry, or the call fails rather than logging a cost of zero.",
+  "per_million_tokens": {
+    "gpt-6-luna": {"input": 0.10, "output": 0.50},
+    "stub-model": {"input": 0.0, "output": 0.0}
+  }
+}

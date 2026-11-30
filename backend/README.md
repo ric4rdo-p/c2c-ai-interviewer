@@ -47,6 +47,14 @@ Each plug-in point has a fixed signature. Replace the body and the API keeps wor
 - **Tests** run on 180 fake resumes with answer keys in `tests/privacy/fixtures/` plus fake interview answers. Every PII item must be caught. Any change to `app/privacy/` must keep them all passing and add a case for the change.
 - The first call loads the model, which takes a few seconds. After that, a resume takes about 20 to 30 ms.
 
+## Cost per session
+
+Every LLM call is priced from `content/llm_prices.json` (USD per million tokens; GPT-6 Luna is $0.10 in, $0.50 out as of 2026-11-30) and logged against the session ID with its token counts. Text is never logged.
+
+- After each LLM call, call `service.record_llm_call(session, result, purpose)` inside the service step that made it, so the cost is saved with the session.
+- A model with no entry in the price table raises `UnknownModel` instead of logging a cost of zero.
+- `GET /sessions/{id}` returns `llm_calls` and `cost_usd` so far, and the total is logged when a session completes or expires.
+
 ## Rules built in
 
 - `redact()` runs on every answer before anything else sees it. The LLM provider accepts only `RedactedText` with status `ok`.

@@ -44,6 +44,8 @@ class SessionView(BaseModel):
     started_at: datetime
     updated_at: datetime
     current: NextItem | None = None
+    llm_calls: int = 0
+    cost_usd: float = 0.0  # total spent on LLM calls so far
 
 
 class EndResponse(BaseModel):

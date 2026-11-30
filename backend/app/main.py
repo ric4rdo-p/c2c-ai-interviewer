@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import add_error_handlers, build_router
 from app.core.settings import Settings
+from app.interview.cost import load_prices
 from app.interview.questions import load_bank
 from app.interview.service import InterviewService
 from app.storage.repository import SessionRepository
@@ -21,6 +22,7 @@ def create_app(
     service = InterviewService(
         repository,
         load_bank(settings.questions_path),
+        load_prices(settings.prices_path),
         settings,
         clock or (lambda: datetime.now(UTC)),
     )

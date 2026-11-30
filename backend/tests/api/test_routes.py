@@ -1,5 +1,6 @@
 import app.interview.service as service
 from app.privacy.redaction import RedactedText
+from app.storage.records import LLMCall
 
 
 def start(client, track="back_end", student="stu-1"):
@@ -118,3 +119,23 @@ def test_cors_allows_only_configured_origin(make_client):
     other = client.get("/sessions/nope", headers={"Origin": "https://other.example"})
     assert allowed.headers["access-control-allow-origin"] == "https://front.example"
     assert "access-control-allow-origin" not in other.headers
+
+
+def test_session_view_shows_llm_cost(client):
+    sid = start(client)["session_id"]
+    assert client.get(f"/sessions/{sid}").json()["cost_usd"] == 0
+    repository = client.app.state.repository
+    session = repository.get(sid)
+    session.llm_calls.append(
+        LLMCall(
+            purpose="analyze",
+            model="gpt-6-luna",
+            input_tokens=2000,
+            output_tokens=500,
+            cost_usd=0.00045,
+            at=session.started_at,
+        )
+    )
+    repository.save(session)
+    view = client.get(f"/sessions/{sid}").json()
+    assert view["llm_calls"] == 1 and view["cost_usd"] == 0.00045

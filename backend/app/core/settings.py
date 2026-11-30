@@ -13,6 +13,7 @@ class Settings(BaseSettings):
 
     database_url: str = "sqlite:///interviews.db"
     questions_path: Path = BACKEND_DIR / "content" / "questions.json"
+    prices_path: Path = BACKEND_DIR / "content" / "llm_prices.json"
     frontend_origin: str | None = None  # the only origin CORS allows; unset allows none
     max_turns: int = Field(default=12, ge=1, le=12)  # answers per session, follow-ups included
     max_follow_ups: int = Field(default=1, ge=0, le=2)  # per question

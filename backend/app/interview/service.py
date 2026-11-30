@@ -8,11 +8,13 @@ from datetime import datetime
 from app.core.settings import Settings
 from app.feedback.quote_check import verify_quotes
 from app.feedback.scoring import score
+from app.interview.cost import Prices, record_llm_call, session_cost
 from app.interview.questions import Bank, pick_question
 from app.interview.rules import analyze_answer, next_move
 from app.interview.state import transition
 from app.privacy.redaction import redact
-from app.storage.records import Session, State, Track, Turn
+from app.providers.llm import LLMResult
+from app.storage.records import LLMCall, Session, State, Track, Turn
 from app.storage.repository import SessionRepository
 
 log = logging.getLogger("ai_interviewer")
@@ -35,11 +37,13 @@ class InterviewService:
         self,
         repository: SessionRepository,
         bank: Bank,
+        prices: Prices,
         settings: Settings,
         clock: Callable[[], datetime],
     ):
         self._repository = repository
         self._bank = bank
+        self._prices = prices
         self._settings = settings
         self._now = clock
 
@@ -113,11 +117,24 @@ class InterviewService:
             raise ActionNotAllowed(f"feedback not ready: session is {session.state.value}")
         return session
 
+    def record_llm_call(self, session: Session, result: LLMResult, purpose: str) -> LLMCall:
+        """Call after every LLM call made for this session, so its cost is counted."""
+        return record_llm_call(
+            session, result, purpose=purpose, at=self._now(), prices=self._prices
+        )
+
     def _move(self, session: Session, new: State) -> None:
         """Change state through the state machine. Logs ids and states only, never text."""
         old = session.state
         session.state = transition(old, new)
         log.info("session %s: %s -> %s", session.session_id, old.value, new.value)
+        if new in (State.COMPLETE, State.EXPIRED):
+            log.info(
+                "session %s cost: %d llm calls, $%.6f",
+                session.session_id,
+                len(session.llm_calls),
+                session_cost(session),
+            )
 
     def _save(self, session: Session) -> None:
         session.updated_at = self._now()
