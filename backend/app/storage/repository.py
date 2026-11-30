@@ -2,12 +2,12 @@
 
 import threading
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session as DbSession
 from sqlalchemy.pool import StaticPool
 
-from app.storage.records import Session
-from app.storage.tables import Base, SessionRow
+from app.storage.records import Feedback, LLMCall, Session, State, Turn
+from app.storage.tables import Base, LLMCallRow, SessionRow, TurnRow
 
 
 class SessionRepository:
@@ -28,22 +28,37 @@ class SessionRepository:
 
     def create(self, session: Session) -> None:
         with self._lock, DbSession(self._engine) as db, db.begin():
-            db.add(_to_row(session))
+            db.add(_session_row(session))
+            db.flush()  # the session row must exist before rows that point to it
+            db.add_all(_turn_rows(session) + _call_rows(session))
 
     def get(self, session_id: str) -> Session | None:
         with self._lock, DbSession(self._engine) as db:
             row = db.get(SessionRow, session_id)
-            return Session.model_validate_json(row.data) if row else None
+            if row is None:
+                return None
+            turns = db.scalars(
+                select(TurnRow).where(TurnRow.session_id == session_id).order_by(TurnRow.turn_index)
+            )
+            calls = db.scalars(
+                select(LLMCallRow)
+                .where(LLMCallRow.session_id == session_id)
+                .order_by(LLMCallRow.call_index)
+            )
+            return _to_session(row, list(turns), list(calls))
 
     def save(self, session: Session) -> None:
+        """Update the session and upsert its turns and calls. Turns and calls are never removed."""
         with self._lock, DbSession(self._engine) as db, db.begin():
-            db.merge(_to_row(session))
+            db.merge(_session_row(session))
+            for row in _turn_rows(session) + _call_rows(session):
+                db.merge(row)
 
     def close(self) -> None:
         self._engine.dispose()
 
 
-def _to_row(session: Session) -> SessionRow:
+def _session_row(session: Session) -> SessionRow:
     return SessionRow(
         session_id=session.session_id,
         student_id=session.student_id,
@@ -51,5 +66,73 @@ def _to_row(session: Session) -> SessionRow:
         state=session.state.value,
         started_at=session.started_at,
         updated_at=session.updated_at,
-        data=session.model_dump_json(),
+        turn_count=session.turn_count,
+        feedback=session.feedback.model_dump(mode="json") if session.feedback else None,
+    )
+
+
+def _turn_rows(session: Session) -> list[TurnRow]:
+    return [
+        TurnRow(
+            session_id=session.session_id,
+            turn_index=i,
+            kind=turn.kind,
+            question_id=turn.question_id,
+            question_text=turn.text,
+            answer_text=turn.answer,
+            asked_at=turn.asked_at,
+            answered_at=turn.answered_at,
+        )
+        for i, turn in enumerate(session.turns)
+    ]
+
+
+def _call_rows(session: Session) -> list[LLMCallRow]:
+    return [
+        LLMCallRow(
+            session_id=session.session_id,
+            call_index=i,
+            purpose=call.purpose,
+            model=call.model,
+            input_tokens=call.input_tokens,
+            output_tokens=call.output_tokens,
+            cost_usd=call.cost_usd,
+            created_at=call.at,
+        )
+        for i, call in enumerate(session.llm_calls)
+    ]
+
+
+def _to_session(row: SessionRow, turns: list[TurnRow], calls: list[LLMCallRow]) -> Session:
+    return Session(
+        session_id=row.session_id,
+        student_id=row.student_id,
+        track=row.track,
+        state=State(row.state),
+        started_at=row.started_at,
+        updated_at=row.updated_at,
+        turn_count=row.turn_count,
+        feedback=Feedback.model_validate(row.feedback) if row.feedback else None,
+        turns=[
+            Turn(
+                kind=t.kind,
+                question_id=t.question_id,
+                text=t.question_text,
+                asked_at=t.asked_at,
+                answer=t.answer_text,
+                answered_at=t.answered_at,
+            )
+            for t in turns
+        ],
+        llm_calls=[
+            LLMCall(
+                purpose=c.purpose,
+                model=c.model,
+                input_tokens=c.input_tokens,
+                output_tokens=c.output_tokens,
+                cost_usd=c.cost_usd,
+                at=c.created_at,
+            )
+            for c in calls
+        ],
     )

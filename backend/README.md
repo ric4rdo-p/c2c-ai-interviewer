@@ -61,7 +61,7 @@ Every LLM call is priced from `content/llm_prices.json` (USD per million tokens;
 - Feedback quotes that are not word for word in the transcript are removed before storing.
 - Logs contain session IDs and state changes only. The session view does not echo the student ID.
 - Caps are enforced by settings validation: at most 12 answers per session and 2 follow-ups per question (default 1).
-- Only `app/storage/` touches the database.
+- Only `app/storage/` touches the database. It has three tables: `sessions` (one row per interview, feedback as JSON), `turns` (one row per question and its redacted answer, keyed by session and turn number, indexed by `question_id`) and `llm_calls` (one row per LLM call with tokens and cost). Times are stored in UTC.
 
 ## Not built yet
 
