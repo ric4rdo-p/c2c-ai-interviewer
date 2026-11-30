@@ -1,0 +1,19 @@
+Joe Wallace
+Education
+ Westlake High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Computer Science A, AP Calculus AB
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with C++, Python. Worked with teammate
+Laura on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with CSS, Pandas.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with C++, Python.
+Skills
+ React, JavaScript, Python, CSS, C++, Pandas
+Activities
+ National Honor Society, member
+ Math Team, officer
+Reference
+ Dr. Sawyer, Computer Science teacher at Westlake High School
+Contact
+joe_wallace@icloud.com - 512.858.7005 - 9760 Bluebonnet Ln, Austin, TX - linkedin.com/in/joe-wallace-159

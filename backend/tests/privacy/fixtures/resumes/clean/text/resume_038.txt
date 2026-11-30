@@ -1,0 +1,25 @@
+Grace Cook
+gracecook@outlook.com
+(512) 341-1698
+864 Bluebonnet Ln, Austin, TX
+linkedin.com/in/grace-cook-704
+github.com/grace-cook
+Education
+Pflugerville High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Computer Science A, Data Structures, Intro to
+Cybersecurity
+Projects
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with Git, Node.js. Worked with teammate Bryan on the interface.
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+Git, Flask.
+Atlas Campus Map: interactive map of building locations. Built with
+Pandas, Node.js.
+Skills
+Node.js, Java, Flask, Pandas, HTML, Git
+Activities
+Coding Club, member
+Robotics Club, officer
+Reference
+Mrs. Jones, Computer Science teacher at Pflugerville High School

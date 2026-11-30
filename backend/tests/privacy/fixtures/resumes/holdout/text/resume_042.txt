@@ -1,0 +1,25 @@
+Julia Cline
+julia.cline@icloud.com
+737-453-5487
+1853 Mesa Trail, Austin, TX
+linkedin.com/in/julia-cline-101
+github.com/julia-cline
+Education
+Westlake High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Calculus AB, Data Structures, Intro to
+Cybersecurity
+Projects
+Orion Study Planner: schedules study blocks around deadlines. Built with
+HTML, JavaScript. Worked with teammate Jesse on the interface.
+Atlas Campus Map: interactive map of building locations. Built with
+Python, Flask.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with
+JavaScript, Python.
+Skills
+C++, Python, Flask, JavaScript, HTML, CSS
+Activities
+Math Team, member
+National Honor Society, officer
+Reference
+Mr. Valencia, Computer Science teacher at Westlake High School

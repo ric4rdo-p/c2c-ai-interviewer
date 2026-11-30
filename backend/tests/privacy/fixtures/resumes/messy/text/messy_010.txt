@@ -1,0 +1,30 @@
+June Marsh | junemarsh28 [at] outlook [dot] com | 512 - 337 - 9152
+ JUNE MARSH
+junemarsh28 [at] outlook [dot] com
+@junemarsh.codes
+junemarsh.dev
+5590 Cedar Ct, #305, Austin, TX 78704
+512 - 337 - 9152
+EDUCATION
+ Round Rock High School (Round Rock HS), Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, Intro to Cybersecurity, AP Computer Science A
+PROJECTS
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Flask, SQL. Paired with Mateo on the
+backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Spring Boot, Flask.
+ Everest Fitness Log: logs workouts and graphs progress. Built with SQL, Rust.
+ Atlas Campus Map: interactive map of building locations. Built with Swift, Flask.
+Skills
+ Spring Boot, Rust, Python, SQL, Gatsby, Swift, Pandas, Flask, Node.js
+Personal
+ DOB: 04/27/2008
+ Student ID: 397509
+ Guardian: Maria Marsh, 512 - 337 - 9152
+Activities
+ Coding Club, member
+ Coding Club, officer
+ Coding Club, member
+ Coding Club, officer
+ Coding Club, member
+ Coding Club, officer

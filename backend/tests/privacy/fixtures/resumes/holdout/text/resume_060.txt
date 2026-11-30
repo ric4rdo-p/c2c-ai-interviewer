@@ -1,0 +1,18 @@
+Summer Smith
+5291 Barton Springs Rd, Austin, TX | +1 512 275 7732 | summer_smith@icloud.com | github.com/ssmith
+Education
+ McCallum High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, AP Computer Science A, Data Structures
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Python, React. Worked with teammate Mark on
+the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Pandas, React.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with CSS, Python.
+Skills
+ CSS, React, HTML, Python, Pandas, Java
+Activities
+ Math Team, member
+ Robotics Club, officer
+Reference
+ Dr. Snyder, Computer Science teacher at McCallum High School

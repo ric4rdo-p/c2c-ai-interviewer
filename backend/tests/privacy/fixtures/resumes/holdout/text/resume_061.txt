@@ -1,0 +1,21 @@
+Hunter Rogers
+Email: hunterrogers38@icloud.com
+Phone: 737-573-7970
+Address: 1767 Riverside Ave, Austin, TX
+LinkedIn: linkedin.com/in/hunter-rogers-871
+Education
+ Lanier High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with HTML, CSS. Worked with
+teammate Jessica on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with React, HTML.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with SQL, HTML.
+Skills
+ HTML, React, CSS, SQL, JavaScript, Git
+Activities
+ Coding Club, member
+ Math Team, officer
+Reference
+ Mr. Hudson, Computer Science teacher at Lanier High School

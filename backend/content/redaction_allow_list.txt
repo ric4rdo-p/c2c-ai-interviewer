@@ -1,0 +1,145 @@
+# Tech terms that PII redaction must never treat as a name or place.
+# spaCy's name detector sometimes tags words like "Docker" or "asyncio" as a person or location.
+# One term per line, matched without regard to case. Lines starting with # are ignored.
+#
+# Leave out terms that are also common first names or surnames (Julia, Ruby, Ada, Swift,
+# Gatsby, Kafka, Perl, Lua): a student or teammate with that name would then go unredacted. Over-redacting
+# those languages is the safer mistake.
+
+# Languages
+Python
+Java
+JavaScript
+TypeScript
+HTML
+CSS
+SQL
+NoSQL
+C
+C++
+C#
+Go
+Golang
+Rust
+Kotlin
+PHP
+MATLAB
+R
+Scala
+Bash
+Dart
+Haskell
+Assembly
+Verilog
+Solidity
+
+# Frameworks and libraries
+React
+React Native
+Angular
+Vue
+Vue.js
+Svelte
+Next.js
+Node.js
+Express
+Express.js
+Flask
+Django
+FastAPI
+Spring
+Spring Boot
+Flutter
+jQuery
+Bootstrap
+Tailwind
+Tailwind CSS
+Redux
+Pandas
+NumPy
+SciPy
+Matplotlib
+Seaborn
+scikit-learn
+TensorFlow
+PyTorch
+Keras
+OpenCV
+Hugging Face
+LangChain
+SQLAlchemy
+Pydantic
+asyncio
+pytest
+JUnit
+Jest
+Selenium
+Three.js
+D3.js
+Socket.IO
+
+# Tools and platforms
+Git
+GitHub
+GitHub Actions
+GitLab
+Docker
+Kubernetes
+AWS
+Azure
+GCP
+Google Cloud
+Firebase
+Heroku
+Vercel
+Netlify
+Linux
+Ubuntu
+Unix
+macOS
+Windows
+Android
+iOS
+Xcode
+Jupyter
+Jupyter Notebook
+Colab
+VS Code
+Figma
+Postman
+Jira
+Notion
+Slack
+Unity
+Unreal Engine
+Arduino
+Raspberry Pi
+Tableau
+Excel
+Power BI
+Kaggle
+Replit
+Scratch
+npm
+pip
+Vite
+Webpack
+Nginx
+Redis
+GraphQL
+REST
+JSON
+YAML
+API
+APIs
+CI/CD
+
+# Databases
+MySQL
+PostgreSQL
+Postgres
+SQLite
+MongoDB
+Supabase
+DynamoDB
+Snowflake

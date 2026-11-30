@@ -1,0 +1,29 @@
+Mei-Ling Fields | meilingfields4@yahoo.com | 512 560 3840
+ Mei-Ling Fields
+2745 Riverside Ave, Austin, TX 78745
+meilingfields.dev
+@meilingfields.codes
+meilingfields4@yahoo.com
+512 560 3840
+Education
+ Crockett High School (Crockett HS), Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, AP Computer Science A, Data Structures
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Julia, Python. Paired with Lin on the backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Gatsby, Flask.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Julia, Flask.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Ada, Pandas.
+Skills
+ Unity, React, Pandas, Julia, Ada, CSS, Python, Gatsby, Flask
+Personal
+ DOB: 04/17/2010
+ Student ID: 399849
+ Guardian: Chen Fields, 512 560 3840
+Activities
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer

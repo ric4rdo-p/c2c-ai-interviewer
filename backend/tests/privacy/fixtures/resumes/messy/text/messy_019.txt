@@ -1,0 +1,30 @@
+Saanvi Venkataraman | saanvivenkataraman59 [at] gmail [dot] com | 737 728 9168
+ Saanvi Venkataraman
+saanvivenkataraman59 [at] gmail [dot] com
+saanvivenkataraman.dev
+@saanvivenkataraman.codes
+737 728 9168
+6847 Lamar Blvd, Austin, TX 78759
+Education
+ Anderson H.S., Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, Data Structures, AP Calculus AB
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, SQL. Paired with Lin on the
+backend.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Ruby, SQL.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with SQL, Django.
+ Atlas Campus Map: interactive map of building locations. Built with Django, Jupyter.
+Skills
+ Git, SQL, Swift, Ada, Ruby, Jupyter, Spring Boot, Django, Pandas
+Personal
+ DOB: 10/26/2008
+ Student ID: 531377
+ Guardian: David Venkataraman, 737 728 9168
+Activities
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer

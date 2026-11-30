@@ -1,0 +1,30 @@
+Summer Tran | summertran63 [at] outlook [dot] com | 1-737-546-2208
+ Summer Tran
+8230 Sunset Way, Apt 4B, Austin, TX 78660
+summertran.dev
+@summertran.codes
+1-737-546-2208
+summertran63 [at] outlook [dot] com
+Education
+ McCallum High School (McCallum HS), Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Django, JavaScript. Paired with Hannah on
+the backend.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Java, Flask.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Rust, Java.
+ Orion Study Planner: schedules study blocks around deadlines. Built with CSS, HTML.
+Skills
+ Django, SQL, CSS, Spring Boot, Java, Flask, JavaScript, Rust, HTML
+Personal
+ DOB: 01/16/2009
+ Student ID: 895601
+ Guardian: David Tran, 1-737-546-2208
+Activities
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer

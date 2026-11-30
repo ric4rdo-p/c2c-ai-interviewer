@@ -1,0 +1,19 @@
+Grace Becker
+Education
+ Lanier High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Data Structures, Intro to Cybersecurity
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Git, SQL. Worked with teammate
+Ronald on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Java, Python.
+ Atlas Campus Map: interactive map of building locations. Built with Git, HTML.
+Skills
+ JavaScript, Python, Git, HTML, Java, SQL
+Activities
+ Coding Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Edwards, Computer Science teacher at Lanier High School
+Contact
+grace_becker@gmail.com - (737) 285-4643 - 4432 Bluebonnet Ln, Austin, TX - linkedin.com/in/grace-becker-111

@@ -1,0 +1,20 @@
+Lynn Mitchell
+Education
+ Lanier High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with Git, HTML. Worked with teammate
+Paul on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with React, Python.
+ Everest Fitness Log: logs workouts and graphs progress. Built with React, JavaScript.
+Skills
+ React, HTML, JavaScript, Git, SQL, Python
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Barnett, Computer Science teacher at Lanier High School
+Contact
+lynn.mitchell@student.austinisd.org - (512) 625-1849 - 3116 Pecan St, Austin, TX -
+linkedin.com/in/lynn-mitchell-829

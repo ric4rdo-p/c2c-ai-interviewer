@@ -1,0 +1,18 @@
+David Parker
+8592 Cedar Ct, Austin, TX | 512.769.2011 | david.parker20@outlook.com | github.com/davidparker
+Education
+ Akins High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with SQL, Pandas. Worked with
+teammate Lisa on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with SQL, Pandas.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Python, Java.
+Skills
+ CSS, Python, Java, Git, SQL, Pandas
+Activities
+ Math Team, member
+ Math Team, officer
+Reference
+ Mr. White, Computer Science teacher at Akins High School

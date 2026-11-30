@@ -1,0 +1,30 @@
+José Hill | joshill47@gmail.com | 512.390.9384 ext. 2
+ José Hill
+@joshill.codes
+512.390.9384 ext. 2
+5873 Oak Hollow Dr, Unit 12, Austin, TX 78704
+joshill47@gmail.com
+joshill.dev
+Education
+ Anderson High School (Anderson HS), Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, AP Computer Science A, Data Structures
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Java, React. Paired with Carlos on
+the backend.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Jupyter, Java.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Julia, Ruby.
+ Nova Weather App: shows a five day forecast from a public API. Built with Julia, Flask.
+Skills
+ Julia, Git, Jupyter, Flask, Ruby, Rust, Unity, Java, React
+Personal
+ DOB: 10/16/2009
+ Student ID: 813825
+ Guardian: Chen Hill, 512.390.9384 ext. 2
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer

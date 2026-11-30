@@ -1,0 +1,21 @@
+Matthew Brown
+Email: matthew.brown@icloud.com
+Phone: 737-433-3594
+Address: 5873 Congress Ave, Austin, TX
+LinkedIn: linkedin.com/in/matthew-brown-447
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, AP Computer Science A, AP Calculus AB
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with HTML, Flask. Worked with teammate
+Matthew on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with HTML, React.
+ Nova Weather App: shows a five day forecast from a public API. Built with Flask, CSS.
+Skills
+ Node.js, CSS, React, HTML, SQL, Flask
+Activities
+ Robotics Club, member
+ Math Team, officer
+Reference
+ Dr. Weber, Computer Science teacher at Pflugerville High School

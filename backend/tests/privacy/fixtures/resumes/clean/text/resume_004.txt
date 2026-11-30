@@ -1,0 +1,18 @@
+Roger Hill
+6057 Sunset Way, Austin, TX | (512) 200-3478 | roger.hill@outlook.com | github.com/roger27
+Education
+ Westlake High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Node.js, C++. Worked with teammate
+Margaret on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with CSS, React.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with CSS, C++.
+Skills
+ CSS, React, C++, Node.js, SQL, Python
+Activities
+ National Honor Society, member
+ Math Team, officer
+Reference
+ Ms. Martinez, Computer Science teacher at Westlake High School

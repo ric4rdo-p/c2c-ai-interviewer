@@ -1,0 +1,30 @@
+Fatima Okafor | fatimaokafor38 [at] yahoo [dot] com | 512 772 7372
+ FATIMA OKAFOR
+7595 Mesa Trail, Apt 4B, Austin, TX 78745
+512 772 7372
+fatimaokafor.dev
+@fatimaokafor.codes
+fatimaokafor38 [at] yahoo [dot] com
+EDUCATION
+ Round Rock HS, Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Data Structures, Intro to Cybersecurity
+PROJECTS
+ Orion Study Planner: schedules study blocks around deadlines. Built with Ruby, Unity. Paired with Carlos on the
+backend.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Unity, Spring Boot.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Django, Gatsby.
+ Nova Weather App: shows a five day forecast from a public API. Built with Jupyter, Swift.
+Skills
+ Unity, Jupyter, Ruby, Spring Boot, React, Gatsby, Java, Django, Swift
+Personal
+ DOB: 02/06/2009
+ Student ID: 123582
+ Guardian: Chen Okafor, 512 772 7372
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer

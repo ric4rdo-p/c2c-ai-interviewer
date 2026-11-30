@@ -1,0 +1,21 @@
+Tracy Wood
+Email: tracy.wood64@outlook.com
+Phone: +1 737 509 3305
+Address: 5735 Pecan St, Austin, TX
+LinkedIn: linkedin.com/in/tracy-wood-223
+Education
+ Vandegrift High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with CSS, Flask. Worked with
+teammate Benjamin on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with HTML, Python.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with HTML, Flask.
+Skills
+ Flask, Java, HTML, Python, CSS, JavaScript
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+Reference
+ Mrs. Barnett, Computer Science teacher at Vandegrift High School

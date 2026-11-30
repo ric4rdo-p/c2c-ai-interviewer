@@ -1,0 +1,21 @@
+Jeffrey Baker
+Email: jeffreybaker@outlook.com
+Phone: 737.858.2491
+Address: 8593 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/jeffrey-baker-271
+Education
+ Hays High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Data Structures
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with HTML, Git. Worked with teammate
+Courtney on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with Git, HTML.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with C++, HTML.
+Skills
+ Git, React, HTML, C++, Pandas, Flask
+Activities
+ Coding Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Meza, Computer Science teacher at Hays High School

@@ -1,0 +1,30 @@
+Olusegun Wood | olusegunwood14@yahoo.com | 1-737-581-3272
+ Olusegun Wood
+olusegunwood.dev
+3678 Bluebonnet Ln, Austin, TX 78613
+@olusegunwood.codes
+1-737-581-3272
+olusegunwood14@yahoo.com
+Education
+ Round Rock High School, Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with Java, SQL. Paired with Mateo on the
+backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with React, SQL.
+ Everest Fitness Log: logs workouts and graphs progress. Built with C++, React.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Pandas, Git.
+Skills
+ SQL, Pandas, Git, Java, Unity, Gatsby, React, C++, Ada
+Personal
+ DOB: 11/02/2008
+ Student ID: 344334
+ Guardian: David Wood, 1-737-581-3272
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer

@@ -1,0 +1,29 @@
+Hunter Nguy■n | hunternguyn28 [at] outlook [dot] com | 512 - 715 - 9844
+ HUNTER NGUY■N
+hunternguyn.dev
+5643 Lamar Blvd, Apt 4B, Austin, TX 78759
+512 - 715 - 9844
+hunternguyn28 [at] outlook [dot] com
+@hunternguyn.codes
+EDUCATION
+ Anderson High School, Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, Intro to Cybersecurity, AP Computer Science A
+PROJECTS
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Django, HTML. Paired with Lin on the backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Node.js, HTML.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Flask, Node.js.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Pandas, JavaScript.
+Skills
+ JavaScript, Node.js, Julia, Pandas, Flask, HTML, Unity, Spring Boot, Django
+Personal
+ DOB: 11/19/2009
+ Student ID: 870199
+ Guardian: David Nguy■n, 512 - 715 - 9844
+Activities
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer

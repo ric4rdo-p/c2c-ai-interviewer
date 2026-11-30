@@ -1,0 +1,19 @@
+Eugene Wood
+Education
+ Akins High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with SQL, React. Worked with
+teammate Latoya on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with C++, SQL.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with React, SQL.
+Skills
+ C++, React, SQL, HTML, Java, Flask
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+Reference
+ Mr. Larson, Computer Science teacher at Akins High School
+Contact
+eugenewood@outlook.com - 512-440-4940 - 6997 Pecan St, Austin, TX - linkedin.com/in/eugene-wood-674

@@ -1,0 +1,26 @@
+Thomas Weiss
+thomas_weiss@student.austinisd.o
+rg
+512-493-7526
+1216 Sunset Way, Austin, TX
+linkedin.com/in/thomas-weiss-386
+github.com/thomas91
+Education
+Hays High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Calculus AB, Data Structures, AP Computer
+Science A
+Projects
+Everest Fitness Log: logs workouts and graphs progress. Built with Java,
+Flask. Worked with teammate Christopher on the interface.
+Nova Weather App: shows a five day forecast from a public API. Built with
+Node.js, Python.
+Atlas Campus Map: interactive map of building locations. Built with
+Python, Java.
+Skills
+Java, Python, Node.js, Pandas, JavaScript, Flask
+Activities
+Robotics Club, member
+Math Team, officer
+Reference
+Dr. Coleman, Computer Science teacher at Hays High School

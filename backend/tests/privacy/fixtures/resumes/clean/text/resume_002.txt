@@ -1,0 +1,25 @@
+Hunter Brown
+hunterbrown46@icloud.com
+737.270.2533
+7867 Bluebonnet Ln, Austin, TX
+linkedin.com/in/hunter-brown-848
+github.com/hunter-brown
+Education
+Westlake High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Computer Science A, AP Calculus AB, Data
+Structures
+Projects
+Everest Fitness Log: logs workouts and graphs progress. Built with
+Node.js, React. Worked with teammate William on the interface.
+Nova Weather App: shows a five day forecast from a public API. Built with
+Node.js, JavaScript.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with Python,
+JavaScript.
+Skills
+Flask, Node.js, React, Python, SQL, JavaScript
+Activities
+Math Team, member
+Robotics Club, officer
+Reference
+Mrs. Johnson, Computer Science teacher at Westlake High School

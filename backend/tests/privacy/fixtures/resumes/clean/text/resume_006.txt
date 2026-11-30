@@ -1,0 +1,26 @@
+Barbara Sanders
+barbara.sanders@gmail.com
+737-401-6533
+8007 Sunset Way, Austin, TX
+linkedin.com/in/barbara-sanders-72
+4
+github.com/barbara-sanders
+Education
+Hays High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: Data Structures, Intro to Cybersecurity, AP Calculus
+AB
+Projects
+Everest Fitness Log: logs workouts and graphs progress. Built with
+Node.js, Flask. Worked with teammate Theresa on the interface.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with Flask,
+SQL.
+Nova Weather App: shows a five day forecast from a public API. Built with
+SQL, Node.js.
+Skills
+Node.js, Java, Pandas, Flask, HTML, SQL
+Activities
+Coding Club, member
+Coding Club, officer
+Reference
+Mr. Williams, Computer Science teacher at Hays High School

@@ -1,0 +1,30 @@
+Wei Al-Farsi | weialfarsi34 [at] outlook [dot] com | 737 890 4988
+ WEI AL-FARSI
+weialfarsi.dev
+weialfarsi34 [at] outlook [dot] com
+6219 Riverside Ave, Austin, TX 78660
+737 890 4988
+@weialfarsi.codes
+EDUCATION
+ Round Rock High School, Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, Intro to Cybersecurity, AP Computer Science A
+PROJECTS
+ Everest Fitness Log: logs workouts and graphs progress. Built with Gatsby, Unity. Paired with Mateo on the
+backend.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with CSS, React.
+ Atlas Campus Map: interactive map of building locations. Built with Node.js, HTML.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with CSS, JavaScript.
+Skills
+ Unity, Gatsby, Node.js, CSS, SQL, Flask, JavaScript, React, HTML
+Personal
+ DOB: 03/12/2010
+ Student ID: 199637
+ Guardian: Priya Al-Farsi, 737 890 4988
+Activities
+ Math Team, member
+ Coding Club, officer
+ Math Team, member
+ Coding Club, officer
+ Math Team, member
+ Coding Club, officer

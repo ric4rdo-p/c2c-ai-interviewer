@@ -1,0 +1,21 @@
+Laura Hill
+Email: laurahill75@student.austinisd.org
+Phone: +1 512 856 7314
+Address: 512 Barton Springs Rd, Austin, TX
+LinkedIn: linkedin.com/in/laura-hill-972
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, AP Calculus AB, Data Structures
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Flask, HTML. Worked with
+teammate Raymond on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with HTML, Flask.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Python, Flask.
+Skills
+ SQL, HTML, CSS, Flask, React, Python
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Jackson, Computer Science teacher at Pflugerville High School

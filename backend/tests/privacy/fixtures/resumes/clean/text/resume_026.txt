@@ -1,0 +1,25 @@
+Hunter Myers
+hunter_myers@outlook.com
+737-839-2377
+1679 Pecan St, Austin, TX
+linkedin.com/in/hunter-myers-826
+github.com/hunter-myers
+Education
+Lanier High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: Intro to Cybersecurity, AP Calculus AB, Data
+Structures
+Projects
+Nova Weather App: shows a five day forecast from a public API. Built with
+C++, Pandas. Worked with teammate Monica on the interface.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+Pandas, C++.
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+SQL, HTML.
+Skills
+Flask, SQL, C++, HTML, Java, Pandas
+Activities
+Coding Club, member
+Coding Club, officer
+Reference
+Dr. Miller, Computer Science teacher at Lanier High School

@@ -1,0 +1,30 @@
+Rose O'Brien | roseobrien30@outlook.com | 1-737-310-6882
+ Rose O'Brien
+roseobrien30@outlook.com
+1-737-310-6882
+@roseobrien.codes
+roseobrien.dev
+9664 Sunset Way, Austin, TX 78745
+Education
+ McCallum High School (McCallum HS), Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with CSS, Pandas. Paired with Hannah
+on the backend.
+ Atlas Campus Map: interactive map of building locations. Built with Node.js, React.
+ Orion Study Planner: schedules study blocks around deadlines. Built with HTML, Unity.
+ Everest Fitness Log: logs workouts and graphs progress. Built with React, Node.js.
+Skills
+ Ada, React, C++, Git, Unity, Node.js, CSS, Pandas, HTML
+Personal
+ DOB: 02/12/2008
+ Student ID: 708403
+ Guardian: Maria O'Brien, 1-737-310-6882
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer

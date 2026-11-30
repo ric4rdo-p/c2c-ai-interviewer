@@ -1,8 +1,8 @@
 # AI Interviewer: backend skeleton
 
-A runnable skeleton of the AI Interviewer backend. Every endpoint exists and returns **placeholder** answers, and session state is tracked for real. The real logic (PII redaction, LLM analysis, follow-up rules, rubric scoring) plugs in later through fixed stub functions. This is the "API skeleton and session state" task.
+A runnable skeleton of the AI Interviewer backend. Every endpoint exists and returns **placeholder** answers, and session state is tracked for real. PII redaction is real. The rest of the logic (LLM analysis, follow-up rules, rubric scoring) plugs in later through fixed stub functions.
 
-> Status: DRAFT. The question bank in `content/questions.json` is a placeholder. Use fake data only: redaction is still a stub.
+> Status: DRAFT. The question bank in `content/questions.json` is a placeholder. Use fake data only.
 
 ## Run it
 
@@ -36,12 +36,20 @@ Each plug-in point has a fixed signature. Replace the body and the API keeps wor
 | `analyze_answer(answer, turn)` | `app/interview/rules.py` | Answer analysis |
 | `next_move(session, analysis, bank, settings)` | `app/interview/rules.py` | Follow-up rules and turn caps |
 | `score(session)` | `app/feedback/scoring.py` | Rubric scoring |
-| `redact(text)` | `app/privacy/redaction.py` | PII redaction service |
 | `LLMProvider` (replaces `StubLLM`) | `app/providers/llm.py` | LLM and cost-per-session logging |
+
+## PII redaction
+
+`redact(text)` in `app/privacy/redaction.py` uses Presidio with spaCy's `en_core_web_lg` model plus custom rules in `app/privacy/detection.py`. Each detected span is replaced with a label such as `<PERSON>`, `<EMAIL>` or `<SCHOOL>`. It runs locally and makes no network calls.
+
+- **Fails closed.** If detection errors, the result is marked `uncertain` and holds none of the original text.
+- **Tech terms** that the model mistakes for names (`Docker`, `asyncio`) are kept through `content/redaction_allow_list.txt`. Terms that are also common names (Julia, Ruby, Swift) are left off on purpose, so they get redacted.
+- **Tests** run on 180 fake resumes with answer keys in `tests/privacy/fixtures/` plus fake interview answers. Every PII item must be caught. Any change to `app/privacy/` must keep them all passing and add a case for the change.
+- The first call loads the model, which takes a few seconds. After that, a resume takes about 20 to 30 ms.
 
 ## Rules built in
 
-- `redact()` runs on every answer before anything else sees it. The LLM provider accepts only `RedactedText` with status `ok`, so nothing can be sent while redaction is a stub.
+- `redact()` runs on every answer before anything else sees it. The LLM provider accepts only `RedactedText` with status `ok`.
 - Feedback quotes that are not word for word in the transcript are removed before storing.
 - Logs contain session IDs and state changes only. The session view does not echo the student ID.
 - Caps are enforced by settings validation: at most 12 answers per session and 2 follow-ups per question (default 1).
@@ -49,4 +57,4 @@ Each plug-in point has a fixed signature. Replace the body and the API keeps wor
 
 ## Not built yet
 
-Real PII redaction, LLM calls, real follow-up rules and rubric scoring, voice, authentication through HireWheel, and the one-interview-per-day limit.
+LLM calls, real follow-up rules and rubric scoring, voice, authentication through HireWheel, and the one-interview-per-day limit.

@@ -1,0 +1,21 @@
+Will Stone
+Email: willstone21@student.austinisd.org
+Phone: 512-273-9388
+Address: 8942 Barton Springs Rd, Austin, TX
+LinkedIn: linkedin.com/in/will-stone-750
+Education
+ Vandegrift High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Intro to Cybersecurity, Data Structures
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with SQL, CSS. Worked with teammate
+Nicholas on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with Node.js, CSS.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Node.js, Java.
+Skills
+ Node.js, C++, CSS, SQL, Java, HTML
+Activities
+ Math Team, member
+ Robotics Club, officer
+Reference
+ Ms. Fleming, Computer Science teacher at Vandegrift High School

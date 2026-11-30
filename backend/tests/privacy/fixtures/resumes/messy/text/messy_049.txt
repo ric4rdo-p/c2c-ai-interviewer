@@ -1,0 +1,30 @@
+Max Haddad | maxhaddad90 [at] gmail [dot] com | 1-737-907-3741
+ Max Haddad
+@maxhaddad.codes
+9035 Mesa Trail, Austin, TX 78745
+1-737-907-3741
+maxhaddad.dev
+maxhaddad90 [at] gmail [dot] com
+Education
+ Crockett High School, Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Data Structures, Intro to Cybersecurity
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with HTML, Swift. Paired with Mateo on the
+backend.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Jupyter, React.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Node.js, React.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with React, Jupyter.
+Skills
+ SQL, React, Python, Flask, Swift, CSS, Jupyter, Node.js, HTML
+Personal
+ DOB: 05/26/2008
+ Student ID: 449236
+ Guardian: Chen Haddad, 1-737-907-3741
+Activities
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer

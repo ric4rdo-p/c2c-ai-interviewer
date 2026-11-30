@@ -1,0 +1,25 @@
+Denise Collins
+denisecollins41@outlook.com
+512-853-4545
+829 Cedar Ct, Austin, TX
+linkedin.com/in/denise-collins-423
+github.com/denise-collins
+Education
+Akins High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Computer Science A, Data Structures, Intro to
+Cybersecurity
+Projects
+Everest Fitness Log: logs workouts and graphs progress. Built with Flask,
+Pandas. Worked with teammate Morgan on the interface.
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with Pandas, Java.
+Nova Weather App: shows a five day forecast from a public API. Built with
+Git, Python.
+Skills
+Git, Flask, HTML, Java, Python, Pandas
+Activities
+National Honor Society, member
+Robotics Club, officer
+Reference
+Ms. Le, Computer Science teacher at Akins High School

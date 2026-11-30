@@ -1,0 +1,18 @@
+Robert Barrett
+402 Congress Ave, Austin, TX | +1 512 652 7723 | robertbarrett@student.austinisd.org | github.com/robert3
+Education
+ Bowie High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Flask, C++. Worked with teammate
+Cheryl on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Flask, HTML.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Node.js, React.
+Skills
+ Node.js, HTML, React, Flask, C++, SQL
+Activities
+ National Honor Society, member
+ Coding Club, officer
+Reference
+ Ms. Campbell, Computer Science teacher at Bowie High School

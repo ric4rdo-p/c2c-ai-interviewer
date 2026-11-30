@@ -1,0 +1,20 @@
+Robert Austin
+Education
+ Lake Travis High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with HTML, Pandas. Worked with teammate Jay
+on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Flask, HTML.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with JavaScript, HTML.
+Skills
+ Pandas, React, HTML, C++, Flask, JavaScript
+Activities
+ Math Team, member
+ Coding Club, officer
+Reference
+ Ms. Winters, Computer Science teacher at Lake Travis High School
+Contact
+robert_austin@student.austinisd.org - +1 512 238 7111 - 7374 Congress Ave, Austin, TX -
+linkedin.com/in/robert-austin-974

@@ -1,0 +1,19 @@
+Jason Martin
+Education
+ Round Rock High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Intro to Cybersecurity, Data Structures
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with JavaScript, Python. Worked with teammate
+Matthew on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Java, Pandas.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Flask, Node.js.
+Skills
+ Python, Flask, Pandas, Node.js, Java, JavaScript
+Activities
+ Robotics Club, member
+ Coding Club, officer
+Reference
+ Dr. Williams, Computer Science teacher at Round Rock High School
+Contact
+jason_martin@icloud.com - (737) 462-5630 - 6129 Mesa Trail, Austin, TX - linkedin.com/in/jason-martin-716

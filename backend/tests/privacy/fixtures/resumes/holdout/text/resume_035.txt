@@ -1,0 +1,19 @@
+Sarah Hill
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with SQL, Node.js. Worked with teammate
+Jonathan on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with SQL, React.
+ Everest Fitness Log: logs workouts and graphs progress. Built with HTML, Java.
+Skills
+ React, JavaScript, SQL, Node.js, HTML, Java
+Activities
+ Robotics Club, member
+ Coding Club, officer
+Reference
+ Mrs. Keith, Computer Science teacher at Pflugerville High School
+Contact
+sarah.hill@outlook.com - 512.608.5046 - 7852 Congress Ave, Austin, TX - linkedin.com/in/sarah-hill-673

@@ -1,0 +1,19 @@
+Gabriel Wood
+Education
+ Hendrickson High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Data Structures, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Python, C++. Worked with
+teammate Brianna on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with HTML, Flask.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Flask, C++.
+Skills
+ Python, Java, SQL, HTML, Flask, C++
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Mr. Williams, Computer Science teacher at Hendrickson High School
+Contact
+gabriel.wood64@outlook.com - +1 737 765 4960 - 849 Lamar Blvd, Austin, TX - linkedin.com/in/gabriel-wood-302

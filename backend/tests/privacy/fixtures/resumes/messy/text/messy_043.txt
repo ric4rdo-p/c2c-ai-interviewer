@@ -1,0 +1,30 @@
+June Mbeki | junembeki63@yahoo.com | (737)3924859
+ June Mbeki
+(737)3924859
+junembeki63@yahoo.com
+@junembeki.codes
+5136 Congress Ave, Austin, TX 78745
+junembeki.dev
+Education
+ McCallum High School (McCallum HS), Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with HTML, Ruby. Paired with Carlos on the
+backend.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Spring Boot, Flask.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Node.js, HTML.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Unity, Julia.
+Skills
+ Unity, Julia, Spring Boot, Python, Pandas, Ruby, Flask, HTML, Node.js
+Personal
+ DOB: 03/13/2009
+ Student ID: 773802
+ Guardian: David Mbeki, (737)3924859
+Activities
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer

@@ -1,0 +1,20 @@
+Michele Cook
+Education
+ Austin High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Data Structures
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Pandas, React. Worked with
+teammate Keith on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with React, Pandas.
+ Nova Weather App: shows a five day forecast from a public API. Built with React, CSS.
+Skills
+ HTML, CSS, Git, Pandas, React, JavaScript
+Activities
+ Coding Club, member
+ Robotics Club, officer
+Reference
+ Ms. Thomas, Computer Science teacher at Austin High School
+Contact
+michelecook@student.austinisd.org - (512) 221-1233 - 8727 Riverside Ave, Austin, TX -
+linkedin.com/in/michele-cook-992

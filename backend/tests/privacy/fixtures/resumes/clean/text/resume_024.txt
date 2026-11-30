@@ -1,0 +1,18 @@
+Andrew Murray
+6206 Cedar Ct, Austin, TX | 512-250-8757 | andrew_murray41@student.austinisd.org | github.com/amurray
+Education
+ Hays High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with SQL, Flask. Worked with teammate Gary on the
+interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Python, SQL.
+ Everest Fitness Log: logs workouts and graphs progress. Built with C++, Flask.
+Skills
+ SQL, Python, Flask, HTML, C++, Node.js
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Ms. Wilson, Computer Science teacher at Hays High School

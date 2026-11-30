@@ -1,0 +1,19 @@
+Hope Roberts
+Education
+ Hendrickson High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, AP Calculus AB, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with HTML, Git. Worked with teammate Tina on
+the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with SQL, Java.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Python, Java.
+Skills
+ Java, SQL, CSS, Python, HTML, Git
+Activities
+ Math Team, member
+ National Honor Society, officer
+Reference
+ Dr. Wilson, Computer Science teacher at Hendrickson High School
+Contact
+hoperoberts96@gmail.com - 737-276-5350 - 3462 Congress Ave, Austin, TX - linkedin.com/in/hope-roberts-765

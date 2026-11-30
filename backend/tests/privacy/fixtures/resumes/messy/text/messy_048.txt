@@ -1,0 +1,30 @@
+Hope Venkataraman | hopevenkataraman68 [at] yahoo [dot] com | 1-512-618-6917
+ Hope Venkataraman
+9463 Cedar Ct, Apt 4B, Austin, TX 78745
+@hopevenkataraman.codes
+hopevenkataraman.dev
+1-512-618-6917
+hopevenkataraman68 [at] yahoo [dot] com
+Education
+ Hendrickson HS, Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Unity, Jupyter. Paired with Hannah
+on the backend.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Jupyter, JavaScript.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Spring Boot, SQL.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Jupyter, Ruby.
+Skills
+ Pandas, Unity, Spring Boot, Java, Ruby, JavaScript, Gatsby, SQL, Jupyter
+Personal
+ DOB: 12/01/2008
+ Student ID: 814043
+ Guardian: David Venkataraman, 1-512-618-6917
+Activities
+ Math Team, member
+ Robotics Club, officer
+ Math Team, member
+ Robotics Club, officer
+ Math Team, member
+ Robotics Club, officer

@@ -1,0 +1,18 @@
+Alexandra Gonzalez
+3815 Cedar Ct, Austin, TX | (737) 816-9454 | alexandragonzalez@icloud.com | github.com/agonzalez
+Education
+ Austin High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, AP Calculus AB, AP Computer Science A
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Pandas, HTML. Worked with
+teammate Kristin on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Flask, Pandas.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Flask, C++.
+Skills
+ Pandas, Flask, C++, Java, Python, HTML
+Activities
+ Coding Club, member
+ Robotics Club, officer
+Reference
+ Ms. Brown, Computer Science teacher at Austin High School

@@ -1,0 +1,30 @@
+Olusegun Baker | olusegunbaker89 [at] yahoo [dot] com | (737)6458356
+ Olusegun Baker
+olusegunbaker89 [at] yahoo [dot] com
+9108 Congress Ave, Apt 4B, Austin, TX 78704
+olusegunbaker.dev
+@olusegunbaker.codes
+(737)6458356
+Education
+ Reagan HS, Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Spring Boot, Git. Paired with Mateo
+on the backend.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Spring Boot, Java.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Python, Git.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Spring Boot, Node.js.
+Skills
+ Spring Boot, Git, Flask, Swift, Django, Java, React, Python, Node.js
+Personal
+ DOB: 08/03/2008
+ Student ID: 845892
+ Guardian: Chen Baker, (737)6458356
+Activities
+ National Honor Society, member
+ Math Team, officer
+ National Honor Society, member
+ Math Team, officer
+ National Honor Society, member
+ Math Team, officer

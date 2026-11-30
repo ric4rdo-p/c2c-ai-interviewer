@@ -1,0 +1,25 @@
+Robert Trujillo
+roberttrujillo@student.austinisd.org
+737.404.2933
+6040 Barton Springs Rd, Austin, TX
+linkedin.com/in/robert-trujillo-277
+github.com/roberttrujillo
+Education
+Hendrickson High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Computer Science A, AP Calculus AB, Intro to
+Cybersecurity
+Projects
+Nova Weather App: shows a five day forecast from a public API. Built with
+Flask, Git. Worked with teammate David on the interface.
+Atlas Campus Map: interactive map of building locations. Built with
+JavaScript, Flask.
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+JavaScript, Python.
+Skills
+JavaScript, Flask, Git, Python, HTML, SQL
+Activities
+National Honor Society, member
+Robotics Club, officer
+Reference
+Dr. Jackson, Computer Science teacher at Hendrickson High School

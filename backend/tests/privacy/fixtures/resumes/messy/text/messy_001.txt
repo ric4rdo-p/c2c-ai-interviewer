@@ -1,0 +1,30 @@
+Priyanka Bell | priyankabell63 [at] outlook [dot] com | 737 573 8394
+ Priyanka Bell
+priyankabell.dev
+4453 Oak Hollow Dr, Apt 4B, Austin, TX 78745
+@priyankabell.codes
+priyankabell63 [at] outlook [dot] com
+737 573 8394
+Education
+ Akins High School, Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Calculus AB, AP Computer Science A
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Julia, React. Paired with Priya on
+the backend.
+ Atlas Campus Map: interactive map of building locations. Built with Node.js, HTML.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Julia, Pandas.
+ Nova Weather App: shows a five day forecast from a public API. Built with Ada, Node.js.
+Skills
+ Julia, Unity, HTML, React, Ruby, Pandas, Node.js, Ada, Django
+Personal
+ DOB: 12/23/2009
+ Student ID: 102969
+ Guardian: Chen Bell, 737 573 8394
+Activities
+ Coding Club, member
+ Coding Club, officer
+ Coding Club, member
+ Coding Club, officer
+ Coding Club, member
+ Coding Club, officer

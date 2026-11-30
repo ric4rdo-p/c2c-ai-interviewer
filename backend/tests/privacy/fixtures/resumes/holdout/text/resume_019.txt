@@ -1,0 +1,20 @@
+Sandra Anderson
+Education
+ Hendrickson High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Computer Science A, AP Calculus AB
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Flask, JavaScript. Worked with teammate
+Michelle on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Git, JavaScript.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with C++, Flask.
+Skills
+ Flask, Git, Node.js, JavaScript, CSS, C++
+Activities
+ Math Team, member
+ National Honor Society, officer
+Reference
+ Mr. Greene, Computer Science teacher at Hendrickson High School
+Contact
+sandraanderson87@gmail.com - 737-617-3112 - 2224 Barton Springs Rd, Austin, TX -
+linkedin.com/in/sandra-anderson-777

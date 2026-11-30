@@ -1,0 +1,25 @@
+Javier Ross
+javierross63@icloud.com
+512.680.1469
+8880 Sunset Way, Austin, TX
+linkedin.com/in/javier-ross-439
+github.com/javier-ross
+Education
+Anderson High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: Intro to Cybersecurity, AP Calculus AB, Data
+Structures
+Projects
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with Pandas, Python. Worked with teammate Lynn on the interface.
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with Git, Python.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with C++,
+JavaScript.
+Skills
+React, Python, JavaScript, Pandas, Git, C++
+Activities
+Robotics Club, member
+Robotics Club, officer
+Reference
+Mr. Ross, Computer Science teacher at Anderson High School

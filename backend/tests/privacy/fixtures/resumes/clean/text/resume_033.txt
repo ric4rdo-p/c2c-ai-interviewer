@@ -1,0 +1,21 @@
+Will Smith
+Email: will_smith23@icloud.com
+Phone: (512) 986-9695
+Address: 5994 Lamar Blvd, Austin, TX
+LinkedIn: linkedin.com/in/will-smith-633
+Education
+ Akins High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, AP Calculus AB, AP Computer Science A
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Pandas, React. Worked with teammate
+Robert on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with React, Node.js.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with C++, Flask.
+Skills
+ Flask, React, CSS, Pandas, Node.js, C++
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Mr. Wood, Computer Science teacher at Akins High School

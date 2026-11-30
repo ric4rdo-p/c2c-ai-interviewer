@@ -1,0 +1,21 @@
+Lisa Miller
+Email: lisa_miller27@outlook.com
+Phone: 512.509.1693
+Address: 3081 Oak Hollow Dr, Austin, TX
+LinkedIn: linkedin.com/in/lisa-miller-370
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with JavaScript, CSS. Worked with teammate Erica
+on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Java, Flask.
+ Orion Study Planner: schedules study blocks around deadlines. Built with CSS, JavaScript.
+Skills
+ Flask, Java, SQL, JavaScript, C++, CSS
+Activities
+ Coding Club, member
+ Coding Club, officer
+Reference
+ Dr. Hardy, Computer Science teacher at Pflugerville High School

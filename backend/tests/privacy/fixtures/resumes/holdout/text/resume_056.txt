@@ -1,0 +1,18 @@
+Harold Wright
+1475 Barton Springs Rd, Austin, TX | +1 737 596 1414 | harold_wright@gmail.com | github.com/hwright
+Education
+ Anderson High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, Data Structures, AP Computer Science A
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Node.js, React. Worked with teammate
+Joshua on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with C++, React.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with C++, HTML.
+Skills
+ HTML, Node.js, Pandas, React, C++, Java
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+Reference
+ Mr. Armstrong, Computer Science teacher at Anderson High School

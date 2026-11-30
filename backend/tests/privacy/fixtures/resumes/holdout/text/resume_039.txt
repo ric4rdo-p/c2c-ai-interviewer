@@ -1,0 +1,19 @@
+Noah Clay
+Education
+ Westlake High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with JavaScript, HTML. Worked with
+teammate Michael on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with React, Flask.
+ Nova Weather App: shows a five day forecast from a public API. Built with React, Java.
+Skills
+ HTML, Java, React, JavaScript, Git, Flask
+Activities
+ Robotics Club, member
+ Coding Club, officer
+Reference
+ Dr. Estrada, Computer Science teacher at Westlake High School
+Contact
+noah.clay@icloud.com - 737-211-1000 - 7173 Cedar Ct, Austin, TX - linkedin.com/in/noah-clay-450

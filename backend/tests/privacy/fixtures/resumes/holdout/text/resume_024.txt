@@ -1,0 +1,18 @@
+Lynn Young
+9880 Sunset Way, Austin, TX | +1 512 665 9498 | lynn_young58@outlook.com | github.com/lynn-young
+Education
+ Lake Travis High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Pandas, SQL. Worked with teammate Jacob
+on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with JavaScript, Python.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Python, SQL.
+Skills
+ SQL, Python, Pandas, HTML, Java, JavaScript
+Activities
+ Math Team, member
+ Robotics Club, officer
+Reference
+ Dr. Jones, Computer Science teacher at Lake Travis High School

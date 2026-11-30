@@ -1,0 +1,21 @@
+Bonnie Marsh
+Email: bonnie.marsh@student.austinisd.org
+Phone: (737) 652-6177
+Address: 4042 Pecan St, Austin, TX
+LinkedIn: linkedin.com/in/bonnie-marsh-317
+Education
+ Anderson High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Calculus AB, Intro to Cybersecurity, AP Computer Science A
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with JavaScript, Java. Worked with
+teammate Danielle on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Node.js, Java.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Node.js, JavaScript.
+Skills
+ Pandas, Node.js, React, JavaScript, CSS, Java
+Activities
+ Math Team, member
+ National Honor Society, officer
+Reference
+ Mrs. Watson, Computer Science teacher at Anderson High School

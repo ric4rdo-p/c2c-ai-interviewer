@@ -1,0 +1,21 @@
+Philip Ross
+Email: philip.ross@outlook.com
+Phone: 512-466-4868
+Address: 2708 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/philip-ross-498
+Education
+ Bowie High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with C++, Git. Worked with teammate
+Dale on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Node.js, SQL.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with C++, Flask.
+Skills
+ Pandas, Node.js, Git, SQL, C++, Flask
+Activities
+ Robotics Club, member
+ Coding Club, officer
+Reference
+ Mrs. Walters, Computer Science teacher at Bowie High School

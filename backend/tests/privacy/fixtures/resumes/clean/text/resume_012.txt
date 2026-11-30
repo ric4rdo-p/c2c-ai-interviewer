@@ -1,0 +1,18 @@
+Brenda Price
+7180 Lamar Blvd, Austin, TX | (737) 451-8324 | brendaprice@gmail.com | github.com/brendaprice
+Education
+ Akins High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Git, Pandas. Worked with teammate Shawn
+on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with JavaScript, React.
+ Orion Study Planner: schedules study blocks around deadlines. Built with HTML, Git.
+Skills
+ HTML, React, Pandas, JavaScript, Flask, Git
+Activities
+ Math Team, member
+ National Honor Society, officer
+Reference
+ Dr. Evans, Computer Science teacher at Akins High School

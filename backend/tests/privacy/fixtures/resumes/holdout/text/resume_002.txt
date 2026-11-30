@@ -1,0 +1,26 @@
+Gabrielle Ryan
+gabrielle.ryan@student.austinisd.or
+g
+(737) 327-2580
+2453 Barton Springs Rd, Austin, TX
+linkedin.com/in/gabrielle-ryan-281
+github.com/gabrielle-ryan
+Education
+McCallum High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Calculus AB, Intro to Cybersecurity, AP
+Computer Science A
+Projects
+Nova Weather App: shows a five day forecast from a public API. Built with
+Java, HTML. Worked with teammate Shawna on the interface.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+React, Java.
+Atlas Campus Map: interactive map of building locations. Built with React,
+HTML.
+Skills
+React, SQL, HTML, CSS, Java, Flask
+Activities
+Coding Club, member
+Math Team, officer
+Reference
+Dr. Burns, Computer Science teacher at McCallum High School

@@ -1,0 +1,18 @@
+Barry Peterson
+956 Cedar Ct, Austin, TX | (737) 519-1658 | barrypeterson80@icloud.com | github.com/barry43
+Education
+ Lake Travis High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, Data Structures, AP Calculus AB
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with HTML, Node.js. Worked with
+teammate Jerry on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with HTML, React.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Git, React.
+Skills
+ Node.js, C++, Git, JavaScript, HTML, React
+Activities
+ National Honor Society, member
+ Math Team, officer
+Reference
+ Dr. Campos, Computer Science teacher at Lake Travis High School

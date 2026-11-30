@@ -1,0 +1,25 @@
+Summer Miles
+summer_miles31@gmail.com
+(737) 432-9076
+5638 Pecan St, Austin, TX
+linkedin.com/in/summer-miles-798
+github.com/summer87
+Education
+Vandegrift High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Calculus AB, AP Computer Science A, Data
+Structures
+Projects
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with Git, Java. Worked with teammate Deborah on the interface.
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with Java, Pandas.
+Nova Weather App: shows a five day forecast from a public API. Built with
+SQL, HTML.
+Skills
+Pandas, Git, Java, HTML, SQL, C++
+Activities
+Coding Club, member
+Coding Club, officer
+Reference
+Dr. Kaiser, Computer Science teacher at Vandegrift High School

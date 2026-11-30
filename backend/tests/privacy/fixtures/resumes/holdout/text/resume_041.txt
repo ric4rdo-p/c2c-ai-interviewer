@@ -1,0 +1,21 @@
+Elizabeth Jackson
+Email: elizabeth.jackson65@outlook.com
+Phone: (737) 659-3010
+Address: 9748 Oak Hollow Dr, Austin, TX
+LinkedIn: linkedin.com/in/elizabeth-jackson-503
+Education
+ Vandegrift High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with C++, Python. Worked with
+teammate Danielle on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Java, C++.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Pandas, Node.js.
+Skills
+ Pandas, Java, JavaScript, Python, Node.js, C++
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+Reference
+ Mrs. Sandoval, Computer Science teacher at Vandegrift High School

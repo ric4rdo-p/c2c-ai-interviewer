@@ -1,0 +1,21 @@
+Raymond Wallace
+Email: raymond.wallace@outlook.com
+Phone: 512.232.4242
+Address: 7265 Oak Hollow Dr, Austin, TX
+LinkedIn: linkedin.com/in/raymond-wallace-189
+Education
+ Anderson High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, AP Calculus AB, AP Computer Science A
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with C++, React. Worked with
+teammate Larry on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Python, Java.
+ Everest Fitness Log: logs workouts and graphs progress. Built with C++, Pandas.
+Skills
+ Java, Pandas, Node.js, C++, Python, React
+Activities
+ Math Team, member
+ Coding Club, officer
+Reference
+ Ms. Pena, Computer Science teacher at Anderson High School

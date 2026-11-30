@@ -1,0 +1,30 @@
+José Fields | josfields59 [at] gmail [dot] com | 737 - 614 - 9965
+ José Fields
+josfields59 [at] gmail [dot] com
+@josfields.codes
+737 - 614 - 9965
+4604 Lamar Blvd, #305, Austin, TX 78745
+josfields.dev
+Education
+ Akins H.S., Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, Intro to Cybersecurity, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Node.js, Rust. Paired with Lin on the
+backend.
+ Nova Weather App: shows a five day forecast from a public API. Built with Pandas, Django.
+ Atlas Campus Map: interactive map of building locations. Built with Unity, CSS.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Django, Unity.
+Skills
+ Node.js, HTML, Rust, Pandas, Spring Boot, CSS, Unity, Ruby, Django
+Personal
+ DOB: 02/09/2010
+ Student ID: 826301
+ Guardian: Chen Fields, 737 - 614 - 9965
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer

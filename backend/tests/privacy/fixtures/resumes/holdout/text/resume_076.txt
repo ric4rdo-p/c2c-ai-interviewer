@@ -1,0 +1,19 @@
+Tammy Bell
+3983 Barton Springs Rd, Austin, TX | +1 512 403 9461 | tammybell21@student.austinisd.org |
+github.com/tammy89
+Education
+ Crockett High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, Intro to Cybersecurity, AP Computer Science A
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Flask, React. Worked with teammate Jessica
+on the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with CSS, Pandas.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with CSS, Flask.
+Skills
+ Python, HTML, React, Pandas, Flask, CSS
+Activities
+ National Honor Society, member
+ Coding Club, officer
+Reference
+ Mr. Smith, Computer Science teacher at Crockett High School

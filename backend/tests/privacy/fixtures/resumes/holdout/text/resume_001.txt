@@ -1,0 +1,21 @@
+John Wolf
+Email: john_wolf@gmail.com
+Phone: 512-965-8237
+Address: 8344 Riverside Ave, Austin, TX
+LinkedIn: linkedin.com/in/john-wolf-212
+Education
+ Westlake High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, AP Calculus AB, AP Computer Science A
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with JavaScript, Node.js. Worked with
+teammate John on the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Java, Flask.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with SQL, Java.
+Skills
+ Flask, Java, Pandas, Node.js, JavaScript, SQL
+Activities
+ Math Team, member
+ National Honor Society, officer
+Reference
+ Mr. Reyes, Computer Science teacher at Westlake High School

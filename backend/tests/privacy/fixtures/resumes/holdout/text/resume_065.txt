@@ -1,0 +1,21 @@
+Will Moore
+Email: will.moore79@icloud.com
+Phone: 737.918.9720
+Address: 5957 Cedar Ct, Austin, TX
+LinkedIn: linkedin.com/in/will-moore-716
+Education
+ Reagan High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Pandas, C++. Worked with teammate Scott
+on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Flask, JavaScript.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Java, Pandas.
+Skills
+ Flask, CSS, JavaScript, Java, C++, Pandas
+Activities
+ Robotics Club, member
+ Coding Club, officer
+Reference
+ Ms. Dominguez, Computer Science teacher at Reagan High School

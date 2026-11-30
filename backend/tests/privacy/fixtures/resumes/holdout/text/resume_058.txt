@@ -1,0 +1,25 @@
+Timothy Orozco
+timothy_orozco35@icloud.com
+737.759.6565
+9823 Congress Ave, Austin, TX
+linkedin.com/in/timothy-orozco-996
+github.com/timothy-orozco
+Education
+Hays High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Computer Science A, Data Structures, AP
+Calculus AB
+Projects
+Atlas Campus Map: interactive map of building locations. Built with Flask,
+SQL. Worked with teammate Pamela on the interface.
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+CSS, Flask.
+Everest Fitness Log: logs workouts and graphs progress. Built with HTML,
+SQL.
+Skills
+Pandas, Flask, Python, SQL, CSS, HTML
+Activities
+National Honor Society, member
+National Honor Society, officer
+Reference
+Ms. Alvarez, Computer Science teacher at Hays High School

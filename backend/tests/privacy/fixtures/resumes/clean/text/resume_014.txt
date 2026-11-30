@@ -1,0 +1,25 @@
+June Fox
+june_fox94@student.austinisd.org
+(512) 490-3371
+8504 Pecan St, Austin, TX
+linkedin.com/in/june-fox-817
+github.com/jfox
+Education
+Hendrickson High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: Intro to Cybersecurity, AP Computer Science A, AP
+Calculus AB
+Projects
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with Java, Python. Worked with teammate Nancy on the interface.
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+C++, SQL.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with SQL,
+Python.
+Skills
+C++, Node.js, HTML, Java, Python, SQL
+Activities
+Coding Club, member
+Math Team, officer
+Reference
+Ms. Blair, Computer Science teacher at Hendrickson High School

@@ -1,0 +1,21 @@
+Faith Jones
+Email: faithjones@gmail.com
+Phone: +1 737 896 9711
+Address: 5246 Lamar Blvd, Austin, TX
+LinkedIn: linkedin.com/in/faith-jones-564
+Education
+ Crockett High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, Data Structures, AP Computer Science A
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Pandas, SQL. Worked with teammate
+Amanda on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with CSS, HTML.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Java, HTML.
+Skills
+ Pandas, HTML, Java, CSS, SQL, JavaScript
+Activities
+ Math Team, member
+ Math Team, officer
+Reference
+ Mrs. Diaz, Computer Science teacher at Crockett High School

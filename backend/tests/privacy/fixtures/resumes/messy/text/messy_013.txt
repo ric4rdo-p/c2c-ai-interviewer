@@ -1,0 +1,30 @@
+Sofía Wood | sofawood36@gmail.com | 1-512-954-6810
+ SOFÍA WOOD
+sofawood.dev
+3075 Mesa Trail, Austin, TX 78745
+@sofawood.codes
+sofawood36@gmail.com
+1-512-954-6810
+EDUCATION
+ Akins H.S., Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, Data Structures, AP Computer Science A
+PROJECTS
+ Orion Study Planner: schedules study blocks around deadlines. Built with Django, Git. Paired with Lin on the
+backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, Unity.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Django, Git.
+ Nova Weather App: shows a five day forecast from a public API. Built with Node.js, Django.
+Skills
+ Node.js, Julia, Django, React, Unity, Python, Git, Gatsby, CSS
+Personal
+ DOB: 06/12/2010
+ Student ID: 252884
+ Guardian: Priya Wood, 1-512-954-6810
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer

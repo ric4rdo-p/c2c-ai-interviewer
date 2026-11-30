@@ -1,0 +1,18 @@
+June Hobbs
+9901 Bluebonnet Ln, Austin, TX | (512) 459-8071 | june_hobbs@outlook.com | github.com/june-hobbs
+Education
+ Round Rock High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Data Structures
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Flask, SQL. Worked with
+teammate Sandra on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with React, SQL.
+ Atlas Campus Map: interactive map of building locations. Built with HTML, SQL.
+Skills
+ Node.js, HTML, React, SQL, Flask, JavaScript
+Activities
+ Coding Club, member
+ National Honor Society, officer
+Reference
+ Ms. Griffith, Computer Science teacher at Round Rock High School

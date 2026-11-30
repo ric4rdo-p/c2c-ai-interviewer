@@ -9,7 +9,6 @@ def test_rejects_plain_strings():
         StubLLM().complete("raw text with a name")
 
 
-@pytest.mark.parametrize("status", ["uncertain", "stub"])
-def test_refuses_unverified_text(status):
+def test_refuses_unverified_text():
     with pytest.raises(RedactionNotVerified):
-        StubLLM().complete(RedactedText("maybe clean", status))
+        StubLLM().complete(RedactedText("maybe clean", "uncertain"))

@@ -1,0 +1,25 @@
+Hope Wallace
+hopewallace63@outlook.com
++1 512 323 3534
+4926 Riverside Ave, Austin, TX
+linkedin.com/in/hope-wallace-554
+github.com/hope58
+Education
+Round Rock High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: Data Structures, AP Calculus AB, Intro to
+Cybersecurity
+Projects
+Orion Study Planner: schedules study blocks around deadlines. Built with
+SQL, Java. Worked with teammate Jamie on the interface.
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with CSS, C++.
+Atlas Campus Map: interactive map of building locations. Built with SQL,
+Python.
+Skills
+CSS, Python, Node.js, Java, C++, SQL
+Activities
+Math Team, member
+Robotics Club, officer
+Reference
+Dr. Goodman, Computer Science teacher at Round Rock High School

@@ -1,0 +1,25 @@
+Hunter Archer
+hunterarcher62@outlook.com
+(512) 684-9193
+7502 Sunset Way, Austin, TX
+linkedin.com/in/hunter-archer-854
+github.com/harcher
+Education
+Hays High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Calculus AB, AP Computer Science A, Data
+Structures
+Projects
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with HTML, React. Worked with teammate Elizabeth on the interface.
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+C++, Flask.
+Atlas Campus Map: interactive map of building locations. Built with C++,
+React.
+Skills
+JavaScript, Flask, HTML, C++, CSS, React
+Activities
+National Honor Society, member
+Robotics Club, officer
+Reference
+Ms. Alexander, Computer Science teacher at Hays High School

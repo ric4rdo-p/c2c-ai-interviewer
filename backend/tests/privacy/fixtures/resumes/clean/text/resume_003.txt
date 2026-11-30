@@ -1,0 +1,20 @@
+Rose Hamilton
+Education
+ Bowie High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, AP Computer Science A, Data Structures
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Python, Pandas. Worked with
+teammate Chad on the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Python, HTML.
+ Atlas Campus Map: interactive map of building locations. Built with Python, HTML.
+Skills
+ JavaScript, CSS, Node.js, Python, Pandas, HTML
+Activities
+ Robotics Club, member
+ Math Team, officer
+Reference
+ Ms. Davis, Computer Science teacher at Bowie High School
+Contact
+rosehamilton55@icloud.com - (737) 436-3472 - 2987 Riverside Ave, Austin, TX -
+linkedin.com/in/rose-hamilton-774

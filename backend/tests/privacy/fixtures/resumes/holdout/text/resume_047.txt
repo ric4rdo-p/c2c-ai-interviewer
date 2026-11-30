@@ -1,0 +1,20 @@
+Joanne Young
+Education
+ Crockett High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Data Structures, AP Calculus AB
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with C++, React. Worked with
+teammate Taylor on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Git, Java.
+ Orion Study Planner: schedules study blocks around deadlines. Built with C++, Node.js.
+Skills
+ Node.js, React, Git, CSS, Java, C++
+Activities
+ Math Team, member
+ Math Team, officer
+Reference
+ Mrs. Schmidt, Computer Science teacher at Crockett High School
+Contact
+joanne.young@student.austinisd.org - 512-249-7461 - 625 Pecan St, Austin, TX -
+linkedin.com/in/joanne-young-167

@@ -1,0 +1,18 @@
+Max Burgess
+1158 Oak Hollow Dr, Austin, TX | (737) 958-9775 | max_burgess@gmail.com | github.com/max17
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with SQL, React. Worked with teammate Cathy
+on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with HTML, Python.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Node.js, HTML.
+Skills
+ Git, SQL, Node.js, Python, HTML, React
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+Reference
+ Mr. Ortiz, Computer Science teacher at Pflugerville High School

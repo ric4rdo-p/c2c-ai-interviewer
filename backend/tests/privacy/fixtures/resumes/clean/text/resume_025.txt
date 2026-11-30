@@ -1,0 +1,21 @@
+Brian Tate
+Email: brian_tate@icloud.com
+Phone: (512) 224-4831
+Address: 7885 Lamar Blvd, Austin, TX
+LinkedIn: linkedin.com/in/brian-tate-495
+Education
+ Round Rock High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, Data Structures, Intro to Cybersecurity
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Python, Pandas. Worked with
+teammate David on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with CSS, JavaScript.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with CSS, SQL.
+Skills
+ JavaScript, SQL, Pandas, Python, CSS, Flask
+Activities
+ Math Team, member
+ Coding Club, officer
+Reference
+ Mrs. Wright, Computer Science teacher at Round Rock High School

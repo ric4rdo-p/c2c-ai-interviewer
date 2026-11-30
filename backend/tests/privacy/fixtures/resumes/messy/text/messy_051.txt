@@ -1,0 +1,30 @@
+Hunter Haddad | hunterhaddad29 [at] yahoo [dot] com | 737.378.1763 ext. 2
+ HUNTER HADDAD
+hunterhaddad29 [at] yahoo [dot] com
+737.378.1763 ext. 2
+2061 Riverside Ave, Apt 4B, Austin, TX 78704
+@hunterhaddad.codes
+hunterhaddad.dev
+EDUCATION
+ Lake Travis High School, Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Computer Science A, AP Calculus AB
+PROJECTS
+ Orion Study Planner: schedules study blocks around deadlines. Built with Ruby, Python. Paired with Carlos on
+the backend.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Gatsby, Python.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Flask, Git.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Django, JavaScript.
+Skills
+ Flask, Git, Django, JavaScript, Python, Gatsby, SQL, Ruby, Ada
+Personal
+ DOB: 07/25/2008
+ Student ID: 620870
+ Guardian: Priya Haddad, 737.378.1763 ext. 2
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer

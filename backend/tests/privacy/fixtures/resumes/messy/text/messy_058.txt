@@ -1,0 +1,30 @@
+Will Price | willprice94 [at] yahoo [dot] com | 737 709 4836
+ Will Price
+willprice94 [at] yahoo [dot] com
+willprice.dev
+2590 Congress Ave, Unit 12, Austin, TX 78759
+737 709 4836
+@willprice.codes
+Education
+ Westlake High School (Westlake HS), Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with Jupyter, Git. Paired with Lin on the
+backend.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Git, Jupyter.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Java, SQL.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Git, Rust.
+Skills
+ Java, SQL, Jupyter, Git, Pandas, Julia, Rust, JavaScript, Unity
+Personal
+ DOB: 08/21/2008
+ Student ID: 624313
+ Guardian: Amara Price, 737 709 4836
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer

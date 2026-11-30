@@ -1,0 +1,19 @@
+Lee Dominguez
+Education
+ Round Rock High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, AP Calculus AB, AP Computer Science A
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with HTML, React. Worked with teammate
+Brooke on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with React, C++.
+ Orion Study Planner: schedules study blocks around deadlines. Built with C++, Node.js.
+Skills
+ HTML, Java, JavaScript, React, Node.js, C++
+Activities
+ Coding Club, member
+ Math Team, officer
+Reference
+ Dr. Riley, Computer Science teacher at Round Rock High School
+Contact
+leedominguez@outlook.com - 512-712-9144 - 7521 Mesa Trail, Austin, TX - linkedin.com/in/lee-dominguez-560

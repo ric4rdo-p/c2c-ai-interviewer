@@ -1,0 +1,25 @@
+Ashley Benton
+ashleybenton@gmail.com
++1 512 497 8081
+8499 Mesa Trail, Austin, TX
+linkedin.com/in/ashley-benton-148
+github.com/ashley-benton
+Education
+Hays High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: Intro to Cybersecurity, AP Computer Science A, AP
+Calculus AB
+Projects
+Everest Fitness Log: logs workouts and graphs progress. Built with Git,
+Python. Worked with teammate Hannah on the interface.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+C++, Git.
+Atlas Campus Map: interactive map of building locations. Built with
+Pandas, Git.
+Skills
+Node.js, Python, Pandas, C++, Git, CSS
+Activities
+Coding Club, member
+Coding Club, officer
+Reference
+Ms. Robertson, Computer Science teacher at Hays High School
