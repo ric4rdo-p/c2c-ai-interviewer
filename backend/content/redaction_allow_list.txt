@@ -1,10 +1,12 @@
 # Tech terms that PII redaction must never treat as a name or place.
 # spaCy's name detector sometimes tags words like "Docker" or "asyncio" as a person or location.
 # One term per line, matched without regard to case. Lines starting with # are ignored.
+# A multi-word term only counts when the whole phrase is detected as one span.
 #
-# Leave out terms that are also common first names or surnames (Julia, Ruby, Ada, Swift,
-# Gatsby, Kafka, Perl, Lua): a student or teammate with that name would then go unredacted. Over-redacting
-# those languages is the safer mistake.
+# Leave out terms that are also common first names or surnames, such as Julia, Ruby, Ada,
+# Swift, Pascal, Gatsby, Kafka, Perl, Lua, Jenkins, Cassandra, Claude, BERT, Black, Maya,
+# Phoenix, Sinatra, Ember, Crystal and Tesla. A student or teammate with that name would then
+# go unredacted. Over-redacting those tools is the safer mistake.
 
 # Languages
 Python
@@ -12,12 +14,16 @@ Java
 JavaScript
 TypeScript
 HTML
+HTML5
 CSS
+CSS3
 SQL
 NoSQL
 C
 C++
 C#
+F#
+Objective-C
 Go
 Golang
 Rust
@@ -27,119 +33,439 @@ MATLAB
 R
 Scala
 Bash
+Shell
+PowerShell
 Dart
 Haskell
+OCaml
+Elixir
+Erlang
+Clojure
+Elm
+Groovy
+Zig
+Fortran
+COBOL
+Lisp
+Prolog
 Assembly
 Verilog
+VHDL
 Solidity
+Ruby on Rails
+SwiftUI
+Visual Basic
+VBA
+Sass
+SCSS
+LaTeX
+Markdown
+XML
+WebAssembly
 
-# Frameworks and libraries
+# Web frameworks and libraries
 React
+React.js
 React Native
 Angular
+AngularJS
 Vue
 Vue.js
+Nuxt
+Nuxt.js
 Svelte
+SvelteKit
 Next.js
+Astro
+Remix
+SolidJS
+Node
 Node.js
 Express
 Express.js
+NestJS
+Deno
+Bun
 Flask
 Django
+Django REST Framework
 FastAPI
 Spring
 Spring Boot
+Laravel
+Symfony
+Rails
+.NET
+ASP.NET
+Blazor
 Flutter
+Ionic
+Expo
+Electron
+Tauri
 jQuery
 Bootstrap
 Tailwind
 Tailwind CSS
+Material UI
+MUI
+Chakra UI
+shadcn/ui
 Redux
+Zustand
+Axios
+Prisma
+Sequelize
+Mongoose
+TypeORM
+Hibernate
+Celery
+Pydantic
+SQLAlchemy
+asyncio
+Three.js
+D3.js
+Chart.js
+Socket.IO
+WebSocket
+WebSockets
+UIKit
+Jetpack Compose
+
+# Data science, ML and AI
 Pandas
 NumPy
 SciPy
 Matplotlib
 Seaborn
+Plotly
+Bokeh
+Streamlit
+Gradio
 scikit-learn
+sklearn
 TensorFlow
+TensorFlow Lite
 PyTorch
 Keras
+JAX
+XGBoost
+LightGBM
 OpenCV
+spaCy
+NLTK
 Hugging Face
+Transformers
 LangChain
-SQLAlchemy
-Pydantic
-asyncio
+LlamaIndex
+Ollama
+Llama
+OpenAI
+ChatGPT
+GPT
+GPT-4
+Gemini
+Copilot
+GitHub Copilot
+Polars
+Dask
+Spark
+Apache Spark
+PySpark
+Hadoop
+Airflow
+dbt
+Tableau
+Power BI
+Excel
+Google Sheets
+Jupyter
+Jupyter Notebook
+JupyterLab
+Colab
+Google Colab
+Kaggle
+RStudio
+SPSS
+SAS
+Stata
+Mathematica
+Wolfram Alpha
+LLM
+LLMs
+NLP
+CNN
+RNN
+LSTM
+YOLO
+AI
+ML
+
+# Testing and code quality
 pytest
+unittest
 JUnit
 Jest
+Vitest
+Mocha
+Chai
+Cypress
+Playwright
 Selenium
-Three.js
-D3.js
-Socket.IO
+Storybook
+ESLint
+Prettier
+Ruff
+mypy
+Swagger
+OpenAPI
+Postman
+Insomnia
 
-# Tools and platforms
+# Cloud, DevOps and infrastructure
 Git
 GitHub
 GitHub Actions
+GitHub Pages
 GitLab
+Bitbucket
 Docker
+Docker Compose
 Kubernetes
+Helm
+Terraform
+Ansible
+CircleCI
+Travis CI
+Vagrant
+Prometheus
+Grafana
+Elasticsearch
+Kibana
+Nginx
+Apache
 AWS
+EC2
+S3
+Lambda
+AWS Lambda
 Azure
 GCP
 Google Cloud
+Cloud Run
+App Engine
 Firebase
+Supabase
 Heroku
 Vercel
 Netlify
-Linux
-Ubuntu
-Unix
-macOS
-Windows
-Android
-iOS
-Xcode
-Jupyter
-Jupyter Notebook
-Colab
-VS Code
-Figma
-Postman
-Jira
-Notion
-Slack
-Unity
-Unreal Engine
-Arduino
-Raspberry Pi
-Tableau
-Excel
-Power BI
-Kaggle
-Replit
-Scratch
-npm
-pip
-Vite
-Webpack
-Nginx
-Redis
-GraphQL
-REST
-JSON
-YAML
-API
-APIs
-CI/CD
+Render
+Railway
+Cloudflare
+DigitalOcean
+Linode
 
 # Databases
 MySQL
 PostgreSQL
 Postgres
 SQLite
+MariaDB
+SQL Server
+Oracle
 MongoDB
-Supabase
+Redis
 DynamoDB
+Firestore
+Cosmos DB
+Neo4j
 Snowflake
+BigQuery
+Redshift
+Pinecone
+
+# Protocols, formats and concepts
+REST
+RESTful
+GraphQL
+gRPC
+HTTP
+HTTPS
+TCP/IP
+DNS
+SSH
+OAuth
+JWT
+JSON
+YAML
+CSV
+API
+APIs
+SDK
+CLI
+CI/CD
+OOP
+DSA
+Agile
+Scrum
+Kanban
+Frontend
+Backend
+Full Stack
+
+# Package managers and build tools
+npm
+pnpm
+Yarn
+pip
+Conda
+Anaconda
+Poetry
+uv
+Homebrew
+Vite
+Webpack
+Babel
+Gradle
+Maven
+CMake
+Make
+
+# Operating systems and browsers
+Linux
+Ubuntu
+Debian
+Fedora
+Arch Linux
+Kali Linux
+Unix
+macOS
+Windows
+Android
+iOS
+ChromeOS
+Chrome
+Firefox
+
+# Editors, IDEs and productivity tools
+VS Code
+Visual Studio
+Visual Studio Code
+IntelliJ
+IntelliJ IDEA
+PyCharm
+WebStorm
+Android Studio
+Xcode
+Eclipse
+Vim
+Neovim
+Emacs
+Sublime Text
+Replit
+Glitch
+CodePen
+Figma
+Canva
+Photoshop
+Illustrator
+Notion
+Slack
+Discord
+Trello
+Asana
+Jira
+Confluence
+Miro
+Zoom
+Microsoft Teams
+Google Docs
+Google Slides
+Google Drive
+PowerPoint
+Microsoft Office
+Office 365
+WordPress
+Wix
+Squarespace
+Webflow
+Shopify
+Zapier
+Twilio
+Stripe
+Auth0
+
+# Games, hardware, robotics and design
+Unity
+Unreal Engine
+Godot
+GameMaker
+Roblox
+Roblox Studio
+Minecraft
+Blender
+Arduino
+Raspberry Pi
+ESP32
+micro:bit
+ROS
+Tinkercad
+Fusion 360
+SolidWorks
+AutoCAD
+Onshape
+LEGO Mindstorms
+FIRST Robotics
+FRC
+FTC
+VEX
+VEX Robotics
+
+# Security tools
+Wireshark
+Nmap
+Metasploit
+Burp Suite
+TryHackMe
+Hack The Box
+picoCTF
+CTF
+
+# Learning platforms and school programs
+Scratch
+Code.org
+LeetCode
+HackerRank
+Codecademy
+freeCodeCamp
+Khan Academy
+Coursera
+Udemy
+edX
+AP Computer Science
+AP Computer Science A
+AP Computer Science Principles
+AP CSA
+AP CSP
+Devpost
+MLH
+
+# Tech companies
+Google
+Microsoft
+Amazon
+Apple
+Meta
+Netflix
+IBM
+Intel
+NVIDIA
+AMD
+Adobe
+Salesforce
+Spotify
+Uber
+Airbnb
+Dell
+Cisco
+Samsung

@@ -21,7 +21,11 @@ FIXTURES = Path(__file__).parent / "fixtures" / "resumes"
 RESUME_SETS = sorted(p.name for p in FIXTURES.iterdir() if p.is_dir())
 # Languages that are also common names. They are left off the allow-list on purpose, so a
 # person with that name is never let through, which means the language gets redacted too.
-NAME_LIKE_TERMS = {"Ada", "Gatsby", "Julia", "Ruby", "Swift"}
+NAME_LIKE_TERMS = {
+    "Ada", "BERT", "Black", "Cassandra", "Claude", "Crystal", "Ember", "Gatsby", "Jenkins",
+    "Julia", "Kafka", "Lua", "Maya", "Pascal", "Perl", "Phoenix", "Ruby", "Sinatra", "Swift",
+    "Tesla",
+}  # fmt: skip
 
 
 def flat(text: str) -> str:
@@ -112,6 +116,23 @@ def test_tech_terms_in_fake_resumes_survive(name):
         ),
         ("I used Python and Pandas to analyze air quality data.", [], ["Python", "Pandas"]),
         ("I want to work at Google or Microsoft someday.", [], ["Google", "Microsoft"]),
+        (
+            "I deployed it on Vercel with Supabase, wrote tests in Playwright, and tracked work "
+            "in Trello. My partner Keisha built the Godot prototype.",
+            ["Keisha"],
+            ["Vercel", "Supabase", "Playwright", "Trello", "Godot"],
+        ),
+        (
+            "In FIRST Robotics I programmed the robot in Java and trained a YOLO model with "
+            "PyTorch on a Raspberry Pi, using Terraform and Grafana for our dashboard.",
+            [],
+            ["Java", "YOLO", "PyTorch", "Raspberry Pi", "Terraform", "Grafana"],
+        ),
+        (
+            "My teammate Jenkins set up the pipeline while I wrote the Streamlit app.",
+            ["Jenkins"],
+            ["Streamlit"],
+        ),
     ],
 )
 def test_fake_interview_answers(answer, must_go, must_stay):
