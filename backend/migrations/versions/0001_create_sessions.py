@@ -14,7 +14,6 @@ def upgrade() -> None:
         "sessions",
         sa.Column("session_id", sa.String(32), primary_key=True),
         sa.Column("student_id", sa.String(128), nullable=False),
-        sa.Column("track", sa.String(16), nullable=False),
         sa.Column("state", sa.String(32), nullable=False),
         sa.Column("started_at", sa.DateTime(timezone=True), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), nullable=False),

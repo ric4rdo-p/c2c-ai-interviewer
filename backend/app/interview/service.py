@@ -14,7 +14,7 @@ from app.interview.rules import analyze_answer, next_move
 from app.interview.state import transition
 from app.privacy.redaction import redact
 from app.providers.llm import LLMResult
-from app.storage.records import LLMCall, Session, State, Track, Turn
+from app.storage.records import LLMCall, Session, State, Turn
 from app.storage.repository import SessionRepository
 
 log = logging.getLogger("ai_interviewer")
@@ -47,12 +47,11 @@ class InterviewService:
         self._settings = settings
         self._now = clock
 
-    def start(self, student_id: str, track: Track) -> Session:
+    def start(self, student_id: str) -> Session:
         now = self._now()
         session = Session(
             session_id=uuid.uuid4().hex,
             student_id=student_id,
-            track=track,
             state=State.CREATED,
             started_at=now,
             updated_at=now,

@@ -3,8 +3,8 @@ from app.privacy.redaction import RedactedText
 from app.storage.records import LLMCall
 
 
-def start(client, track="back_end", student="stu-1"):
-    r = client.post("/sessions", json={"student_id": student, "track": track})
+def start(client, student="stu-1"):
+    r = client.post("/sessions", json={"student_id": student})
     assert r.status_code == 201, r.text
     return r.json()
 
@@ -27,9 +27,8 @@ def test_start_returns_first_question(client):
 
 
 def test_start_validates_input(client):
-    assert client.post("/sessions", json={"student_id": "s", "track": "devops"}).status_code == 422
-    assert client.post("/sessions", json={"student_id": "", "track": "ml"}).status_code == 422
-    assert client.post("/sessions", json={"track": "ml"}).status_code == 422
+    assert client.post("/sessions", json={"student_id": ""}).status_code == 422
+    assert client.post("/sessions", json={}).status_code == 422
 
 
 def test_unknown_session_is_404(client):
@@ -49,7 +48,7 @@ def test_answer_validation(client):
 
 
 def test_full_interview_follows_plan_and_ends(client):
-    sid = start(client, track="ml")["session_id"]
+    sid = start(client)["session_id"]
     answers = run_to_end(client, sid)
     # 6 planned questions, each with one follow-up
     assert answers == 12

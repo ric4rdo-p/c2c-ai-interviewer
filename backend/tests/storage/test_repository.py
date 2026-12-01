@@ -111,13 +111,11 @@ def test_migration_moves_old_json_sessions_into_tables(tmp_path, monkeypatch):
     with sa.create_engine(url).begin() as db:
         db.execute(
             sa.text(
-                "INSERT INTO sessions VALUES "
-                "(:id, :student, :track, :state, :started, :updated, :data)"
+                "INSERT INTO sessions VALUES (:id, :student, :state, :started, :updated, :data)"
             ),
             {
                 "id": old.session_id,
                 "student": old.student_id,
-                "track": old.track,
                 "state": old.state.value,
                 "started": old.started_at.isoformat(),
                 "updated": old.updated_at.isoformat(),

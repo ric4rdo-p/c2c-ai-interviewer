@@ -18,7 +18,7 @@ Settings come from environment variables prefixed `AI_INTERVIEWER_`; see `app/co
 
 | Method and path | Purpose |
 | --- | --- |
-| `POST /sessions` | Start an interview (`student_id`, `track`). Returns the session ID and first question. |
+| `POST /sessions` | Start an interview (`student_id`). Returns the session ID and first question. |
 | `GET /sessions/{id}` | Current state and progress. |
 | `POST /sessions/{id}/answers` | Submit a text answer. Returns the next question or follow-up, or `end`. |
 | `POST /sessions/{id}/end` | Finish early. Moves to `awaiting_feedback`. |

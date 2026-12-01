@@ -81,14 +81,14 @@ def make_service() -> InterviewService:
 
 def test_service_records_calls_at_the_current_time():
     service = make_service()
-    session = service.start("stu-1", "ml")
+    session = service.start("stu-1")
     call = service.record_llm_call(session, luna_result(2_000, 500), purpose="analyze")
     assert call.at == NOW and session.llm_calls == [call]
 
 
 def test_service_logs_session_total_when_it_finishes(caplog):
     service = make_service()
-    session = service.start("stu-1", "ml")
+    session = service.start("stu-1")
     service.end(session.session_id)
     with caplog.at_level(logging.INFO):
         assert service.feedback(session.session_id).state == State.COMPLETE

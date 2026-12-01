@@ -20,7 +20,7 @@ class Question(BaseModel):
 
 
 def load_bank(path: Path) -> Bank:
-    """Questions grouped by category (behavioral, technical, front_end, back_end, ml)."""
+    """Questions grouped by category (behavioral, technical)."""
     raw = json.loads(path.read_text(encoding="utf-8"))
     return {category: [Question(**q) for q in qs] for category, qs in raw["categories"].items()}
 
@@ -31,6 +31,5 @@ def pick_question(session: Session, bank: Bank, settings: Settings) -> Question 
     if len(asked) >= len(settings.question_plan):
         return None
     category = settings.question_plan[len(asked)]
-    category = session.track if category == "track" else category
     asked_ids = {t.question_id for t in asked}
     return next((q for q in bank.get(category, []) if q.id not in asked_ids), None)

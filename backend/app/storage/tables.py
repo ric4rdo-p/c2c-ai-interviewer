@@ -38,7 +38,6 @@ class SessionRow(Base):
 
     session_id: Mapped[str] = mapped_column(String(32), primary_key=True)
     student_id: Mapped[str] = mapped_column(String(128))
-    track: Mapped[str] = mapped_column(String(16))
     state: Mapped[str] = mapped_column(String(32))
     started_at: Mapped[datetime] = mapped_column(UtcDateTime)
     updated_at: Mapped[datetime] = mapped_column(UtcDateTime)

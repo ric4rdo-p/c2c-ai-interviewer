@@ -32,7 +32,7 @@ def build_router(service: InterviewService) -> APIRouter:
 
     @router.post("/sessions", response_model=StartResponse, status_code=201)
     def start_session(request: StartRequest) -> StartResponse:
-        session = service.start(request.student_id, request.track)
+        session = service.start(request.student_id)
         return StartResponse(
             session_id=session.session_id,
             state=session.state,
@@ -45,7 +45,6 @@ def build_router(service: InterviewService) -> APIRouter:
         session = service.get(session_id)
         return SessionView(
             session_id=session.session_id,
-            track=session.track,
             state=session.state,
             turn_count=session.turn_count,
             started_at=session.started_at,

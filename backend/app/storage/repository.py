@@ -62,7 +62,6 @@ def _session_row(session: Session) -> SessionRow:
     return SessionRow(
         session_id=session.session_id,
         student_id=session.student_id,
-        track=session.track,
         state=session.state.value,
         started_at=session.started_at,
         updated_at=session.updated_at,
@@ -107,7 +106,6 @@ def _to_session(row: SessionRow, turns: list[TurnRow], calls: list[LLMCallRow]) 
     return Session(
         session_id=row.session_id,
         student_id=row.student_id,
-        track=row.track,
         state=State(row.state),
         started_at=row.started_at,
         updated_at=row.updated_at,

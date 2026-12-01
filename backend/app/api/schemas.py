@@ -5,12 +5,11 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.storage.records import Feedback, Session, State, Track
+from app.storage.records import Feedback, Session, State
 
 
 class StartRequest(BaseModel):
     student_id: str = Field(min_length=1, max_length=128)
-    track: Track
 
 
 class AnswerRequest(BaseModel):
@@ -38,7 +37,6 @@ class AnswerResponse(BaseModel):
 
 class SessionView(BaseModel):
     session_id: str
-    track: Track
     state: State
     turn_count: int
     started_at: datetime

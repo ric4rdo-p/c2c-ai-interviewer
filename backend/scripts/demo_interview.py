@@ -18,11 +18,10 @@ CANNED = "This is a placeholder answer for the demo."
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", help="base URL of a running server; default runs in-process")
-    parser.add_argument("--track", default="back_end", choices=["front_end", "back_end", "ml"])
     args = parser.parse_args()
 
     client = httpx.Client(base_url=args.url) if args.url else _in_process_client()
-    _run_interview(client, args.track)
+    _run_interview(client)
     return 0
 
 
@@ -32,8 +31,8 @@ def _in_process_client() -> TestClient:
     return TestClient(app)
 
 
-def _run_interview(client: httpx.Client, track: str) -> None:
-    response = client.post("/sessions", json={"student_id": "demo-student", "track": track})
+def _run_interview(client: httpx.Client) -> None:
+    response = client.post("/sessions", json={"student_id": "demo-student"})
     response.raise_for_status()
     start = response.json()
     session_id = start["session_id"]

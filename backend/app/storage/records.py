@@ -6,8 +6,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Track = Literal["front_end", "back_end", "ml"]
-
 
 class State(StrEnum):
     CREATED = "created"
@@ -58,7 +56,6 @@ class Feedback(BaseModel):
 class Session(BaseModel):
     session_id: str
     student_id: str
-    track: Track
     state: State
     started_at: datetime
     updated_at: datetime

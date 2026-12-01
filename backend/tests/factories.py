@@ -11,7 +11,6 @@ def make_session(session_id: str = "s1") -> Session:
     return Session(
         session_id=session_id,
         student_id="stu-1",
-        track="ml",
         state=State.IN_PROGRESS,
         started_at=NOW,
         updated_at=NOW,
