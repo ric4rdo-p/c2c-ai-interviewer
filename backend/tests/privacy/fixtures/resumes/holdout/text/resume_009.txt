@@ -1,0 +1,21 @@
+Rachel Baker
+Email: rachel.baker65@icloud.com
+Phone: 512-241-6795
+Address: 5299 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/rachel-baker-434
+Education
+ Reagan High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Calculus AB, AP Computer Science A
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with HTML, Python. Worked with
+teammate Catherine on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with JavaScript, C++.
+ Nova Weather App: shows a five day forecast from a public API. Built with HTML, Flask.
+Skills
+ C++, HTML, Git, JavaScript, Python, Flask
+Activities
+ National Honor Society, member
+ Coding Club, officer
+Reference
+ Mr. Davila, Computer Science teacher at Reagan High School

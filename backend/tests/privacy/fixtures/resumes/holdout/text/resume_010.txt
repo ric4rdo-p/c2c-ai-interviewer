@@ -1,0 +1,25 @@
+Michael Baker
+michael.baker25@outlook.com
++1 512 460 4002
+2538 Oak Hollow Dr, Austin, TX
+linkedin.com/in/michael-baker-759
+github.com/michaelbaker
+Education
+Hays High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Computer Science A, AP Calculus AB, Data
+Structures
+Projects
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+C++, Flask. Worked with teammate Jason on the interface.
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with React, C++.
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with Java, JavaScript.
+Skills
+JavaScript, C++, HTML, React, Flask, Java
+Activities
+Math Team, member
+Coding Club, officer
+Reference
+Mr. Mccall, Computer Science teacher at Hays High School

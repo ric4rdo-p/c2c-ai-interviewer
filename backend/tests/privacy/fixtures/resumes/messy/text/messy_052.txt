@@ -1,0 +1,30 @@
+Dmitri Al-Farsi | dmitrialfarsi52@gmail.com | 737 721 7345
+ Dmitri Al-Farsi
+737 721 7345
+9496 Pecan St, Austin, TX 78660
+@dmitrialfarsi.codes
+dmitrialfarsi.dev
+dmitrialfarsi52@gmail.com
+Education
+ Vandegrift High School, Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Gatsby, Django. Paired with
+Hannah on the backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Django, Gatsby.
+ Nova Weather App: shows a five day forecast from a public API. Built with React, Spring Boot.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Spring Boot, Rust.
+Skills
+ Java, Pandas, Unity, Spring Boot, Node.js, Django, Rust, React, Gatsby
+Personal
+ DOB: 11/04/2010
+ Student ID: 704688
+ Guardian: Priya Al-Farsi, 737 721 7345
+Activities
+ National Honor Society, member
+ Coding Club, officer
+ National Honor Society, member
+ Coding Club, officer
+ National Honor Society, member
+ Coding Club, officer

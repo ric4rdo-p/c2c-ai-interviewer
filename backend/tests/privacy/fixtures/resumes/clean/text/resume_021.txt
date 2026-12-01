@@ -1,0 +1,21 @@
+Thomas Young
+Email: thomas.young82@icloud.com
+Phone: (737) 915-2837
+Address: 1252 Barton Springs Rd, Austin, TX
+LinkedIn: linkedin.com/in/thomas-young-696
+Education
+ Akins High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, Data Structures, AP Computer Science A
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Git, CSS. Worked with teammate
+Elizabeth on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Python, CSS.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Python, C++.
+Skills
+ C++, Python, Node.js, Git, CSS, HTML
+Activities
+ Math Team, member
+ National Honor Society, officer
+Reference
+ Ms. Brown, Computer Science teacher at Akins High School

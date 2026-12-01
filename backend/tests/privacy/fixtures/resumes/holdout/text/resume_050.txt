@@ -1,0 +1,25 @@
+Kyle Carpenter
+kyle.carpenter@icloud.com
+(512) 869-3989
+8414 Mesa Trail, Austin, TX
+linkedin.com/in/kyle-carpenter-424
+github.com/kylecarpenter
+Education
+Westlake High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: Data Structures, AP Calculus AB, AP Computer
+Science A
+Projects
+Atlas Campus Map: interactive map of building locations. Built with C++,
+JavaScript. Worked with teammate Susan on the interface.
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with Python, Flask.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+JavaScript, HTML.
+Skills
+SQL, HTML, Python, JavaScript, Flask, C++
+Activities
+Coding Club, member
+Coding Club, officer
+Reference
+Ms. Butler, Computer Science teacher at Westlake High School

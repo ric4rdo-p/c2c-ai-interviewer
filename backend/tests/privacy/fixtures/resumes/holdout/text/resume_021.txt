@@ -1,0 +1,21 @@
+Colin Thomas
+Email: colin_thomas99@student.austinisd.org
+Phone: 512-491-6711
+Address: 622 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/colin-thomas-943
+Education
+ Crockett High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with HTML, JavaScript. Worked with
+teammate Grant on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Pandas, JavaScript.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Git, Node.js.
+Skills
+ Node.js, CSS, JavaScript, Git, Pandas, HTML
+Activities
+ Coding Club, member
+ Robotics Club, officer
+Reference
+ Mrs. Thompson, Computer Science teacher at Crockett High School

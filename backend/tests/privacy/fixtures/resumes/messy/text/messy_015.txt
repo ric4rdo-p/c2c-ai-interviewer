@@ -1,0 +1,29 @@
+Faith Cook | faithcook53@outlook.com | 512.299.3847 ext. 2
+ Faith Cook
+5446 Congress Ave, Austin, TX 78613
+512.299.3847 ext. 2
+faithcook53@outlook.com
+faithcook.dev
+@faithcook.codes
+Education
+ Hays High School, Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Intro to Cybersecurity, Data Structures
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Flask, Ruby. Paired with Mateo on the backend.
+ Orion Study Planner: schedules study blocks around deadlines. Built with C++, Unity.
+ Nova Weather App: shows a five day forecast from a public API. Built with Flask, JavaScript.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Pandas, JavaScript.
+Skills
+ Flask, JavaScript, Unity, Gatsby, Ruby, React, Rust, Pandas, C++
+Personal
+ DOB: 05/24/2010
+ Student ID: 143067
+ Guardian: David Cook, 512.299.3847 ext. 2
+Activities
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer

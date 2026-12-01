@@ -1,0 +1,26 @@
+Steven Anderson
+steven_anderson@icloud.com
+512.352.1550
+4020 Pecan St, Austin, TX
+linkedin.com/in/steven-anderson-91
+7
+github.com/sanderson
+Education
+Anderson High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: Data Structures, AP Computer Science A, AP
+Calculus AB
+Projects
+Orion Study Planner: schedules study blocks around deadlines. Built with
+C++, SQL. Worked with teammate David on the interface.
+Nova Weather App: shows a five day forecast from a public API. Built with
+CSS, Python.
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+JavaScript, C++.
+Skills
+Java, Python, CSS, JavaScript, C++, SQL
+Activities
+Robotics Club, member
+Coding Club, officer
+Reference
+Mrs. Griffin, Computer Science teacher at Anderson High School

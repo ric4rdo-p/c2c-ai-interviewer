@@ -1,0 +1,30 @@
+Luis Ángel Wood | luisngelwood15@gmail.com | 512 458 4019
+ Luis Ángel Wood
+512 458 4019
+luisngelwood15@gmail.com
+luisngelwood.dev
+@luisngelwood.codes
+4372 Congress Ave, #305, Austin, TX 78704
+Education
+ Anderson High School (Anderson HS), Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with JavaScript, Jupyter. Paired with
+Omar on the backend.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Django, Gatsby.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with C++, Pandas.
+ Atlas Campus Map: interactive map of building locations. Built with Pandas, SQL.
+Skills
+ Jupyter, C++, Django, SQL, Pandas, Julia, JavaScript, Unity, Gatsby
+Personal
+ DOB: 04/03/2008
+ Student ID: 148347
+ Guardian: Chen Wood, 512 458 4019
+Activities
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer

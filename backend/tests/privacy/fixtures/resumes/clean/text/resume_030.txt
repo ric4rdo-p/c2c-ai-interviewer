@@ -1,0 +1,25 @@
+Michael Wood
+michael.wood7@icloud.com
+(737) 254-7355
+2725 Congress Ave, Austin, TX
+linkedin.com/in/michael-wood-514
+github.com/mwood
+Education
+Crockett High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Computer Science A, Data Structures, Intro to
+Cybersecurity
+Projects
+Everest Fitness Log: logs workouts and graphs progress. Built with
+Pandas, Python. Worked with teammate Nicole on the interface.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+HTML, JavaScript.
+Atlas Campus Map: interactive map of building locations. Built with
+Pandas, HTML.
+Skills
+HTML, Python, Flask, Git, JavaScript, Pandas
+Activities
+National Honor Society, member
+Robotics Club, officer
+Reference
+Ms. Rosario, Computer Science teacher at Crockett High School

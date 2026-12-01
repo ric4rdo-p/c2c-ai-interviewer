@@ -1,0 +1,21 @@
+Laura Hale
+Email: laura.hale36@outlook.com
+Phone: 512.469.6966
+Address: 9063 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/laura-hale-135
+Education
+ Bowie High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, Intro to Cybersecurity, AP Computer Science A
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Python, Flask. Worked with
+teammate John on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Python, React.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Java, SQL.
+Skills
+ Python, React, Flask, Java, SQL, JavaScript
+Activities
+ Robotics Club, member
+ Math Team, officer
+Reference
+ Mrs. Andrews, Computer Science teacher at Bowie High School

@@ -1,0 +1,25 @@
+Dustin Baker
+dustin_baker43@icloud.com
+737.610.3643
+6236 Riverside Ave, Austin, TX
+linkedin.com/in/dustin-baker-259
+github.com/dbaker
+Education
+Westlake High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Computer Science A, Intro to Cybersecurity, AP
+Calculus AB
+Projects
+Everest Fitness Log: logs workouts and graphs progress. Built with C++,
+CSS. Worked with teammate Jared on the interface.
+Nova Weather App: shows a five day forecast from a public API. Built with
+Node.js, JavaScript.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with Node.js,
+C++.
+Skills
+SQL, Node.js, React, JavaScript, C++, CSS
+Activities
+Robotics Club, member
+Math Team, officer
+Reference
+Dr. Hoffman, Computer Science teacher at Westlake High School

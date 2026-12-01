@@ -1,0 +1,18 @@
+James Mayo
+2501 Lamar Blvd, Austin, TX | (512) 514-3942 | james.mayo45@icloud.com | github.com/jmayo
+Education
+ Reagan High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, Data Structures, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with C++, Flask. Worked with teammate
+Amanda on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Pandas, Java.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Pandas, SQL.
+Skills
+ Java, HTML, C++, SQL, Pandas, Flask
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+Reference
+ Mr. Murray, Computer Science teacher at Reagan High School

@@ -1,0 +1,30 @@
+Luis Ángel Wood | luisngelwood31@yahoo.com | 512 - 686 - 9396
+ LUIS ÁNGEL WOOD
+luisngelwood31@yahoo.com
+luisngelwood.dev
+331 Mesa Trail, Austin, TX 78704
+512 - 686 - 9396
+@luisngelwood.codes
+EDUCATION
+ McCallum High, Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Computer Science A, Intro to Cybersecurity
+PROJECTS
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Node.js, Spring Boot. Paired with
+Hannah on the backend.
+ Atlas Campus Map: interactive map of building locations. Built with HTML, Julia.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with HTML, Jupyter.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Julia, Jupyter.
+Skills
+ Node.js, Julia, Swift, HTML, Pandas, Python, CSS, Spring Boot, Jupyter
+Personal
+ DOB: 03/26/2008
+ Student ID: 343998
+ Guardian: Maria Wood, 512 - 686 - 9396
+Activities
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer

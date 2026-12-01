@@ -1,0 +1,18 @@
+Robert Stone
+9096 Congress Ave, Austin, TX | (737) 677-8640 | robertstone68@icloud.com | github.com/robert87
+Education
+ Lake Travis High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, Intro to Cybersecurity, Data Structures
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, Flask. Worked with teammate
+Katherine on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with SQL, Pandas.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Git, Flask.
+Skills
+ Java, Git, SQL, CSS, Flask, Pandas
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+Reference
+ Dr. Hernandez, Computer Science teacher at Lake Travis High School

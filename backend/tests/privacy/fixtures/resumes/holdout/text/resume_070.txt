@@ -1,0 +1,25 @@
+Mark Bryan
+mark_bryan@student.austinisd.org
+512.258.4157
+9075 Bluebonnet Ln, Austin, TX
+linkedin.com/in/mark-bryan-750
+github.com/mbryan
+Education
+Hays High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: AP Computer Science A, Intro to Cybersecurity,
+Data Structures
+Projects
+Nova Weather App: shows a five day forecast from a public API. Built with
+Java, Python. Worked with teammate Edward on the interface.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with Pandas,
+Git.
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with Java, Python.
+Skills
+Git, Flask, Python, Pandas, Java, Node.js
+Activities
+Robotics Club, member
+National Honor Society, officer
+Reference
+Mr. Miller, Computer Science teacher at Hays High School

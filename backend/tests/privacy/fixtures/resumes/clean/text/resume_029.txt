@@ -1,0 +1,21 @@
+Michelle Fields
+Email: michellefields@student.austinisd.org
+Phone: +1 512 644 3565
+Address: 1960 Bluebonnet Ln, Austin, TX
+LinkedIn: linkedin.com/in/michelle-fields-691
+Education
+ Austin High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with React, Pandas. Worked with teammate
+Joshua on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Python, React.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Node.js, React.
+Skills
+ JavaScript, Python, Node.js, Git, Pandas, React
+Activities
+ Coding Club, member
+ Coding Club, officer
+Reference
+ Mrs. Perry, Computer Science teacher at Austin High School

@@ -1,0 +1,21 @@
+Hunter Price
+Email: hunterprice@student.austinisd.org
+Phone: (512) 275-9401
+Address: 8667 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/hunter-price-939
+Education
+ Akins High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, AP Computer Science A, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with React, JavaScript. Worked with teammate
+Erika on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with CSS, C++.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with CSS, React.
+Skills
+ Python, SQL, JavaScript, C++, CSS, React
+Activities
+ Math Team, member
+ Robotics Club, officer
+Reference
+ Mrs. Munoz, Computer Science teacher at Akins High School

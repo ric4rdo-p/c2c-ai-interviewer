@@ -1,0 +1,21 @@
+Faith Roberts
+Email: faith.roberts@icloud.com
+Phone: (512) 985-4288
+Address: 3254 Congress Ave, Austin, TX
+LinkedIn: linkedin.com/in/faith-roberts-311
+Education
+ Crockett High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, AP Computer Science A, AP Calculus AB
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with CSS, SQL. Worked with teammate
+Brenda on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Git, CSS.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with SQL, C++.
+Skills
+ CSS, SQL, React, C++, Git, JavaScript
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Ms. Williams, Computer Science teacher at Crockett High School

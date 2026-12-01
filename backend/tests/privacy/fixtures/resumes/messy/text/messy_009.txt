@@ -1,0 +1,30 @@
+Kwame Mbeki | kwamembeki95@outlook.com | (512)2366506
+ Kwame Mbeki
+3687 Riverside Ave, Austin, TX 78745
+kwamembeki.dev
+(512)2366506
+kwamembeki95@outlook.com
+@kwamembeki.codes
+Education
+ Crockett H.S., Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, Data Structures, AP Calculus AB
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Swift, Python. Paired with Mateo on the
+backend.
+ Orion Study Planner: schedules study blocks around deadlines. Built with CSS, Swift.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Pandas, Python.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Java, SQL.
+Skills
+ Julia, Swift, Java, Python, Pandas, CSS, Spring Boot, React, SQL
+Personal
+ DOB: 07/02/2008
+ Student ID: 915336
+ Guardian: Amara Mbeki, (512)2366506
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer

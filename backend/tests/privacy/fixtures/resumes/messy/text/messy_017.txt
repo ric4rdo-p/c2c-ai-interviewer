@@ -1,0 +1,30 @@
+Kwame Tran | kwametran81 [at] yahoo [dot] com | 512 - 714 - 5211
+ Kwame Tran
+kwametran81 [at] yahoo [dot] com
+kwametran.dev
+@kwametran.codes
+4902 Sunset Way, Apt 4B, Austin, TX 78745
+512 - 714 - 5211
+Education
+ Anderson High, Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, Data Structures, AP Computer Science A
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Ada, Flask. Paired with Omar on
+the backend.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Jupyter, Flask.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Flask, Python.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with CSS, Ada.
+Skills
+ Ada, Django, Git, React, Jupyter, Flask, Python, Pandas, CSS
+Personal
+ DOB: 09/06/2010
+ Student ID: 111727
+ Guardian: Amara Tran, 512 - 714 - 5211
+Activities
+ National Honor Society, member
+ Coding Club, officer
+ National Honor Society, member
+ Coding Club, officer
+ National Honor Society, member
+ Coding Club, officer

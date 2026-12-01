@@ -1,0 +1,30 @@
+Hope Patel | hopepatel2@gmail.com | (737)4262305
+ HOPE PATEL
+(737)4262305
+@hopepatel.codes
+1288 Oak Hollow Dr, Austin, TX 78613
+hopepatel.dev
+hopepatel2@gmail.com
+EDUCATION
+ Anderson HS, Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, Intro to Cybersecurity, Data Structures
+PROJECTS
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with SQL, Unity. Paired with Hannah on
+the backend.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Flask, JavaScript.
+ Orion Study Planner: schedules study blocks around deadlines. Built with React, SQL.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Ruby, React.
+Skills
+ Unity, HTML, Ruby, Flask, Julia, JavaScript, SQL, Swift, React
+Personal
+ DOB: 11/19/2009
+ Student ID: 518461
+ Guardian: Chen Patel, (737)4262305
+Activities
+ Robotics Club, member
+ Math Team, officer
+ Robotics Club, member
+ Math Team, officer
+ Robotics Club, member
+ Math Team, officer

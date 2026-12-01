@@ -1,0 +1,30 @@
+Rose Yoon | roseyoon30 [at] gmail [dot] com | 737 538 8871
+ Rose Yoon
+@roseyoon.codes
+roseyoon30 [at] gmail [dot] com
+roseyoon.dev
+737 538 8871
+6188 Pecan St, #305, Austin, TX 78745
+Education
+ Lake Travis High School (Lake Travis HS), Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Computer Science A, AP Calculus AB
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Pandas, Jupyter. Paired with Priya on the
+backend.
+ Nova Weather App: shows a five day forecast from a public API. Built with Pandas, Swift.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Flask, Pandas.
+ Orion Study Planner: schedules study blocks around deadlines. Built with SQL, Ada.
+Skills
+ Ada, Swift, SQL, Django, Jupyter, Git, Flask, Rust, Pandas
+Personal
+ DOB: 06/01/2010
+ Student ID: 963447
+ Guardian: Maria Yoon, 737 538 8871
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer

@@ -1,0 +1,30 @@
+Luis Ángel Wood | luisngelwood77@yahoo.com | 737 599 3879
+ Luis Ángel Wood
+737 599 3879
+luisngelwood.dev
+luisngelwood77@yahoo.com
+2627 Pecan St, Apt 4B, Austin, TX 78613
+@luisngelwood.codes
+Education
+ Akins High School, Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Ruby, Pandas. Paired with Mateo on the
+backend.
+ Nova Weather App: shows a five day forecast from a public API. Built with Python, Rust.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Spring Boot, C++.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with SQL, Spring Boot.
+Skills
+ Rust, Ruby, Pandas, Spring Boot, React, Git, Python, C++, SQL
+Personal
+ DOB: 08/09/2008
+ Student ID: 759549
+ Guardian: Priya Wood, 737 599 3879
+Activities
+ Coding Club, member
+ Robotics Club, officer
+ Coding Club, member
+ Robotics Club, officer
+ Coding Club, member
+ Robotics Club, officer

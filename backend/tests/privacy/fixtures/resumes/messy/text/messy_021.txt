@@ -1,0 +1,30 @@
+Priyanka Singh | priyankasingh35@yahoo.com | 737 - 522 - 8600
+ Priyanka Singh
+priyankasingh35@yahoo.com
+@priyankasingh.codes
+737 - 522 - 8600
+4392 Mesa Trail, #305, Austin, TX 78745
+priyankasingh.dev
+Education
+ Hendrickson HS, Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, AP Computer Science A, AP Calculus AB
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Python, Rust. Paired with Omar on
+the backend.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Flask, Python.
+ Nova Weather App: shows a five day forecast from a public API. Built with Rust, React.
+ Atlas Campus Map: interactive map of building locations. Built with Unity, CSS.
+Skills
+ React, Django, Unity, Rust, SQL, Python, JavaScript, CSS, Flask
+Personal
+ DOB: 12/02/2008
+ Student ID: 726535
+ Guardian: David Singh, 737 - 522 - 8600
+Activities
+ Math Team, member
+ Coding Club, officer
+ Math Team, member
+ Coding Club, officer
+ Math Team, member
+ Coding Club, officer

@@ -1,0 +1,18 @@
+Mario Baker
+1244 Congress Ave, Austin, TX | +1 512 288 8104 | mariobaker@icloud.com | github.com/mariobaker
+Education
+ Anderson High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, Intro to Cybersecurity, Data Structures
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with C++, Python. Worked with
+teammate Edward on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with HTML, Flask.
+ Atlas Campus Map: interactive map of building locations. Built with Java, Flask.
+Skills
+ Java, HTML, C++, Python, Flask, Git
+Activities
+ National Honor Society, member
+ Coding Club, officer
+Reference
+ Dr. Curtis, Computer Science teacher at Anderson High School

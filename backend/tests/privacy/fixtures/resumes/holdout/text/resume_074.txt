@@ -1,0 +1,25 @@
+Mark Bell
+mark_bell57@icloud.com
+737.796.8420
+3865 Mesa Trail, Austin, TX
+linkedin.com/in/mark-bell-119
+github.com/mark77
+Education
+Anderson High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: Intro to Cybersecurity, AP Calculus AB, AP
+Computer Science A
+Projects
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with Pandas, SQL. Worked with teammate Jacob on the interface.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+SQL, Flask.
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with Flask, C++.
+Skills
+C++, Flask, Node.js, SQL, Pandas, HTML
+Activities
+Math Team, member
+Coding Club, officer
+Reference
+Mr. White, Computer Science teacher at Anderson High School

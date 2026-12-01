@@ -1,0 +1,20 @@
+Joshua Young
+Education
+ Reagan High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Computer Science A, AP Calculus AB
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with HTML, Python. Worked with teammate
+Michael on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with HTML, JavaScript.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Python, Java.
+Skills
+ Java, Python, React, JavaScript, Pandas, HTML
+Activities
+ Math Team, member
+ Robotics Club, officer
+Reference
+ Ms. Castro, Computer Science teacher at Reagan High School
+Contact
+joshua.young@student.austinisd.org - +1 737 787 1176 - 754 Sunset Way, Austin, TX -
+linkedin.com/in/joshua-young-512

@@ -1,0 +1,26 @@
+Faith Gallagher
+faith.gallagher10@student.austinis
+d.org
+737.571.3834
+1746 Cedar Ct, Austin, TX
+linkedin.com/in/faith-gallagher-133
+github.com/fgallagher
+Education
+Lake Travis High School, Austin, TX
+Expected graduation: May 2028
+Relevant coursework: Data Structures, AP Calculus AB, Intro to
+Cybersecurity
+Projects
+Sahara Recipe Finder: searches recipes by ingredients on hand. Built with
+Pandas, JavaScript. Worked with teammate Michael on the interface.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+Python, Pandas.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with Python,
+JavaScript.
+Skills
+JavaScript, Python, Pandas, Java, SQL, HTML
+Activities
+National Honor Society, member
+Robotics Club, officer
+Reference
+Mrs. Neal, Computer Science teacher at Lake Travis High School

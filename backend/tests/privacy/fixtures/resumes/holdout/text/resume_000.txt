@@ -1,0 +1,18 @@
+Richard Young
+7008 Sunset Way, Austin, TX | 512-838-9016 | richard.young34@outlook.com | github.com/ryoung
+Education
+ Crockett High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with HTML, SQL. Worked with teammate
+James on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with React, HTML.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Node.js, JavaScript.
+Skills
+ HTML, JavaScript, SQL, Node.js, React, Python
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+Reference
+ Mrs. White, Computer Science teacher at Crockett High School

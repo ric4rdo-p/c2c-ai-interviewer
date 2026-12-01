@@ -1,0 +1,19 @@
+Will Cook
+Education
+ Westlake High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Python, Node.js. Worked with teammate
+Shane on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Java, CSS.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with CSS, Node.js.
+Skills
+ CSS, HTML, Java, Python, Node.js, Pandas
+Activities
+ National Honor Society, member
+ Coding Club, officer
+Reference
+ Ms. Dunn, Computer Science teacher at Westlake High School
+Contact
+will_cook@gmail.com - +1 512 865 2647 - 706 Bluebonnet Ln, Austin, TX - linkedin.com/in/will-cook-586

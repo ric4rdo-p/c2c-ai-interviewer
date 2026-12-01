@@ -1,0 +1,21 @@
+Edwin Bell
+Email: edwinbell@outlook.com
+Phone: (737) 277-1523
+Address: 6928 Barton Springs Rd, Austin, TX
+LinkedIn: linkedin.com/in/edwin-bell-670
+Education
+ Vandegrift High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, Data Structures, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with CSS, SQL. Worked with teammate
+Donna on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with C++, Pandas.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with JavaScript, C++.
+Skills
+ Flask, Pandas, JavaScript, CSS, SQL, C++
+Activities
+ Coding Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Horn, Computer Science teacher at Vandegrift High School

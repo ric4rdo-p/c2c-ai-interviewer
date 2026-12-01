@@ -1,0 +1,25 @@
+June Duran
+june_duran67@icloud.com
+(512) 582-8008
+6654 Cedar Ct, Austin, TX
+linkedin.com/in/june-duran-308
+github.com/jduran
+Education
+Akins High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Calculus AB, Data Structures, Intro to
+Cybersecurity
+Projects
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with JavaScript, Python. Worked with teammate Ashley on the interface.
+Phoenix Habit Tracker: builds streaks for daily habits. Built with
+JavaScript, Python.
+Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built
+with Python, JavaScript.
+Skills
+SQL, C++, JavaScript, CSS, Pandas, Python
+Activities
+Math Team, member
+Coding Club, officer
+Reference
+Mr. Hutchinson, Computer Science teacher at Akins High School

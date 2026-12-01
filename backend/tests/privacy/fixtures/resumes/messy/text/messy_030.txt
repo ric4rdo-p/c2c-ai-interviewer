@@ -1,0 +1,30 @@
+Sofía Venkataraman | sofavenkataraman11 [at] gmail [dot] com | 1-512-317-9058
+ Sofía Venkataraman
+8237 Oak Hollow Dr, Austin, TX 78704
+sofavenkataraman11 [at] gmail [dot] com
+1-512-317-9058
+sofavenkataraman.dev
+@sofavenkataraman.codes
+Education
+ Hays High School (Hays HS), Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, Data Structures, AP Calculus AB
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with SQL, Python. Paired with Carlos on
+the backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Julia, Python.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with C++, Rust.
+ Atlas Campus Map: interactive map of building locations. Built with Swift, Julia.
+Skills
+ C++, Ada, Rust, Swift, SQL, Julia, JavaScript, Python, Spring Boot
+Personal
+ DOB: 05/25/2008
+ Student ID: 917738
+ Guardian: Maria Venkataraman, 1-512-317-9058
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer

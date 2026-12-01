@@ -1,0 +1,21 @@
+Rose Fields
+Email: rosefields84@student.austinisd.org
+Phone: (737) 929-6650
+Address: 4577 Cedar Ct, Austin, TX
+LinkedIn: linkedin.com/in/rose-fields-165
+Education
+ Bowie High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, Intro to Cybersecurity, AP Computer Science A
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with HTML, CSS. Worked with
+teammate Benjamin on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with C++, Pandas.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with C++, Node.js.
+Skills
+ C++, Java, CSS, Pandas, HTML, Node.js
+Activities
+ National Honor Society, member
+ Math Team, officer
+Reference
+ Mr. Johnson, Computer Science teacher at Bowie High School

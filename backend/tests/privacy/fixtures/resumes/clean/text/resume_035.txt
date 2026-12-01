@@ -1,0 +1,19 @@
+Christina Lowe
+Education
+ Round Rock High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, Data Structures, Intro to Cybersecurity
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, React. Worked with teammate
+Brian on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with SQL, C++.
+ Atlas Campus Map: interactive map of building locations. Built with C++, Java.
+Skills
+ React, C++, Node.js, SQL, Git, Java
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+Reference
+ Mr. Lam, Computer Science teacher at Round Rock High School
+Contact
+christina.lowe@gmail.com - 737-298-2043 - 4519 Pecan St, Austin, TX - linkedin.com/in/christina-lowe-370

@@ -1,0 +1,18 @@
+Rose Phillips
+5400 Mesa Trail, Austin, TX | 512-275-2078 | rose.phillips@student.austinisd.org | github.com/rose57
+Education
+ Crockett High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, C++. Worked with teammate
+Katherine on the interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with SQL, C++.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Python, Git.
+Skills
+ JavaScript, Git, HTML, C++, Python, SQL
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Mrs. Braun, Computer Science teacher at Crockett High School

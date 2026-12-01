@@ -1,0 +1,30 @@
+José Tran | jostran83 [at] gmail [dot] com | 1-512-347-3955
+ José Tran
+3764 Lamar Blvd, Unit 12, Austin, TX 78745
+@jostran.codes
+1-512-347-3955
+jostran83 [at] gmail [dot] com
+jostran.dev
+Education
+ Lake Travis High School (Lake Travis HS), Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, Data Structures, AP Calculus AB
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with Pandas, Ruby. Paired with Carlos on
+the backend.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Ruby, C++.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Gatsby, Jupyter.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Jupyter, Gatsby.
+Skills
+ Jupyter, Git, C++, Pandas, Django, Ruby, Flask, Ada, Gatsby
+Personal
+ DOB: 06/28/2009
+ Student ID: 429070
+ Guardian: Maria Tran, 1-512-347-3955
+Activities
+ Math Team, member
+ Coding Club, officer
+ Math Team, member
+ Coding Club, officer
+ Math Team, member
+ Coding Club, officer

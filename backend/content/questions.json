@@ -1,0 +1,17 @@
+{
+  "_note": "PLACEHOLDER bank for the skeleton. Replace with the question bank Zachary approves.",
+  "categories": {
+    "behavioral": [
+      {"id": "b1", "text": "Tell me a little about yourself.", "category": "behavioral", "difficulty": "E"},
+      {"id": "b2", "text": "Tell me about a time you were stuck on a bug or problem. What did you do?", "category": "behavioral", "difficulty": "E"},
+      {"id": "b3", "text": "Describe a disagreement with a teammate. How did you handle it?", "category": "behavioral", "difficulty": "M"},
+      {"id": "b4", "text": "Tell me about a time you had to learn something quickly. How did you approach it?", "category": "behavioral", "difficulty": "M"}
+    ],
+    "technical": [
+      {"id": "t1", "text": "What is a function, and why do we use them?", "category": "technical", "difficulty": "E"},
+      {"id": "t2", "text": "How would you find duplicate values in a list? Can you think of more than one approach?", "category": "technical", "difficulty": "M"},
+      {"id": "t3", "text": "What's the difference between a stack and a queue? Give a real-world example of each.", "category": "technical", "difficulty": "M"},
+      {"id": "t4", "text": "What does Big-O notation describe? Why does it matter?", "category": "technical", "difficulty": "M"}
+    ]
+  }
+}

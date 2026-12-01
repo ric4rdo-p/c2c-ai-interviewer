@@ -1,0 +1,30 @@
+Thanh Yoon | thanhyoon14@yahoo.com | 737.965.5207 ext. 2
+ THANH YOON
+thanhyoon.dev
+thanhyoon14@yahoo.com
+737.965.5207 ext. 2
+@thanhyoon.codes
+3489 Congress Ave, #305, Austin, TX 78745
+EDUCATION
+ Lanier High School (Lanier HS), Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Calculus AB, AP Computer Science A
+PROJECTS
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Node.js, React. Paired with Lin on
+the backend.
+ Nova Weather App: shows a five day forecast from a public API. Built with Jupyter, JavaScript.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with React, Spring Boot.
+ Atlas Campus Map: interactive map of building locations. Built with Ruby, Django.
+Skills
+ Ruby, Ada, Django, Jupyter, React, Spring Boot, CSS, JavaScript, Node.js
+Personal
+ DOB: 02/15/2009
+ Student ID: 424582
+ Guardian: David Yoon, 737.965.5207 ext. 2
+Activities
+ Coding Club, member
+ Robotics Club, officer
+ Coding Club, member
+ Robotics Club, officer
+ Coding Club, member
+ Robotics Club, officer

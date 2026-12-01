@@ -1,0 +1,21 @@
+Will Adkins
+Email: will_adkins@icloud.com
+Phone: 512.398.9698
+Address: 4913 Pecan St, Austin, TX
+LinkedIn: linkedin.com/in/will-adkins-999
+Education
+ Hays High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, Intro to Cybersecurity, AP Computer Science A
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Java, Git. Worked with teammate Gary on the
+interface.
+ Nova Weather App: shows a five day forecast from a public API. Built with Git, Flask.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Flask, Java.
+Skills
+ CSS, Git, Java, Flask, C++, JavaScript
+Activities
+ Robotics Club, member
+ Math Team, officer
+Reference
+ Ms. Glover, Computer Science teacher at Hays High School

@@ -1,0 +1,20 @@
+Christopher Collins
+Education
+ Anderson High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Computer Science A, AP Calculus AB
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with C++, Python. Worked with teammate Adam
+on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with CSS, C++.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Java, Python.
+Skills
+ JavaScript, CSS, Java, Python, C++, Pandas
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Mrs. Rivera, Computer Science teacher at Anderson High School
+Contact
+christopher.collins92@icloud.com - +1 512 517 4026 - 6426 Bluebonnet Ln, Austin, TX -
+linkedin.com/in/christopher-collins-375

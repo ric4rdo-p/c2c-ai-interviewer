@@ -1,0 +1,30 @@
+Mark Mbeki | markmbeki48@gmail.com | 512 - 769 - 2034
+ MARK MBEKI
+2362 Lamar Blvd, Apt 4B, Austin, TX 78613
+512 - 769 - 2034
+@markmbeki.codes
+markmbeki.dev
+markmbeki48@gmail.com
+EDUCATION
+ Lake Travis H.S., Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, Intro to Cybersecurity, AP Computer Science A
+PROJECTS
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Ruby, Flask. Paired with Priya on
+the backend.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Swift, Jupyter.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Flask, Jupyter.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Flask, Node.js.
+Skills
+ Swift, React, Flask, Django, Unity, Node.js, Ruby, Jupyter, CSS
+Personal
+ DOB: 01/05/2010
+ Student ID: 204511
+ Guardian: Priya Mbeki, 512 - 769 - 2034
+Activities
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer
+ Math Team, member
+ National Honor Society, officer

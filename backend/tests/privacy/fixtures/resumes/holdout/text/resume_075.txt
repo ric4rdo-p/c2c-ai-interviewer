@@ -1,0 +1,19 @@
+Max Cook
+Education
+ Bowie High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Pandas, Java. Worked with teammate Daniel on
+the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with SQL, Java.
+ Nova Weather App: shows a five day forecast from a public API. Built with Pandas, Flask.
+Skills
+ Java, Git, Pandas, C++, Flask, SQL
+Activities
+ Robotics Club, member
+ Coding Club, officer
+Reference
+ Ms. Crawford, Computer Science teacher at Bowie High School
+Contact
+max_cook@icloud.com - 512-206-6235 - 7274 Pecan St, Austin, TX - linkedin.com/in/max-cook-714

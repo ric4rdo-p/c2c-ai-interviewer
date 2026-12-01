@@ -1,0 +1,30 @@
+Mohammed De La Cruz | mohammeddelacruz15@gmail.com | 737.871.5326 ext. 2
+ Mohammed De la Cruz
+@mohammeddelacruz.codes
+9682 Bluebonnet Ln, Austin, TX 78759
+mohammeddelacruz.dev
+mohammeddelacruz15@gmail.com
+737.871.5326 ext. 2
+Education
+ Austin High School (Austin HS), Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, AP Calculus AB, AP Computer Science A
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with SQL, Swift. Paired with Mateo on the
+backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, Jupyter.
+ Nova Weather App: shows a five day forecast from a public API. Built with Pandas, SQL.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Jupyter, Git.
+Skills
+ SQL, Java, Pandas, Jupyter, Rust, HTML, Swift, Julia, Git
+Personal
+ DOB: 03/25/2010
+ Student ID: 256627
+ Guardian: Priya De la Cruz, 737.871.5326 ext. 2
+Activities
+ Coding Club, member
+ National Honor Society, officer
+ Coding Club, member
+ National Honor Society, officer
+ Coding Club, member
+ National Honor Society, officer

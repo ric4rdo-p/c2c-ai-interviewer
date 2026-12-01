@@ -1,0 +1,18 @@
+Jennifer Mendez
+2897 Lamar Blvd, Austin, TX | +1 512 393 5327 | jennifer.mendez66@gmail.com | github.com/jmendez
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with C++, SQL. Worked with teammate
+Kathleen on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with SQL, Git.
+ Atlas Campus Map: interactive map of building locations. Built with Git, Pandas.
+Skills
+ Git, C++, React, SQL, Pandas, Flask
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+Reference
+ Ms. Carr, Computer Science teacher at Pflugerville High School

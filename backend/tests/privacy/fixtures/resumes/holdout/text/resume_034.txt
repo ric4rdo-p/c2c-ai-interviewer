@@ -1,0 +1,25 @@
+Rebecca Baxter
+rebecca_baxter@icloud.com
+512.365.4998
+9320 Congress Ave, Austin, TX
+linkedin.com/in/rebecca-baxter-334
+github.com/rbaxter
+Education
+Round Rock High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Computer Science A, Data Structures, AP
+Calculus AB
+Projects
+Mercury Budget Tracker: tracks spending and charts it by category. Built
+with Node.js, Python. Worked with teammate Kristina on the interface.
+Nova Weather App: shows a five day forecast from a public API. Built with
+CSS, Python.
+Orion Study Planner: schedules study blocks around deadlines. Built with
+Node.js, Java.
+Skills
+Flask, Node.js, SQL, CSS, Python, Java
+Activities
+Math Team, member
+National Honor Society, officer
+Reference
+Dr. Ferguson, Computer Science teacher at Round Rock High School

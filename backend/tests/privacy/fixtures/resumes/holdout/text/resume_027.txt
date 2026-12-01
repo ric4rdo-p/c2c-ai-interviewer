@@ -1,0 +1,19 @@
+Robert Hill
+Education
+ Round Rock High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with JavaScript, Python. Worked with
+teammate Nathan on the interface.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with React, Python.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Node.js, JavaScript.
+Skills
+ Python, React, Node.js, HTML, Flask, JavaScript
+Activities
+ Math Team, member
+ Coding Club, officer
+Reference
+ Dr. Davis, Computer Science teacher at Round Rock High School
+Contact
+robert_hill51@gmail.com - 512-451-1880 - 9165 Barton Springs Rd, Austin, TX - linkedin.com/in/robert-hill-675

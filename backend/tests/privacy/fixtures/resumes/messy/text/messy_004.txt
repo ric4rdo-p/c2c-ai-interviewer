@@ -1,0 +1,30 @@
+Max Stone | maxstone41@gmail.com | 512 831 6336
+ Max Stone
+maxstone41@gmail.com
+1863 Bluebonnet Ln, Apt 4B, Austin, TX 78613
+512 831 6336
+maxstone.dev
+@maxstone.codes
+Education
+ Bowie High School, Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Data Structures, AP Calculus AB
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Jupyter, Pandas. Paired with Hannah
+on the backend.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Git, Spring Boot.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Pandas, SQL.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Spring Boot, Pandas.
+Skills
+ Python, Java, Jupyter, Spring Boot, SQL, Git, Django, Pandas, Flask
+Personal
+ DOB: 09/20/2008
+ Student ID: 812920
+ Guardian: Chen Stone, 512 831 6336
+Activities
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer

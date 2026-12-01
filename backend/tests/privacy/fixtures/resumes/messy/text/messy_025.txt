@@ -1,0 +1,29 @@
+Luis Ángel Haddad | luisngelhaddad58@yahoo.com | 512 934 5254
+ Luis Ángel Haddad
+luisngelhaddad.dev
+512 934 5254
+@luisngelhaddad.codes
+luisngelhaddad58@yahoo.com
+5100 Oak Hollow Dr, Austin, TX 78745
+Education
+ Round Rock High School (Round Rock HS), Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Java, C++. Paired with Priya on the backend.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Django, Swift.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with SQL, Django.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Julia, C++.
+Skills
+ Pandas, Django, Julia, JavaScript, Java, C++, SQL, Swift, CSS
+Personal
+ DOB: 01/05/2009
+ Student ID: 606398
+ Guardian: Chen Haddad, 512 934 5254
+Activities
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer

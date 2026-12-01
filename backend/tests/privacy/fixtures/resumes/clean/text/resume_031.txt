@@ -1,0 +1,20 @@
+Edward Thompson
+Education
+ McCallum High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, Data Structures, AP Calculus AB
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with JavaScript, Pandas. Worked with teammate
+Jesse on the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with SQL, JavaScript.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Node.js, HTML.
+Skills
+ SQL, C++, Pandas, JavaScript, Node.js, HTML
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+Reference
+ Mr. Hall, Computer Science teacher at McCallum High School
+Contact
+edward_thompson@student.austinisd.org - +1 737 598 7020 - 8350 Lamar Blvd, Austin, TX -
+linkedin.com/in/edward-thompson-123

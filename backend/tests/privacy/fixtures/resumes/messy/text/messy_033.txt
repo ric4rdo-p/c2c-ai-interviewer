@@ -1,0 +1,30 @@
+Hunter Mbeki | huntermbeki36@gmail.com | 737 - 895 - 2805
+ Hunter Mbeki
+huntermbeki.dev
+737 - 895 - 2805
+@huntermbeki.codes
+5816 Riverside Ave, Apt 4B, Austin, TX 78660
+huntermbeki36@gmail.com
+Education
+ Westlake High School (Westlake HS), Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with Jupyter, Unity. Paired with Carlos on
+the backend.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with React, Ruby.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Unity, React.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Ruby, Node.js.
+Skills
+ React, Node.js, HTML, Ruby, Unity, Ada, Pandas, Python, Jupyter
+Personal
+ DOB: 12/09/2009
+ Student ID: 189718
+ Guardian: Maria Mbeki, 737 - 895 - 2805
+Activities
+ Coding Club, member
+ Coding Club, officer
+ Coding Club, member
+ Coding Club, officer
+ Coding Club, member
+ Coding Club, officer

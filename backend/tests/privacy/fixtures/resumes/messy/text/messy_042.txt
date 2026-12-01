@@ -1,0 +1,30 @@
+Max Hill | maxhill84@outlook.com | 512 - 354 - 7309
+ Max Hill
+512 - 354 - 7309
+@maxhill.codes
+maxhill84@outlook.com
+3760 Bluebonnet Ln, Unit 12, Austin, TX 78759
+maxhill.dev
+Education
+ Anderson High, Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, Data Structures, Intro to Cybersecurity
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Jupyter, Rust. Paired with Omar on the
+backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Node.js, Gatsby.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Rust, JavaScript.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Jupyter, JavaScript.
+Skills
+ Java, Node.js, Jupyter, Rust, Gatsby, Ada, Django, JavaScript, SQL
+Personal
+ DOB: 10/17/2008
+ Student ID: 798565
+ Guardian: Amara Hill, 512 - 354 - 7309
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer

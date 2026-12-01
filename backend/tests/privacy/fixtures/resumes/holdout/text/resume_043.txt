@@ -1,0 +1,20 @@
+Michael Ross
+Education
+ Hendrickson High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, AP Computer Science A, AP Calculus AB
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with CSS, Node.js. Worked with teammate Daniel
+on the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with React, HTML.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Pandas, React.
+Skills
+ CSS, Pandas, Node.js, React, HTML, JavaScript
+Activities
+ Robotics Club, member
+ Math Team, officer
+Reference
+ Dr. Schmidt, Computer Science teacher at Hendrickson High School
+Contact
+michaelross@student.austinisd.org - 737.915.3279 - 3634 Sunset Way, Austin, TX -
+linkedin.com/in/michael-ross-672

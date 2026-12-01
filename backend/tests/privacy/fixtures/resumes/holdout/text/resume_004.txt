@@ -1,0 +1,18 @@
+Nathaniel Price
+5758 Oak Hollow Dr, Austin, TX | 512-588-6518 | nathaniel_price88@icloud.com | github.com/nprice
+Education
+ Reagan High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with HTML, SQL. Worked with
+teammate Paul on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Node.js, JavaScript.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with HTML, CSS.
+Skills
+ JavaScript, Node.js, CSS, Flask, HTML, SQL
+Activities
+ Coding Club, member
+ Math Team, officer
+Reference
+ Mrs. Fleming, Computer Science teacher at Reagan High School

@@ -1,0 +1,21 @@
+Pamela Reyes
+Email: pamela_reyes@icloud.com
+Phone: 512.203.9443
+Address: 1582 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/pamela-reyes-983
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, Intro to Cybersecurity, Data Structures
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with CSS, JavaScript. Worked with teammate
+Margaret on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Java, JavaScript.
+ Atlas Campus Map: interactive map of building locations. Built with JavaScript, React.
+Skills
+ React, CSS, C++, Python, JavaScript, Java
+Activities
+ Coding Club, member
+ Math Team, officer
+Reference
+ Ms. Giles, Computer Science teacher at Pflugerville High School

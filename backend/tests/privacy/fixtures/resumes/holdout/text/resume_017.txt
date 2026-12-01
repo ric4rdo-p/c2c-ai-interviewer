@@ -1,0 +1,21 @@
+June Lewis
+Email: junelewis16@gmail.com
+Phone: +1 512 423 5878
+Address: 5585 Cedar Ct, Austin, TX
+LinkedIn: linkedin.com/in/june-lewis-553
+Education
+ Westlake High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with C++, JavaScript. Worked with teammate
+Jonathan on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with HTML, Python.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Pandas, Python.
+Skills
+ React, HTML, Pandas, JavaScript, Python, C++
+Activities
+ Coding Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Powell, Computer Science teacher at Westlake High School

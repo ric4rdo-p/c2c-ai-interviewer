@@ -1,0 +1,19 @@
+Mike Grant
+Education
+ Lanier High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, AP Calculus AB, AP Computer Science A
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with HTML, Git. Worked with teammate Stacy on
+the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with SQL, Node.js.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with HTML, Java.
+Skills
+ HTML, Git, SQL, Java, Flask, Node.js
+Activities
+ Math Team, member
+ National Honor Society, officer
+Reference
+ Ms. Chapman, Computer Science teacher at Lanier High School
+Contact
+mikegrant32@gmail.com - +1 512 763 4913 - 4132 Bluebonnet Ln, Austin, TX - linkedin.com/in/mike-grant-968

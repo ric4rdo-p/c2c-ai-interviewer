@@ -1,0 +1,20 @@
+Melissa Miles
+Education
+ Reagan High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, AP Calculus AB, Intro to Cybersecurity
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with CSS, React. Worked with
+teammate Robert on the interface.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Git, CSS.
+ Nova Weather App: shows a five day forecast from a public API. Built with React, CSS.
+Skills
+ React, Git, JavaScript, HTML, CSS, Pandas
+Activities
+ Coding Club, member
+ Robotics Club, officer
+Reference
+ Mr. Best, Computer Science teacher at Reagan High School
+Contact
+melissa.miles@student.austinisd.org - 512-692-1142 - 9747 Barton Springs Rd, Austin, TX -
+linkedin.com/in/melissa-miles-883

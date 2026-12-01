@@ -1,0 +1,30 @@
+Luis Ángel Venkataraman | luisngelvenkataraman70@yahoo.com | 737 - 646 - 4732
+ LUIS ÁNGEL VENKATARAMAN
+luisngelvenkataraman70@yahoo.com
+737 - 646 - 4732
+luisngelvenkataraman.dev
+5694 Lamar Blvd, Apt 4B, Austin, TX 78660
+@luisngelvenkataraman.codes
+EDUCATION
+ McCallum High School, Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, Intro to Cybersecurity, AP Computer Science A
+PROJECTS
+ Atlas Campus Map: interactive map of building locations. Built with Pandas, Swift. Paired with Priya on the
+backend.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Gatsby, React.
+ Nova Weather App: shows a five day forecast from a public API. Built with Swift, Julia.
+ Orion Study Planner: schedules study blocks around deadlines. Built with React, Pandas.
+Skills
+ C++, Swift, React, JavaScript, Node.js, Julia, Gatsby, Pandas, Rust
+Personal
+ DOB: 09/14/2009
+ Student ID: 378334
+ Guardian: Chen Venkataraman, 737 - 646 - 4732
+Activities
+ National Honor Society, member
+ Math Team, officer
+ National Honor Society, member
+ Math Team, officer
+ National Honor Society, member
+ Math Team, officer

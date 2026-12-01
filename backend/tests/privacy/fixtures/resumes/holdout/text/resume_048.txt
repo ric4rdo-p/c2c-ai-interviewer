@@ -1,0 +1,18 @@
+Christine Welch
+6518 Congress Ave, Austin, TX | +1 512 963 2256 | christine.welch52@gmail.com | github.com/christinewelch
+Education
+ Hendrickson High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, Data Structures, AP Computer Science A
+Projects
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with HTML, C++. Worked with
+teammate Kathy on the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Flask, Node.js.
+ Nova Weather App: shows a five day forecast from a public API. Built with Flask, C++.
+Skills
+ HTML, C++, Flask, Python, Git, Node.js
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+Reference
+ Mrs. Mack, Computer Science teacher at Hendrickson High School

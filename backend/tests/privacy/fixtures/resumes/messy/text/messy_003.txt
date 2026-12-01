@@ -1,0 +1,30 @@
+Aaliyah Al-Farsi | aaliyahalfarsi16@gmail.com | 512.857.8321 ext. 2
+ Aaliyah Al-Farsi
+aaliyahalfarsi16@gmail.com
+2173 Barton Springs Rd, #305, Austin, TX 78613
+@aaliyahalfarsi.codes
+aaliyahalfarsi.dev
+512.857.8321 ext. 2
+Education
+ Round Rock High School (Round Rock HS), Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Data Structures, AP Calculus AB
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Rust, Python. Paired with Carlos on
+the backend.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Python, Jupyter.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Unity, Java.
+ Atlas Campus Map: interactive map of building locations. Built with Ruby, Django.
+Skills
+ Java, Unity, Rust, Ada, Python, Django, Gatsby, Jupyter, Ruby
+Personal
+ DOB: 08/08/2010
+ Student ID: 274147
+ Guardian: David Al-Farsi, 512.857.8321 ext. 2
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer
+ National Honor Society, member
+ National Honor Society, officer

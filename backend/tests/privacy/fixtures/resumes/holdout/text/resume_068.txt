@@ -1,0 +1,18 @@
+James Hansen
+4874 Bluebonnet Ln, Austin, TX | 512-850-6950 | james.hansen35@outlook.com | github.com/james-hansen
+Education
+ Reagan High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, Data Structures, AP Calculus AB
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Java, Node.js. Worked with teammate
+Jacqueline on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Python, Java.
+ Atlas Campus Map: interactive map of building locations. Built with Python, SQL.
+Skills
+ Node.js, SQL, Python, C++, Java, React
+Activities
+ Robotics Club, member
+ Coding Club, officer
+Reference
+ Ms. Delgado, Computer Science teacher at Reagan High School

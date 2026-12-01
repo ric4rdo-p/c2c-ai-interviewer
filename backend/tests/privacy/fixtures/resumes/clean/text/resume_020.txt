@@ -1,0 +1,18 @@
+Grace Bryant
+6649 Lamar Blvd, Austin, TX | +1 512 477 5070 | gracebryant@outlook.com | github.com/grace-bryant
+Education
+ Austin High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Calculus AB, AP Computer Science A
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with Pandas, SQL. Worked with teammate
+Mary on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with SQL, Git.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Python, Pandas.
+Skills
+ Pandas, SQL, C++, Node.js, Python, Git
+Activities
+ Math Team, member
+ Robotics Club, officer
+Reference
+ Mr. Duffy, Computer Science teacher at Austin High School

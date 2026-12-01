@@ -1,0 +1,30 @@
+Fatima Baker | fatimabaker19@yahoo.com | 512 - 520 - 4310
+ Fatima Baker
+9164 Riverside Ave, Apt 4B, Austin, TX 78660
+@fatimabaker.codes
+fatimabaker19@yahoo.com
+512 - 520 - 4310
+fatimabaker.dev
+Education
+ Lake Travis High School (Lake Travis HS), Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Computer Science A, AP Calculus AB
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with Python, JavaScript. Paired with Priya
+on the backend.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with JavaScript, Python.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Flask, Pandas.
+ Orion Study Planner: schedules study blocks around deadlines. Built with JavaScript, Flask.
+Skills
+ Ada, Node.js, Pandas, Ruby, Flask, Git, JavaScript, Python, React
+Personal
+ DOB: 05/20/2009
+ Student ID: 878416
+ Guardian: Chen Baker, 512 - 520 - 4310
+Activities
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer

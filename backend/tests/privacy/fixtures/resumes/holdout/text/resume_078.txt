@@ -1,0 +1,25 @@
+June Fields
+june.fields@student.austinisd.org
+512.931.5765
+3202 Bluebonnet Ln, Austin, TX
+linkedin.com/in/june-fields-983
+github.com/junefields
+Education
+Lake Travis High School, Austin, TX
+Expected graduation: May 2027
+Relevant coursework: AP Calculus AB, Intro to Cybersecurity, Data
+Structures
+Projects
+Orion Study Planner: schedules study blocks around deadlines. Built with
+Node.js, Git. Worked with teammate Collin on the interface.
+Nova Weather App: shows a five day forecast from a public API. Built with
+Java, React.
+Everest Fitness Log: logs workouts and graphs progress. Built with React,
+C++.
+Skills
+Java, C++, Git, Node.js, React, Flask
+Activities
+National Honor Society, member
+Coding Club, officer
+Reference
+Mrs. Norton, Computer Science teacher at Lake Travis High School

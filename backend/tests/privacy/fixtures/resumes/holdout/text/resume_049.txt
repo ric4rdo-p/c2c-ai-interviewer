@@ -1,0 +1,21 @@
+Rose Gonzalez
+Email: rose_gonzalez@icloud.com
+Phone: +1 512 772 3530
+Address: 5062 Mesa Trail, Austin, TX
+LinkedIn: linkedin.com/in/rose-gonzalez-503
+Education
+ Westlake High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Computer Science A, Data Structures, AP Calculus AB
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with CSS, HTML. Worked with teammate
+Andrew on the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with HTML, JavaScript.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Java, Git.
+Skills
+ HTML, Java, JavaScript, CSS, Flask, Git
+Activities
+ Math Team, member
+ Math Team, officer
+Reference
+ Ms. Garcia, Computer Science teacher at Westlake High School

@@ -1,0 +1,30 @@
+Rose Wood | rosewood9@outlook.com | (737)3905887
+ Rose Wood
+2713 Pecan St, #305, Austin, TX 78660
+rosewood9@outlook.com
+(737)3905887
+@rosewood.codes
+rosewood.dev
+Education
+ Reagan High School (Reagan HS), Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, AP Calculus AB, Data Structures
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with Git, Swift. Paired with Lin on the
+backend.
+ Nova Weather App: shows a five day forecast from a public API. Built with SQL, Gatsby.
+ Atlas Campus Map: interactive map of building locations. Built with SQL, Flask.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Git, Flask.
+Skills
+ Java, JavaScript, Flask, SQL, Gatsby, Node.js, Swift, CSS, Git
+Personal
+ DOB: 05/25/2009
+ Student ID: 511474
+ Guardian: Amara Wood, (737)3905887
+Activities
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer
+ Robotics Club, member
+ Coding Club, officer

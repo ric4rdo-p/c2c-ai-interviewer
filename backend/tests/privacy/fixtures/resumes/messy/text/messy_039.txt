@@ -1,0 +1,29 @@
+Grace Tran | gracetran28 [at] gmail [dot] com | 1-737-275-2164
+ Grace Tran
+@gracetran.codes
+gracetran28 [at] gmail [dot] com
+gracetran.dev
+1-737-275-2164
+9004 Oak Hollow Dr, Apt 4B, Austin, TX 78660
+Education
+ Lanier H.S., Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, AP Calculus AB, AP Computer Science A
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Java, SQL. Paired with Lin on the backend.
+ Nova Weather App: shows a five day forecast from a public API. Built with Node.js, Pandas.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, Java.
+ Orion Study Planner: schedules study blocks around deadlines. Built with C++, Node.js.
+Skills
+ Swift, Node.js, SQL, CSS, Git, Pandas, C++, Java, Django
+Personal
+ DOB: 10/20/2008
+ Student ID: 339380
+ Guardian: Chen Tran, 1-737-275-2164
+Activities
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer
+ Math Team, member
+ Math Team, officer

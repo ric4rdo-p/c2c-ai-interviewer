@@ -1,0 +1,18 @@
+Todd Fields
+2256 Lamar Blvd, Austin, TX | 512-267-2795 | toddfields@gmail.com | github.com/toddfields
+Education
+ Lake Travis High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: AP Calculus AB, Data Structures, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with CSS, Node.js. Worked with
+teammate Brianna on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with JavaScript, Node.js.
+ Nova Weather App: shows a five day forecast from a public API. Built with Node.js, CSS.
+Skills
+ C++, CSS, JavaScript, React, Node.js, Flask
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Ms. Baker, Computer Science teacher at Lake Travis High School

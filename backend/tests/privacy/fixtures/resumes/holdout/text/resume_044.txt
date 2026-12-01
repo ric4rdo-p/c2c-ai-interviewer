@@ -1,0 +1,18 @@
+Hunter Smith
+5277 Lamar Blvd, Austin, TX | (512) 235-2754 | hunter.smith5@outlook.com | github.com/hunter77
+Education
+ Akins High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Java, React. Worked with
+teammate Lance on the interface.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Python, Pandas.
+ Nova Weather App: shows a five day forecast from a public API. Built with React, Java.
+Skills
+ Pandas, React, C++, Flask, Java, Python
+Activities
+ Coding Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Chambers, Computer Science teacher at Akins High School

@@ -1,0 +1,30 @@
+Rose Ramírez | roseramrez36@outlook.com | 1-512-960-6466
+ Rose Ramírez
+@roseramrez.codes
+1-512-960-6466
+roseramrez.dev
+roseramrez36@outlook.com
+3390 Barton Springs Rd, Unit 12, Austin, TX 78660
+Education
+ Reagan High School, Austin, TX
+ GPA: 3.8
+ Coursework: Data Structures, Intro to Cybersecurity, AP Computer Science A
+Projects
+ Nova Weather App: shows a five day forecast from a public API. Built with Julia, Flask. Paired with Mateo on the
+backend.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with Flask, JavaScript.
+ Atlas Campus Map: interactive map of building locations. Built with SQL, Gatsby.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with JavaScript, Python.
+Skills
+ JavaScript, Spring Boot, Python, Julia, Flask, Git, React, SQL, Gatsby
+Personal
+ DOB: 08/04/2008
+ Student ID: 704193
+ Guardian: Amara Ramírez, 1-512-960-6466
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer

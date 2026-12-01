@@ -1,0 +1,18 @@
+Tonya Fields
+545 Mesa Trail, Austin, TX | (737) 402-8412 | tonya_fields20@icloud.com | github.com/tfields
+Education
+ Bowie High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Computer Science A, Data Structures, Intro to Cybersecurity
+Projects
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Flask, Node.js. Worked with
+teammate Sherry on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with HTML, JavaScript.
+ Nova Weather App: shows a five day forecast from a public API. Built with HTML, React.
+Skills
+ React, Flask, HTML, Git, JavaScript, Node.js
+Activities
+ Robotics Club, member
+ Math Team, officer
+Reference
+ Mr. Keller, Computer Science teacher at Bowie High School

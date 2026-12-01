@@ -1,0 +1,18 @@
+Mark Stone
+3432 Oak Hollow Dr, Austin, TX | (737) 389-6115 | mark.stone43@outlook.com | github.com/markstone
+Education
+ Round Rock High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Data Structures, Intro to Cybersecurity, AP Calculus AB
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with JavaScript, Git. Worked with teammate
+Nicole on the interface.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with React, Git.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with JavaScript, Flask.
+Skills
+ Flask, Node.js, Git, JavaScript, Java, React
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Dr. Fuentes, Computer Science teacher at Round Rock High School

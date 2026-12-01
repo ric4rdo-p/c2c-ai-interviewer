@@ -1,0 +1,30 @@
+Ananya Haddad | ananyahaddad48@outlook.com | 737.784.4673 ext. 2
+ ANANYA HADDAD
+@ananyahaddad.codes
+737.784.4673 ext. 2
+8893 Mesa Trail, Apt 4B, Austin, TX 78745
+ananyahaddad48@outlook.com
+ananyahaddad.dev
+EDUCATION
+ Akins HS, Austin, TX
+ GPA: 3.8
+ Coursework: AP Computer Science A, Data Structures, AP Calculus AB
+PROJECTS
+ Orion Study Planner: schedules study blocks around deadlines. Built with React, Jupyter. Paired with Hannah on
+the backend.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with SQL, Python.
+ Everest Fitness Log: logs workouts and graphs progress. Built with Python, Django.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with SQL, Jupyter.
+Skills
+ Python, Flask, SQL, Jupyter, JavaScript, Django, React, C++, HTML
+Personal
+ DOB: 11/25/2008
+ Student ID: 507167
+ Guardian: Priya Haddad, 737.784.4673 ext. 2
+Activities
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer
+ National Honor Society, member
+ Robotics Club, officer

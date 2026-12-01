@@ -1,0 +1,30 @@
+Saanvi Venkataraman | saanvivenkataraman52@yahoo.com | 1-512-759-2264
+ Saanvi Venkataraman
+@saanvivenkataraman.codes
+9090 Cedar Ct, Austin, TX 78613
+saanvivenkataraman.dev
+saanvivenkataraman52@yahoo.com
+1-512-759-2264
+Education
+ Bowie High School, Austin, TX
+ GPA: 3.8
+ Coursework: Intro to Cybersecurity, AP Computer Science A, Data Structures
+Projects
+ Everest Fitness Log: logs workouts and graphs progress. Built with Julia, Java. Paired with Hannah on the
+backend.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Java, Unity.
+ Jupiter Quiz Game: multiplayer trivia built for the school hackathon. Built with SQL, Unity.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Julia, React.
+Skills
+ SQL, Git, Flask, Python, React, Unity, Java, Julia, C++
+Personal
+ DOB: 02/17/2008
+ Student ID: 191131
+ Guardian: Amara Venkataraman, 1-512-759-2264
+Activities
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer
+ Robotics Club, member
+ Robotics Club, officer

@@ -1,0 +1,20 @@
+Taylor Powell
+Education
+ Lake Travis High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: AP Calculus AB, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with Java, Git. Worked with teammate
+Joseph on the interface.
+ Atlas Campus Map: interactive map of building locations. Built with Git, Java.
+ Everest Fitness Log: logs workouts and graphs progress. Built with C++, Pandas.
+Skills
+ Git, JavaScript, React, Pandas, Java, C++
+Activities
+ Coding Club, member
+ National Honor Society, officer
+Reference
+ Mrs. Smith, Computer Science teacher at Lake Travis High School
+Contact
+taylor.powell91@student.austinisd.org - +1 512 393 2919 - 2915 Barton Springs Rd, Austin, TX -
+linkedin.com/in/taylor-powell-772

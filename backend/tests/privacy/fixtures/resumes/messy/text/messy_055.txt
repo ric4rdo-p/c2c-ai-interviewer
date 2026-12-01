@@ -1,0 +1,30 @@
+Wei Baker | weibaker88@gmail.com | 737.367.2530 ext. 2
+ Wei Baker
+1624 Pecan St, Unit 12, Austin, TX 78613
+737.367.2530 ext. 2
+weibaker88@gmail.com
+@weibaker.codes
+weibaker.dev
+Education
+ McCallum HS, Austin, TX
+ GPA: 3.8
+ Coursework: AP Calculus AB, AP Computer Science A, Intro to Cybersecurity
+Projects
+ Atlas Campus Map: interactive map of building locations. Built with Unity, C++. Paired with Hannah on the
+backend.
+ Everest Fitness Log: logs workouts and graphs progress. Built with React, HTML.
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with C++, CSS.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Flask, Swift.
+Skills
+ Swift, Node.js, Flask, C++, HTML, Rust, React, Unity, CSS
+Personal
+ DOB: 03/26/2008
+ Student ID: 404257
+ Guardian: David Baker, 737.367.2530 ext. 2
+Activities
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer
+ Robotics Club, member
+ National Honor Society, officer

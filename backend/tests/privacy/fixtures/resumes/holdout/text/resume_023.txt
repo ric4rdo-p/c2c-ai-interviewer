@@ -1,0 +1,19 @@
+Kaylee Yates
+Education
+ Hendrickson High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Data Structures, AP Calculus AB, AP Computer Science A
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with Pandas, Flask. Worked with teammate Meghan
+on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with C++, SQL.
+ Orion Study Planner: schedules study blocks around deadlines. Built with Flask, SQL.
+Skills
+ Python, Pandas, Java, SQL, Flask, C++
+Activities
+ National Honor Society, member
+ National Honor Society, officer
+Reference
+ Ms. Wilson, Computer Science teacher at Hendrickson High School
+Contact
+kaylee.yates@icloud.com - +1 512 429 5052 - 2667 Congress Ave, Austin, TX - linkedin.com/in/kaylee-yates-517

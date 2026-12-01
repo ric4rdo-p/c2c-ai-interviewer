@@ -1,0 +1,21 @@
+Samuel Stuart
+Email: samuel.stuart@icloud.com
+Phone: 737-774-2476
+Address: 6475 Cedar Ct, Austin, TX
+LinkedIn: linkedin.com/in/samuel-stuart-686
+Education
+ Pflugerville High School, Austin, TX
+ Expected graduation: May 2028
+ Relevant coursework: Intro to Cybersecurity, Data Structures, AP Calculus AB
+Projects
+ Phoenix Habit Tracker: builds streaks for daily habits. Built with C++, CSS. Worked with teammate Jonathan on
+the interface.
+ Orion Study Planner: schedules study blocks around deadlines. Built with CSS, SQL.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Python, C++.
+Skills
+ Python, Git, Java, SQL, C++, CSS
+Activities
+ Robotics Club, member
+ Math Team, officer
+Reference
+ Ms. Gordon, Computer Science teacher at Pflugerville High School

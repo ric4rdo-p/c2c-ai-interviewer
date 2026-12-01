@@ -1,0 +1,20 @@
+Katherine Lucas
+Education
+ McCallum High School, Austin, TX
+ Expected graduation: May 2027
+ Relevant coursework: Intro to Cybersecurity, AP Calculus AB, Data Structures
+Projects
+ Orion Study Planner: schedules study blocks around deadlines. Built with C++, Git. Worked with teammate
+Garrett on the interface.
+ Mercury Budget Tracker: tracks spending and charts it by category. Built with Git, C++.
+ Sahara Recipe Finder: searches recipes by ingredients on hand. Built with Python, Flask.
+Skills
+ Git, Flask, Python, C++, Node.js, Java
+Activities
+ Coding Club, member
+ Robotics Club, officer
+Reference
+ Mrs. Pitts, Computer Science teacher at McCallum High School
+Contact
+katherinelucas95@icloud.com - (737) 268-7562 - 8727 Congress Ave, Austin, TX -
+linkedin.com/in/katherine-lucas-997
