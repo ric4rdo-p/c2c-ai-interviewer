@@ -2,7 +2,6 @@ import logging
 
 import pytest
 
-from app.core.settings import Settings
 from app.interview.cost import (
     Price,
     UnknownModel,
@@ -17,6 +16,7 @@ from app.privacy.redaction import RedactedText
 from app.providers.llm import LLMResult, StubLLM
 from app.storage.records import State
 from app.storage.repository import SessionRepository
+from tests.conftest import fake_settings
 from tests.factories import NOW, make_session
 
 PRICES = {"gpt-6-luna": Price(input=0.10, output=0.50), "stub-model": Price(input=0, output=0)}
@@ -47,7 +47,7 @@ def test_prices_cannot_be_negative():
 
 
 def test_price_file_covers_the_real_and_stub_models():
-    prices = load_prices(Settings().prices_path)
+    prices = load_prices(fake_settings().prices_path)
     assert {"gpt-6-luna", "stub-model"} <= prices.keys()
 
 
@@ -71,7 +71,7 @@ def test_session_cost_adds_up_every_call():
 
 
 def make_service() -> InterviewService:
-    settings = Settings(database_url="sqlite://")
+    settings = fake_settings()
     repository = SessionRepository(settings.database_url)
     repository.create_schema()
     return InterviewService(
@@ -89,7 +89,7 @@ def test_service_records_calls_at_the_current_time():
 def test_service_logs_session_total_when_it_finishes(caplog):
     service = make_service()
     session, _ = service.start("stu-1")
-    service.end(session.session_id)
+    service.end(session.session_id, "stu-1")
     with caplog.at_level(logging.INFO):
-        assert service.feedback(session.session_id).state == State.COMPLETE
+        assert service.generate_feedback(session.session_id, "stu-1").state == State.COMPLETE
     assert f"session {session.session_id} cost: 0 llm calls, $0.000000" in caplog.text

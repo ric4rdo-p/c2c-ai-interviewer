@@ -59,7 +59,7 @@ def load_set(name: str) -> list[tuple[str, dict, str]]:
 def test_every_pii_item_in_fake_resumes_is_redacted(name):
     leaks = []
     for rid, entry, text in load_set(name):
-        result = redact(text)
+        result = redact(text, kind="resume")
         assert result.status == "ok"
         leaks += [(rid, p["type"], p["value"]) for p in entry["pii"] if leaked(p, result.text)]
     assert leaks == []
@@ -69,7 +69,7 @@ def test_every_pii_item_in_fake_resumes_is_redacted(name):
 def test_tech_terms_in_fake_resumes_survive(name):
     lost = set()
     for _, entry, text in load_set(name):
-        output = flat(redact(text).text)
+        output = flat(redact(text, kind="resume").text)
         lost |= {term for term in entry["keep"] if flat(term) not in output}
     assert lost <= NAME_LIKE_TERMS
 
@@ -136,7 +136,7 @@ def test_tech_terms_in_fake_resumes_survive(name):
     ],
 )
 def test_fake_interview_answers(answer, must_go, must_stay):
-    result = redact(answer)
+    result = redact(answer, kind="answer")
     assert result.status == "ok"
     for text in must_go:
         assert text.lower() not in result.text.lower()
@@ -144,13 +144,30 @@ def test_fake_interview_answers(answer, must_go, must_stay):
         assert text in result.text
 
 
+def test_resume_layout_rules_do_not_touch_answers():
+    # A Title-Case first line looks like a resume header name, but in an answer it is not one.
+    answer = "Machine Learning Club\nIn the machine learning club we ran workshops."
+    assert redact(answer, kind="answer").text == answer
+    assert "<PERSON>" in redact(answer, kind="resume").text
+
+
+def test_a_name_that_is_also_a_word_only_goes_where_it_is_the_name():
+    result = redact("My name is Will. I will build it and WILL ship it.", kind="answer")
+    assert result.text == "My name is <PERSON>. I will build it and <PERSON> ship it."
+
+
+def test_resume_names_match_any_case():
+    result = redact("Priya Raman\nPython, Git\n\nPRIYA RAMAN built a site.", kind="resume")
+    assert "Priya" not in result.text and "PRIYA" not in result.text
+
+
 def test_failure_withholds_text_and_logs_no_text(monkeypatch, caplog):
-    def broken(text: str) -> list:
+    def broken(text: str, kind: str) -> list:
         raise RuntimeError(f"could not process {text}")
 
     monkeypatch.setattr(redaction, "find_pii", broken)
     with caplog.at_level(logging.ERROR):
-        result = redact("My name is Priya Raman")
+        result = redact("My name is Priya Raman", kind="answer")
     assert result.status == "uncertain"
     assert result.text == WITHHELD
     assert "Priya" not in caplog.text

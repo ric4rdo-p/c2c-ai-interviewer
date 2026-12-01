@@ -31,10 +31,16 @@ def load_prices(path: Path) -> Prices:
     return {model: Price(**price) for model, price in raw["per_million_tokens"].items()}
 
 
-def call_cost(model: str, input_tokens: int, output_tokens: int, prices: Prices) -> float:
-    price = prices.get(model)
-    if price is None:
+def check_priced(model: str, prices: Prices) -> None:
+    """Raise UnknownModel if the model has no price. The app checks its configured model at
+    startup, so a missing price stops the server before any paid call is made."""
+    if model not in prices:
         raise UnknownModel(f"no price for model {model!r}; add it to the price table")
+
+
+def call_cost(model: str, input_tokens: int, output_tokens: int, prices: Prices) -> float:
+    check_priced(model, prices)
+    price = prices[model]
     return (input_tokens * price.input + output_tokens * price.output) / 1_000_000
 
 

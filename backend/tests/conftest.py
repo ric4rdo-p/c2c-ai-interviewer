@@ -25,12 +25,21 @@ def clock() -> FakeClock:
     return FakeClock()
 
 
+CODES = frozenset({"code-1", "code-2"})  # fake pilot access codes
+
+
+def fake_settings(**overrides) -> Settings:
+    """Settings for tests. Ignores any local backend/.env so tests behave the same everywhere."""
+    values = {"database_url": "sqlite://", "access_codes": CODES} | overrides
+    return Settings(_env_file=None, **values)
+
+
 @pytest.fixture
 def make_client(clock):
     def _make(**overrides) -> TestClient:
-        app = create_app(Settings(database_url="sqlite://", **overrides), clock=clock)
+        app = create_app(fake_settings(**overrides), clock=clock)
         app.state.repository.create_schema()
-        return TestClient(app)
+        return TestClient(app, headers={"X-Access-Code": "code-1"})
 
     return _make
 

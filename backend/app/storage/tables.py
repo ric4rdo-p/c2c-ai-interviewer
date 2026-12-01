@@ -7,7 +7,18 @@ per LLM call in `llm_calls`. Feedback is nested and always read whole, so it sta
 from datetime import UTC, datetime
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Dialect, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    Dialect,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    text,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.types import TypeDecorator
 
@@ -32,9 +43,22 @@ class Base(DeclarativeBase):
     pass
 
 
+OPEN = text("state = 'in_progress'")
+
+
 class SessionRow(Base):
     __tablename__ = "sessions"
-    __table_args__ = (Index("idx_sessions_student", "student_id", "started_at"),)
+    __table_args__ = (
+        Index("idx_sessions_student", "student_id", "started_at"),
+        # At most one unfinished interview per student, even if two starts race.
+        Index(
+            "uq_sessions_one_open_per_student",
+            "student_id",
+            unique=True,
+            sqlite_where=OPEN,
+            postgresql_where=OPEN,
+        ),
+    )
 
     session_id: Mapped[str] = mapped_column(String(32), primary_key=True)
     student_id: Mapped[str] = mapped_column(String(128))
@@ -43,6 +67,7 @@ class SessionRow(Base):
     updated_at: Mapped[datetime] = mapped_column(UtcDateTime)
     turn_count: Mapped[int] = mapped_column(Integer)
     feedback: Mapped[dict[str, Any] | None] = mapped_column(JSON)
+    version: Mapped[int] = mapped_column(Integer)  # bumped on every save
 
 
 class TurnRow(Base):

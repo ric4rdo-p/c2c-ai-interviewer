@@ -8,10 +8,6 @@ from pydantic import BaseModel, Field
 from app.storage.records import Feedback, Session, State
 
 
-class StartRequest(BaseModel):
-    student_id: str = Field(min_length=1, max_length=128)
-
-
 class AnswerRequest(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
 
@@ -43,8 +39,6 @@ class SessionView(BaseModel):
     started_at: datetime
     updated_at: datetime
     current: NextItem | None = None
-    llm_calls: int = 0
-    cost_usd: float = 0.0  # total spent on LLM calls so far
 
 
 class EndResponse(BaseModel):

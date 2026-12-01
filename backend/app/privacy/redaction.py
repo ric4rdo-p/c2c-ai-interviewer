@@ -11,7 +11,7 @@ from typing import Literal
 
 from presidio_analyzer import RecognizerResult
 
-from app.privacy.detection import find_pii
+from app.privacy.detection import TextKind, find_pii
 
 log = logging.getLogger("ai_interviewer")
 
@@ -25,9 +25,10 @@ class RedactedText:
     status: Literal["ok", "uncertain"]
 
 
-def redact(text: str) -> RedactedText:
+def redact(text: str, *, kind: TextKind) -> RedactedText:
+    """kind is "answer" for interview answers or "resume" for resume text (see detection.py)."""
     try:
-        spans = find_pii(text)
+        spans = find_pii(text, kind)
     except Exception as error:
         # Only the error type is logged: the message could contain the text itself.
         log.error("redaction failed (%s); text withheld", type(error).__name__)

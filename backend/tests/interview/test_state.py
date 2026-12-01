@@ -25,6 +25,6 @@ def test_terminal_states_have_no_exits():
 
 def test_happy_path():
     s = State.CREATED
-    for nxt in (State.IN_PROGRESS, State.AWAITING_FEEDBACK, State.COMPLETE):
+    for nxt in (State.IN_PROGRESS, State.AWAITING_FEEDBACK, State.SCORING, State.COMPLETE):
         s = transition(s, nxt)
     assert s == State.COMPLETE

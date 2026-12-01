@@ -2,17 +2,24 @@
 
 The rules were tuned on fake resumes (tests/privacy/fixtures). Every rule here exists because
 the model alone missed something in those tests. Any change needs a test case that shows why.
+
+Two kinds of text are handled. A "resume" gets the resume-layout rules too: a Title-Case line
+near the top is taken as the student's name, and name matches ignore case (resumes often put
+names in ALL CAPS). An interview "answer" is ordinary prose, where those rules would wipe out
+normal words, so neither applies there.
 """
 
 import re
 from functools import cache
 from pathlib import Path
+from typing import Literal
 
 from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 
 from app.core.settings import BACKEND_DIR
 
+TextKind = Literal["answer", "resume"]
 ALLOW_LIST_PATH = BACKEND_DIR / "content" / "redaction_allow_list.txt"
 SPACY_MODEL = "en_core_web_lg"
 ENTITIES = [
@@ -95,7 +102,9 @@ def custom_recognizers() -> list[PatternRecognizer]:
                 r"(?<=teammate )[A-Z][a-z]+",
                 r"(?<=partner )[A-Z][a-z]+",
                 r"(?<=mentor )[A-Z][a-z]+",
-                r"\A\s*[A-Z][a-zA-Z'\-]+(?: [A-Z][a-zA-Z'\-]+){1,2}(?=\n)",
+                # "My name is Will": the model misses short names that are also words. Presidio
+                # matches case-insensitively, so (?-i:...) keeps this to capitalized words.
+                r"(?<=\bname is )(?-i:[A-Z][a-z]+(?: [A-Z][a-z]+)?)",
                 rf"(?<=Guardian: ){labeled_person}",
                 rf"(?<=Parent: ){labeled_person}",
                 rf"(?<=Emergency contact: ){labeled_person}",
@@ -121,7 +130,8 @@ def analyzer() -> AnalyzerEngine:
 
 
 def header_names(text: str) -> list[RecognizerResult]:
-    """Names the model tends to miss: a 'Name | email' line, or a name-only line near the top."""
+    """Resumes only. Names the model tends to miss: a 'Name | email' line, or a name-only line
+    near the top."""
     found: list[RecognizerResult] = []
     pos = non_blank = 0
     for line in text.split("\n"):
@@ -159,8 +169,13 @@ def is_allowed(span_text: str) -> bool:
     return bool(pieces) and all(p in allow_list() or p in HEADING_WORDS for p in pieces)
 
 
-def other_mentions(text: str, people: list[RecognizerResult]) -> list[RecognizerResult]:
-    """Once a person is found anywhere, every other mention of their name parts, any case."""
+def other_mentions(
+    text: str, people: list[RecognizerResult], *, ignore_case: bool
+) -> list[RecognizerResult]:
+    """Once a person is found anywhere, every other mention of their name parts.
+
+    With ignore_case off, only the same spelling or ALL CAPS counts, so finding the name "Will"
+    doesn't remove the word "will"."""
     parts = {
         part
         for r in people
@@ -172,10 +187,13 @@ def other_mentions(text: str, people: list[RecognizerResult]) -> list[Recognizer
         RecognizerResult("PERSON", m.start(), m.end(), 0.6)
         for part in parts
         for m in re.finditer(rf"(?<!\w){re.escape(part)}(?!\w)", text, flags=re.IGNORECASE)
+        if ignore_case or m.group() in (part, part.upper())
     ]
 
 
-def find_pii(text: str) -> list[RecognizerResult]:
+def find_pii(text: str, kind: TextKind) -> list[RecognizerResult]:
     found = analyzer().analyze(text=text, language="en", entities=ENTITIES)
-    found = [r for r in found + header_names(text) if not is_allowed(text[r.start : r.end])]
-    return found + other_mentions(text, found)
+    if kind == "resume":
+        found += header_names(text)
+    found = [r for r in found if not is_allowed(text[r.start : r.end])]
+    return found + other_mentions(text, found, ignore_case=kind == "resume")

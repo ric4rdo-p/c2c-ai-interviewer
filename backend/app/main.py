@@ -34,8 +34,8 @@ def create_app(
             CORSMiddleware,
             allow_origins=[settings.frontend_origin],
             allow_methods=["GET", "POST"],
-            allow_headers=["Content-Type"],
+            allow_headers=["Content-Type", "X-Access-Code"],
         )
     add_error_handlers(app)
-    app.include_router(build_router(service))
+    app.include_router(build_router(service, settings))
     return app

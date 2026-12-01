@@ -11,6 +11,7 @@ class State(StrEnum):
     CREATED = "created"
     IN_PROGRESS = "in_progress"
     AWAITING_FEEDBACK = "awaiting_feedback"
+    SCORING = "scoring"  # one request has claimed the session and is generating feedback
     COMPLETE = "complete"
 
 
@@ -54,7 +55,7 @@ class Feedback(BaseModel):
 
 class Session(BaseModel):
     session_id: str
-    student_id: str
+    student_id: str  # opaque: a hash of the student's access code
     state: State
     started_at: datetime
     updated_at: datetime
@@ -62,6 +63,7 @@ class Session(BaseModel):
     turns: list[Turn] = Field(default_factory=list)
     llm_calls: list[LLMCall] = Field(default_factory=list)
     feedback: Feedback | None = None
+    version: int = 0  # bumped on every save, so an out-of-date copy can't overwrite newer data
 
     def open_turn(self) -> Turn | None:
         """The question or follow-up still waiting for an answer, if any."""

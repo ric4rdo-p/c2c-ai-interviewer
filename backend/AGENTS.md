@@ -68,9 +68,10 @@ backend/
 Run these from `backend/`.
 
 - Install: `uv sync --locked`
+- Configure: copy `.env.example` to `.env` and set `ACCESS_CODES` (fake codes for local use)
 - Set up or update the database: `uv run alembic upgrade head`
 - Run the server: `uv run uvicorn app.main:create_app --factory --reload`
-- Demo a fake interview: `uv run python -m scripts.demo_interview`
+- Demo a fake interview: `uv run python -m scripts.demo_interview` (in-process; add `--url URL --code CODE` for a running server)
 - Test: `uv run pytest`
 - Lint: `uv run ruff check .`
 - Format: `uv run ruff format .`

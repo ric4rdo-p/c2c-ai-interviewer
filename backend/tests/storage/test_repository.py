@@ -2,12 +2,14 @@ import json
 from datetime import timedelta
 from pathlib import Path
 
+import pytest
 import sqlalchemy as sa
 from alembic import command
 from alembic.config import Config
 
-from app.storage.records import DimensionScore, Evidence, Feedback, LLMCall, Turn
-from app.storage.repository import SessionRepository
+from app.core.settings import BACKEND_DIR, Settings
+from app.storage.records import DimensionScore, Evidence, Feedback, LLMCall, State, Turn
+from app.storage.repository import AlreadyOpen, SessionRepository, StaleSession
 from tests.factories import NOW, make_session
 
 ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
@@ -16,6 +18,7 @@ ALEMBIC_INI = Path(__file__).resolve().parents[2] / "alembic.ini"
 def full_session(session_id: str = "s1"):
     """A fake session with answered turns, an open follow-up, an LLM call and feedback."""
     session = make_session(session_id)
+    session.student_id = f"student-{session_id}"
     later = NOW + timedelta(minutes=2)
     session.turns = [
         Turn(
@@ -53,7 +56,7 @@ def full_session(session_id: str = "s1"):
 
 def migrate(tmp_path, monkeypatch, revision: str = "head") -> str:
     url = f"sqlite:///{tmp_path / 't.db'}"
-    monkeypatch.setenv("AI_INTERVIEWER_DATABASE_URL", url)
+    monkeypatch.setenv("DATABASE_URL", url)
     command.upgrade(Config(str(ALEMBIC_INI)), revision)
     return url
 
@@ -79,6 +82,40 @@ def test_save_adds_answers_and_new_turns():
     session.turn_count = 2
     repository.save(session)
     assert repository.get("s1") == session
+
+
+def test_out_of_date_copy_cannot_overwrite_newer_data():
+    repository = SessionRepository("sqlite://")
+    repository.create_schema()
+    repository.create(full_session())
+    first, second = repository.get("s1"), repository.get("s1")  # two requests load at once
+    first.turn_count = 5
+    repository.save(first)
+    second.turn_count = 9
+    with pytest.raises(StaleSession):
+        repository.save(second)
+    assert repository.get("s1").turn_count == 5
+
+
+def test_one_open_session_per_student():
+    repository = SessionRepository("sqlite://")
+    repository.create_schema()
+    repository.create(full_session("s1"))
+    duplicate = full_session("s2")
+    duplicate.student_id = "student-s1"
+    with pytest.raises(AlreadyOpen):
+        repository.create(duplicate)
+    finished = repository.get("s1")
+    finished.state = State.COMPLETE
+    repository.save(finished)
+    repository.create(duplicate)  # fine once the first one is over
+    assert repository.unfinished_session("student-s1").session_id == "s2"
+
+
+def test_relative_sqlite_path_is_inside_backend(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)  # start the app from some other folder
+    url = Settings(_env_file=None, database_url="sqlite:///data/x.db").database_url
+    assert url == f"sqlite:///{BACKEND_DIR / 'data' / 'x.db'}"
 
 
 def test_turns_and_calls_are_rows_you_can_query(tmp_path, monkeypatch):

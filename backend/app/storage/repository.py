@@ -1,8 +1,11 @@
 """The only code that touches the database."""
 
 import threading
+from pathlib import Path
 
-from sqlalchemy import create_engine, select
+from sqlalchemy import Engine, create_engine, select, update
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session as DbSession
 from sqlalchemy.pool import StaticPool
 
@@ -10,16 +13,30 @@ from app.storage.records import Feedback, LLMCall, Session, State, Turn
 from app.storage.tables import Base, LLMCallRow, SessionRow, TurnRow
 
 
+class AlreadyOpen(Exception):
+    """The student already has an unfinished session."""
+
+
+class StaleSession(Exception):
+    """Another request saved this session after it was loaded, so this save was refused."""
+
+
+def make_engine(database_url: str) -> Engine:
+    """Used by the app and by Alembic, so both open the same database the same way."""
+    url = make_url(database_url)
+    if url.get_backend_name() == "sqlite" and url.database in (None, "", ":memory:"):
+        # An in-memory SQLite database exists per connection, so all threads must share one.
+        return create_engine(
+            database_url, poolclass=StaticPool, connect_args={"check_same_thread": False}
+        )
+    if url.get_backend_name() == "sqlite":
+        Path(url.database).parent.mkdir(parents=True, exist_ok=True)
+    return create_engine(database_url)
+
+
 class SessionRepository:
     def __init__(self, database_url: str):
-        # An in-memory SQLite database exists per connection, so all threads must share one.
-        in_memory = database_url == "sqlite://"
-        options = (
-            {"poolclass": StaticPool, "connect_args": {"check_same_thread": False}}
-            if in_memory
-            else {}
-        )
-        self._engine = create_engine(database_url, **options)
+        self._engine = make_engine(database_url)
         self._lock = threading.Lock()
 
     def create_schema(self) -> None:
@@ -27,10 +44,14 @@ class SessionRepository:
         Base.metadata.create_all(self._engine)
 
     def create(self, session: Session) -> None:
-        with self._lock, DbSession(self._engine) as db, db.begin():
-            db.add(_session_row(session))
-            db.flush()  # the session row must exist before rows that point to it
-            db.add_all(_turn_rows(session) + _call_rows(session))
+        """Raises AlreadyOpen if the student already has a session in progress."""
+        try:
+            with self._lock, DbSession(self._engine) as db, db.begin():
+                db.add(_session_row(session))
+                db.flush()  # the session row must exist before rows that point to it
+                db.add_all(_turn_rows(session) + _call_rows(session))
+        except IntegrityError as error:
+            raise AlreadyOpen("student already has a session in progress") from error
 
     def get(self, session_id: str) -> Session | None:
         with self._lock, DbSession(self._engine) as db:
@@ -62,11 +83,28 @@ class SessionRepository:
         return self.get(session_id) if session_id else None
 
     def save(self, session: Session) -> None:
-        """Update the session and upsert its turns and calls. Turns and calls are never removed."""
+        """Update the session and upsert its turns and calls. Turns and calls are never removed.
+
+        Only succeeds if nobody else saved the session since it was loaded; otherwise raises
+        StaleSession and changes nothing. This holds across threads and server processes.
+        """
+        row = _session_row(session)
+        fields = {c.key: getattr(row, c.key) for c in SessionRow.__table__.columns}
+        fields["version"] = session.version + 1
         with self._lock, DbSession(self._engine) as db, db.begin():
-            db.merge(_session_row(session))
-            for row in _turn_rows(session) + _call_rows(session):
-                db.merge(row)
+            result = db.execute(
+                update(SessionRow)
+                .where(
+                    SessionRow.session_id == session.session_id,
+                    SessionRow.version == session.version,
+                )
+                .values(**fields)
+            )
+            if result.rowcount != 1:
+                raise StaleSession("session was changed by another request")
+            for child in _turn_rows(session) + _call_rows(session):
+                db.merge(child)
+        session.version += 1
 
     def close(self) -> None:
         self._engine.dispose()
@@ -81,6 +119,7 @@ def _session_row(session: Session) -> SessionRow:
         updated_at=session.updated_at,
         turn_count=session.turn_count,
         feedback=session.feedback.model_dump(mode="json") if session.feedback else None,
+        version=session.version,
     )
 
 
@@ -125,6 +164,7 @@ def _to_session(row: SessionRow, turns: list[TurnRow], calls: list[LLMCallRow]) 
         updated_at=row.updated_at,
         turn_count=row.turn_count,
         feedback=Feedback.model_validate(row.feedback) if row.feedback else None,
+        version=row.version,
         turns=[
             Turn(
                 kind=t.kind,
