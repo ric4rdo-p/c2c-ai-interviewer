@@ -31,7 +31,7 @@ Users are high school students, so privacy is built into the design:
 | Frontend | React, TypeScript, Vite |
 | Backend | Python, FastAPI |
 | Storage | SQLite (SQLAlchemy + Alembic) |
-| LLM | GPT-6 Luna |
+| LLM | Groq GPT-OSS 20B for local answer-evaluation and follow-up testing |
 | Speech-to-text | faster-whisper (tiny) |
 | Text-to-speech | Google TTS |
 | PII redaction | Presidio + spaCy + custom rules |
@@ -55,6 +55,36 @@ Setup instructions will be added once the frontend and backend are scaffolded. Y
 - Node.js 22 and npm
 
 Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`, then fill in the values.
+
+### Test answer evaluation and follow-ups with Groq
+
+Install `openai` and Pydantic 2 in your Python environment. Set `GROQ_API_KEY` in the
+shell environment using a [Groq API key](https://console.groq.com/keys). The standalone
+evaluator reads process environment variables. It defaults to `openai/gpt-oss-20b` on
+[Groq's Free Plan](https://console.groq.com/docs/rate-limits). To try another
+Groq model that supports strict structured output and low reasoning effort, set `LLM_MODEL`.
+
+From `backend/`, run this Python example with synthetic data. The branch has no PII
+redaction module yet, so keep real student data out of this test.
+
+```python
+from answer_evaluation import (
+    create_groq_client,
+    evaluate_answer,
+    generate_follow_up_question,
+    select_follow_up,
+)
+
+question = "Tell me about a time you solved a problem on a team."
+answer = "Our robot stopped moving during practice. We fixed it together."
+
+with create_groq_client() as client:
+    evaluation = evaluate_answer(question, answer, "behavioral", client=client)
+    decision = select_follow_up(evaluation, follow_ups_asked=0, interviewer_turns=1)
+    follow_up = generate_follow_up_question(decision, question, answer, client=client)
+    print(evaluation.model_dump())
+    print(decision.action, follow_up)
+```
 
 ## Contributing
 
