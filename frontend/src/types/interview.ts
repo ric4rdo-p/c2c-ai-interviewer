@@ -1,0 +1,40 @@
+export type TurnType = "question" | "follow_up" | "end";
+export type SessionState =
+  | "created"
+  | "in_progress"
+  | "awaiting_feedback"
+  | "scoring"
+  | "complete";
+
+export interface NextItem {
+  type: TurnType;
+  text: string | null;
+  question_id: string | null;
+}
+
+export interface StartResponse {
+  session_id: string;
+  resumed: boolean;
+  state: SessionState;
+  turn_count: number;
+  next: NextItem | null;
+}
+
+export interface AnswerResponse {
+  state: SessionState;
+  turn_count: number;
+  next: NextItem;
+}
+
+export interface FeedbackResponse {
+  session_id: string;
+  state: SessionState;
+  feedback: {
+    dimensions: Array<{
+      dimension: string;
+      level: "developing" | "solid" | "strong";
+      evidence: Array<{ quote: string; turn_index: number }>;
+    }>;
+    note: string;
+  };
+}

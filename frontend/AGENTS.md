@@ -50,7 +50,12 @@ Tests use Vitest and React Testing Library. Mock the API client. Test what the u
 
 ## Commands
 
-None are set up yet. The plan is npm, Vite, Vitest, ESLint, and Prettier. Add the exact commands here once they're set up.
+- Install: `npm ci`
+- Run: `npm run dev`
+- Build: `npm run build`
+- Lint: `npm run lint`
+- Format: `npm run format`
+- Format check: `npm run format:check`
 
 ## What CI expects
 
