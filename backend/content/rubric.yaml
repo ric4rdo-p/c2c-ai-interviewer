@@ -1,0 +1,122 @@
+# Interview rubric. Each category is scored 1-4.
+# Changes need approval from C2C. Results are for practice only;
+# hiring decisions are made by partner companies.
+
+version: 1
+status: draft
+
+scale:
+  1: No evidence / red flag
+  2: Below bar
+  3: Meets bar
+  4: Strong
+
+categories:
+  - id: star
+    name: Behavioral answers (STAR)
+    core: true
+    assesses: >-
+      Answers follow Situation, Task, Action, Result. Action is the biggest part
+      and says "I," not "we."
+    levels:
+      1: No real example, or answer is off topic.
+      2: Vague or hypothetical ("I would..."); Action is all "we," or Result is missing.
+      3: Specific example with 2-3 parts; Action says step by step what they did.
+      4: Short setup, detailed "I" actions, clear result and what they learned, all four parts answered.
+
+  - id: ownership
+    name: Ownership & initiative
+    core: false
+    assesses: Responsibility for outcomes; past projects.
+    levels:
+      1: Can't describe any personal contribution.
+      2: Vague about their own contributions; blames others.
+      3: Clearly describes what they did and briefly mentions its impact.
+      4: Clearly describes driving projects end to end; went beyond what was assigned and elaborates on impact.
+
+  - id: collaboration
+    name: Collaboration
+    core: false
+    assesses: Working with others, handling conflict (e.g., a merge conflict with a teammate).
+    levels:
+      1: Dismissive or hostile toward teammates.
+      2: No concrete team examples, or examples show friction.
+      3: Gives specific examples of working well on a team.
+      4: Elevates others; resolves conflict constructively.
+
+  - id: learning
+    name: Learning ability / curiosity
+    core: false
+    assesses: Picking things up quickly; drive to understand.
+    levels:
+      1: Rejects feedback.
+      2: Defensive or uninterested in feedback.
+      3: Takes feedback and applies it; asks good questions.
+      4: Seeks out learning; shows depth beyond coursework.
+
+  - id: motivation
+    name: Motivation & self-awareness
+    core: false
+    assesses: Clear goals, understanding of own strengths and gaps.
+    levels:
+      1: No goals; no awareness of own weaknesses.
+      2: Can't explain what they want to learn or why.
+      3: States clear goals; names real strengths and weaknesses.
+      4: Goals are specific and well reasoned; reflects honestly on growth.
+
+  - id: communication
+    name: Communication & professionalism
+    core: true
+    assesses: >-
+      How they answer and carry themselves: listening, staying on point,
+      honesty, composure.
+    levels:
+      1: Dishonest or disrespectful; ignores the question.
+      2: Rambles or goes off topic; overstates abilities; seems unprepared.
+      3: Answers what was asked; honest about gaps; stays composed.
+      4: Concise and polished; admits "I don't know" and reasons through it anyway.
+
+  - id: problem_solving
+    name: Problem solving (process)
+    core: true
+    technical_only: true
+    assesses: >-
+      How they work through a short coding problem out loud: clarifying
+      questions, an example, a plan, testing.
+    levels:
+      1: Starts without understanding the problem; no questions; can't make progress even with hints.
+      2: Few or no questions; codes silently or without a plan; doesn't test their code.
+      3: Asks clarifying questions, walks through an example, explains a plan before coding, tests at least one case.
+      4: Also asks about edge cases unprompted (empty input, capitals, spaces), compares approaches, traces own code to find bugs.
+
+overall_results:
+  - id: ready
+    label: Ready
+    criteria: Mostly 3s and 4s, no 1s, and no 2s in a core category.
+  - id: almost_ready
+    label: Almost ready
+    criteria: Mostly 3s, with up to two 2s, or one 1 outside the core categories.
+  - id: needs_practice
+    label: Needs more practice
+    criteria: Any 1 in a core category, three or more 2s, or a red flag in honesty or respect.
+
+feedback:
+  glow: >-
+    Things they did well, from a high-scoring category, tied to a specific moment
+    (e.g., "You asked whether capitals count before coding the palindrome check").
+  grow: >-
+    Things to work on, from the lowest-scoring category, with one concrete next step.
+    For STAR, name the weak part (e.g., "Your Result was missing. End with how it
+    turned out and what you learned").
+
+scoring_notes:
+  - >-
+    STAR follow-ups: if a part is missing, ask one follow-up. A part given only
+    after a follow-up still counts, but STAR scores no higher than 3. Name the
+    weakest part in the Grow.
+  - >-
+    Edge cases: don't offer them. Asking about edge cases unprompted is what
+    earns a 4 in Problem solving.
+  - >-
+    Working code isn't required for a 3 or 4 in Problem solving. How they work
+    through it and explain it matters more than finishing.

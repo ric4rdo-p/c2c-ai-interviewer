@@ -1,0 +1,201 @@
+# Interview question bank.
+# Changes need approval from C2C. Edge cases and follow-ups live in expected_elements.yaml.
+
+version: 1
+status: draft
+
+behavioral:
+  rules:
+    - Ask all foundational questions in every interview.
+    - Pull the rest from the categories below.
+    - Never ask two questions from the same category back to back.
+
+  foundational:
+    - id: foundational-01
+      text: Tell me a little about yourself.
+    - id: foundational-02
+      text: Walk me through your resume.
+    - id: foundational-03
+      text: Why are you interested in a software internship?
+    - id: foundational-04
+      text: What's a project you've built, in class or on your own, that you're proud of? Walk me through it.
+
+  categories:
+    - id: fit
+      label: Fit & self-awareness
+      questions:
+        - id: fit-01
+          text: What are you hoping to learn this summer?
+        - id: fit-02
+          text: What's a weakness of yours, and what are you doing about it?
+        - id: fit-03
+          text: Why would you be a good fit for this internship?
+        - id: fit-04
+          text: Tell me about a goal you set for yourself and how you worked toward it.
+        - id: fit-05
+          text: Tell me about a time you stepped outside your comfort zone.
+        - id: fit-06
+          text: What's something you taught yourself outside of class? How did you go about it?
+        - id: fit-07
+          text: Tell me about a time you had to balance school with another commitment.
+
+    - id: teamwork
+      label: Teamwork
+      questions:
+        - id: teamwork-01
+          text: Tell me about a time you worked on a team project. What was your role?
+        - id: teamwork-02
+          text: Describe a disagreement with a teammate, like a merge conflict or a code review. How did you handle it?
+        - id: teamwork-03
+          text: Tell me about a time you helped someone else understand something technical.
+        - id: teamwork-04
+          text: Have you ever had a teammate who wasn't pulling their weight? What did you do?
+        - id: teamwork-05
+          text: Tell me about a time you worked with someone whose working style was different from yours.
+        - id: teamwork-06
+          text: Tell me about a time you gave a teammate feedback on their work or code.
+        - id: teamwork-07
+          text: Tell me about a time your team missed a deadline or goal. What did you do?
+        - id: teamwork-08
+          text: Tell me about a time you worked with a team remotely or online.
+
+    - id: problem-solving
+      label: Problem-solving & resilience
+      questions:
+        - id: problem-solving-01
+          text: Tell me about a time you were stuck on a bug or problem. What did you do?
+        - id: problem-solving-02
+          text: Describe a time you failed at something. What did you learn?
+        - id: problem-solving-03
+          text: Tell me about a time you had to learn something quickly. How did you approach it?
+        - id: problem-solving-04
+          text: Describe a time you received critical feedback. How did you respond?
+        - id: problem-solving-05
+          text: Tell me about a time you got creative to solve a problem.
+        - id: problem-solving-06
+          text: Tell me about the hardest bug you've fixed.
+        - id: problem-solving-07
+          text: Tell me about a time a test failed or your code broke in a way you didn't expect.
+        - id: problem-solving-08
+          text: Tell me about a time you had to ask for help. How did you decide when to ask?
+        - id: problem-solving-09
+          text: Tell me about a time a plan didn't work and you had to change direction.
+
+    - id: ownership
+      label: Ownership & communication
+      questions:
+        - id: ownership-01
+          text: Tell me about a time you had multiple deadlines. How did you prioritize?
+        - id: ownership-02
+          text: Describe a time you took initiative without being asked.
+        - id: ownership-03
+          text: Tell me about a time you explained a technical idea to someone who isn't technical.
+        - id: ownership-04
+          text: Tell me about a time you made a mistake on a project and fixed it.
+        - id: ownership-05
+          text: Tell me about getting a pull request merged. What did you do to get it approved?
+        - id: ownership-06
+          text: Tell me about a time you went beyond what an assignment asked for.
+        - id: ownership-07
+          text: Tell me about a time you had to tell a teacher, mentor, or teammate about a problem or delay.
+        - id: ownership-08
+          text: Tell me about a time you owned something from start to finish.
+        - id: ownership-09
+          text: Tell me about a time you noticed a problem no one else had flagged.
+
+technical:
+  rules:
+    - The student picks the Beginner or Advanced track.
+    - Ask one warm-up, then 1-2 coding problems from their track, then one follow-up.
+    - The student codes live in a blank Python editor and talks through it out loud.
+    - Give only the problem and the sample. Don't share edge cases unless the student asks.
+
+  tracks:
+    - id: beginner
+      label: Beginner
+      problems:
+        - id: beginner-01
+          title: Count the vowels in a string
+          sample: '"Hello World" -> 3'
+        - id: beginner-02
+          title: Check if a string is a palindrome, ignoring capitals and spaces
+          sample: '"Race car" -> True; "hello" -> False'
+        - id: beginner-03
+          title: Find the missing number in a sorted list from 1 to 50
+          sample: '[1, 2, 3, 5, ..., 50] -> 4'
+        - id: beginner-04
+          title: Find the largest number in a list
+          sample: '[3, 9, 2] -> 9'
+        - id: beginner-05
+          title: Reverse a string without a built-in function
+          sample: '"code" -> "edoc"'
+        - id: beginner-06
+          title: Add up the even numbers in a list
+          sample: '[1, 2, 3, 4] -> 6'
+        - id: beginner-07
+          title: FizzBuzz from 1 to n
+          sample: 'n = 15 -> 1, 2, Fizz, 4, Buzz, ... FizzBuzz'
+        - id: beginner-08
+          title: Count how many times each word appears in a sentence
+          sample: '"the cat and the hat" -> {"the": 2, "cat": 1, "and": 1, "hat": 1}'
+        - id: beginner-09
+          title: Remove duplicates from a list, keeping the original order
+          sample: '[3, 1, 3, 2, 1] -> [3, 1, 2]'
+        - id: beginner-10
+          title: Check if a list is sorted
+          sample: '[1, 2, 2, 5] -> True; [3, 1] -> False'
+
+    - id: advanced
+      label: Advanced
+      problems:
+        - id: advanced-01
+          title: Check if two strings are anagrams
+          sample: '"listen", "silent" -> True'
+        - id: advanced-02
+          title: Convert a Roman numeral to an integer
+          sample: '"XIV" -> 14; "MCMXCIV" -> 1994'
+        - id: advanced-03
+          title: Check if the parentheses in a string are balanced
+          sample: '"(())()" -> True; "(()" -> False'
+        - id: advanced-04
+          title: Find the second-largest number in a list
+          sample: '[4, 9, 7, 9] -> 7'
+        - id: advanced-05
+          title: Find the duplicate values in a list (two approaches)
+          sample: '[1, 3, 1, 4, 3] -> [1, 3]'
+        - id: advanced-06
+          title: Find the first character that doesn't repeat
+          sample: '"swiss" -> "w"'
+        - id: advanced-07
+          title: Find two numbers in a list that add up to a target
+          sample: '[2, 7, 11, 15], target 9 -> 2 and 7'
+        - id: advanced-08
+          title: Compress a string by counting repeated letters
+          sample: '"aaabb" -> "a3b2"'
+
+  # Used as warm-ups or follow-ups on both tracks.
+  warmups_and_followups:
+    - id: concept-01
+      text: What's the difference between a list and a dictionary? When would you use each?
+    - id: concept-02
+      text: What is a variable, and how is it different from a constant?
+    - id: concept-03
+      text: Explain the difference between a for loop and a while loop.
+    - id: concept-04
+      text: What is a function, and why do we use them?
+    - id: concept-05
+      text: What's the difference between return and print?
+    - id: concept-06
+      text: When your code isn't working, walk me through how you debug it.
+    - id: concept-07
+      text: How do you read an error message or traceback?
+    - id: concept-08
+      text: What is a unit test? How would you test a function that adds two numbers?
+    - id: concept-09
+      text: What is Git, and why do teams use it? What's the difference between a commit and a branch?
+    - id: concept-10
+      text: What's a merge conflict, and how do you resolve one?
+    - id: concept-11
+      text: What's the difference between a class and an object?
+    - id: concept-12
+      text: What's the difference between a method and a function?

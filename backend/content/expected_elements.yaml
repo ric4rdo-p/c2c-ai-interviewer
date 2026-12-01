@@ -1,0 +1,63 @@
+# What the interviewer listens for, and how it follows up when something is missing.
+# Changes need approval from C2C. Question IDs match question_bank.yaml.
+
+version: 1
+status: draft
+
+behavioral:
+  # Every behavioral answer needs all four STAR parts.
+  elements:
+    - id: situation
+      description: A sentence or two of setup.
+      follow_up: What was going on?
+    - id: task
+      description: Their job in the situation.
+      follow_up: What was your job in that?
+    - id: action
+      description: >-
+        What they did, step by step. This should be the biggest part,
+        and it should say "I," not "we."
+      follow_up:
+        - What did you do, specifically?
+        - What did you do next?
+    - id: result
+      description: How it turned out and what they learned.
+      follow_up: How did it turn out? What did you learn?
+
+  rules:
+    - If a part is missing, ask one follow-up for that part, then note it for the Grow feedback.
+    - A part given only after a follow-up still counts, but STAR scores no higher than 3.
+
+  # For questions that don't ask for a story, such as a weakness.
+  non_story_follow_up: Can you give me an example of a time that happened?
+
+technical:
+  # Edge cases are hidden from the student. Note whether the student asked
+  # about them unprompted; that affects the Problem solving score.
+  edge_cases:
+    beginner-01: ['empty string', 'capital vowels', 'does "y" count?']
+    beginner-02: ['empty string', 'one character', 'punctuation ("A man, a plan...")']
+    beginner-03: ['missing 1 or 50', 'is exactly one number always missing?']
+    beginner-04: ['empty list', 'all negative numbers', 'largest appears twice']
+    beginner-05: ['empty string', 'one character', 'spaces']
+    beginner-06: ['empty list', 'no even numbers (-> 0)', 'negative numbers']
+    beginner-07: ['n = 0 or 1', 'print vs. return a list']
+    beginner-08: ['capitals ("The" vs. "the")', 'punctuation', 'empty string']
+    beginner-09: ['empty list', 'all items the same', 'change the original list or return a new one?']
+    beginner-10: ['empty or one-item list', 'equal neighbors', 'does descending count?']
+    advanced-01: ['different lengths', 'capitals and spaces', 'repeated letters ("aab" vs. "abb")']
+    advanced-02: ['subtraction pairs (IV, IX, XL...)', 'lowercase input', 'invalid input']
+    advanced-03: ['empty string (-> True)', '")(" in the wrong order', 'other brackets { }']
+    advanced-04: ['largest appears twice', 'fewer than two different numbers', 'negatives']
+    advanced-05: ['no duplicates', 'a value appearing 3+ times', 'does output order matter?']
+    advanced-06: ['no such character', 'capitals', 'empty string']
+    advanced-07: ['no pair exists', 'using the same number twice', 'more than one pair', 'return values or positions?']
+    advanced-08: ['empty string', 'no repeats ("abc")', 'repeats that aren''t next to each other ("aabaa")']
+
+  # Probes the interviewer can use while the student is coding.
+  probes:
+    - Walk me through it with an example.
+    - How would you test this?
+    - Why did you pick that approach?
+    - Is there a simpler way?
+    - What does this line do?

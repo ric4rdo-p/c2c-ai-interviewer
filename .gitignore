@@ -1,0 +1,54 @@
+# Secrets: never commit real values. .env.example files are the exception.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# Local database and data: may contain student transcripts
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+backend/data/
+
+# Audio and video: never stored
+*.wav
+*.mp3
+*.m4a
+*.webm
+*.ogg
+*.flac
+*.mp4
+*.mov
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+npm-debug.log*
+
+# Logs
+*.log
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
