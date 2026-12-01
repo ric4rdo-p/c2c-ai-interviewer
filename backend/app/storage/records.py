@@ -12,7 +12,6 @@ class State(StrEnum):
     IN_PROGRESS = "in_progress"
     AWAITING_FEEDBACK = "awaiting_feedback"
     COMPLETE = "complete"
-    EXPIRED = "expired"
 
 
 class Turn(BaseModel):

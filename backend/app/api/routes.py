@@ -1,6 +1,6 @@
 """HTTP endpoints. No business logic: each one calls the interview service."""
 
-from fastapi import APIRouter, FastAPI, Request
+from fastapi import APIRouter, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
 from app.api.schemas import (
@@ -31,10 +31,14 @@ def build_router(service: InterviewService) -> APIRouter:
     router = APIRouter()
 
     @router.post("/sessions", response_model=StartResponse, status_code=201)
-    def start_session(request: StartRequest) -> StartResponse:
-        session = service.start(request.student_id)
+    def start_session(request: StartRequest, response: Response) -> StartResponse:
+        """201 with a new interview, or 200 with the student's unfinished one."""
+        session, resumed = service.start(request.student_id)
+        if resumed:
+            response.status_code = 200
         return StartResponse(
             session_id=session.session_id,
+            resumed=resumed,
             state=session.state,
             turn_count=session.turn_count,
             next=current_item(session),

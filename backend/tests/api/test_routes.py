@@ -84,19 +84,34 @@ def test_blocked_actions_return_409(client):
     assert client.post(f"/sessions/{sid}/end").status_code == 409
 
 
-def test_idle_session_expires(client, clock):
+def test_session_never_times_out(client, clock):
     sid = start(client)["session_id"]
-    clock.advance(1801)
-    assert client.get(f"/sessions/{sid}").json()["state"] == "expired"
-    assert client.post(f"/sessions/{sid}/answers", json={"text": "too late"}).status_code == 409
-
-
-def test_activity_resets_idle_timer(client, clock):
-    sid = start(client)["session_id"]
-    clock.advance(1500)
-    client.post(f"/sessions/{sid}/answers", json={"text": "still here"})
-    clock.advance(1500)
+    clock.advance(7 * 24 * 3600)  # gone for a week
     assert client.get(f"/sessions/{sid}").json()["state"] == "in_progress"
+    assert client.post(f"/sessions/{sid}/answers", json={"text": "back"}).status_code == 200
+
+
+def test_starting_again_resumes_where_they_left_off(client, clock):
+    first = start(client)
+    sid = first["session_id"]
+    client.post(f"/sessions/{sid}/answers", json={"text": "answer 1"})
+    waiting = client.get(f"/sessions/{sid}").json()["current"]
+    clock.advance(3 * 3600)
+    r = client.post("/sessions", json={"student_id": "stu-1"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["resumed"] is True and body["session_id"] == sid
+    assert body["turn_count"] == 1 and body["next"] == waiting
+    assert first["resumed"] is False
+
+
+def test_new_session_after_finishing_or_for_another_student(client):
+    sid = start(client)["session_id"]
+    other = start(client, student="stu-2")
+    assert other["resumed"] is False and other["session_id"] != sid
+    client.post(f"/sessions/{sid}/end")
+    again = start(client)
+    assert again["resumed"] is False and again["session_id"] != sid
 
 
 def test_only_redacted_text_is_stored(client, monkeypatch):

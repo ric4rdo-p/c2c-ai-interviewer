@@ -47,7 +47,13 @@ class InterviewService:
         self._settings = settings
         self._now = clock
 
-    def start(self, student_id: str) -> Session:
+    def start(self, student_id: str) -> tuple[Session, bool]:
+        """Start an interview, or return the student's unfinished one so they pick up where
+        they left off. The bool is True when an existing session was resumed."""
+        unfinished = self._repository.unfinished_session(student_id)
+        if unfinished is not None:
+            log.info("session %s resumed", unfinished.session_id)
+            return unfinished, True
         now = self._now()
         session = Session(
             session_id=uuid.uuid4().hex,
@@ -64,17 +70,13 @@ class InterviewService:
         )
         self._move(session, State.IN_PROGRESS)
         self._repository.create(session)
-        return session
+        return session, False
 
     def get(self, session_id: str) -> Session:
-        """Load a session, expiring it first if it has been idle too long."""
+        """Load a session. Sessions never time out: a student can leave and come back."""
         session = self._repository.get(session_id)
         if session is None:
             raise SessionNotFound("session not found")
-        idle_s = (self._now() - session.updated_at).total_seconds()
-        if session.state == State.IN_PROGRESS and idle_s > self._settings.idle_timeout_s:
-            self._move(session, State.EXPIRED)
-            self._save(session)
         return session
 
     def answer(self, session_id: str, text: str) -> Session:
@@ -127,7 +129,7 @@ class InterviewService:
         old = session.state
         session.state = transition(old, new)
         log.info("session %s: %s -> %s", session.session_id, old.value, new.value)
-        if new in (State.COMPLETE, State.EXPIRED):
+        if new == State.COMPLETE:
             log.info(
                 "session %s cost: %d llm calls, $%.6f",
                 session.session_id,

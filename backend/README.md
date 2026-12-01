@@ -12,13 +12,13 @@ Settings come from environment variables prefixed `AI_INTERVIEWER_`; see `app/co
 
 ## Session states
 
-`created` -> `in_progress` -> `awaiting_feedback` -> `complete`. An in-progress session with no activity for 30 minutes becomes `expired`. `complete` and `expired` are final. Any request that does not fit the current state returns **409** and changes nothing. The rules live in `app/interview/state.py`.
+`created` -> `in_progress` -> `awaiting_feedback` -> `complete`. Sessions never time out: a student can leave and come back. `complete` is final. Any request that does not fit the current state returns **409** and changes nothing. The rules live in `app/interview/state.py`.
 
 ## Endpoints
 
 | Method and path | Purpose |
 | --- | --- |
-| `POST /sessions` | Start an interview (`student_id`). Returns the session ID and first question. |
+| `POST /sessions` | Start an interview (`student_id`). Returns the session ID and first question. If the student has an unfinished interview, returns that one instead (`200`, `resumed: true`) with the question they were on. |
 | `GET /sessions/{id}` | Current state and progress. |
 | `POST /sessions/{id}/answers` | Submit a text answer. Returns the next question or follow-up, or `end`. |
 | `POST /sessions/{id}/end` | Finish early. Moves to `awaiting_feedback`. |
@@ -53,7 +53,7 @@ Every LLM call is priced from `content/llm_prices.json` (USD per million tokens;
 
 - After each LLM call, call `service.record_llm_call(session, result, purpose)` inside the service step that made it, so the cost is saved with the session.
 - A model with no entry in the price table raises `UnknownModel` instead of logging a cost of zero.
-- `GET /sessions/{id}` returns `llm_calls` and `cost_usd` so far, and the total is logged when a session completes or expires.
+- `GET /sessions/{id}` returns `llm_calls` and `cost_usd` so far, and the total is logged when a session completes.
 
 ## Rules built in
 

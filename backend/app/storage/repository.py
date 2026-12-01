@@ -47,6 +47,20 @@ class SessionRepository:
             )
             return _to_session(row, list(turns), list(calls))
 
+    def unfinished_session(self, student_id: str) -> Session | None:
+        """The student's most recent session that is still in progress, if any."""
+        with self._lock, DbSession(self._engine) as db:
+            session_id = db.scalar(
+                select(SessionRow.session_id)
+                .where(
+                    SessionRow.student_id == student_id,
+                    SessionRow.state == State.IN_PROGRESS.value,
+                )
+                .order_by(SessionRow.started_at.desc())
+                .limit(1)
+            )
+        return self.get(session_id) if session_id else None
+
     def save(self, session: Session) -> None:
         """Update the session and upsert its turns and calls. Turns and calls are never removed."""
         with self._lock, DbSession(self._engine) as db, db.begin():

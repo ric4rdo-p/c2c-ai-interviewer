@@ -17,7 +17,6 @@ class Settings(BaseSettings):
     frontend_origin: str | None = None  # the only origin CORS allows; unset allows none
     max_turns: int = Field(default=12, ge=1, le=12)  # answers per session, follow-ups included
     max_follow_ups: int = Field(default=1, ge=0, le=2)  # per question
-    idle_timeout_s: int = Field(default=1800, ge=1)
     # Question mix per session, by category in the question bank.
     question_plan: tuple[str, ...] = (
         "behavioral",

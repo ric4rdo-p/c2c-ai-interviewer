@@ -24,6 +24,7 @@ class NextItem(BaseModel):
 
 class StartResponse(BaseModel):
     session_id: str
+    resumed: bool  # True when this is the student's unfinished interview, not a new one
     state: State
     turn_count: int
     next: NextItem

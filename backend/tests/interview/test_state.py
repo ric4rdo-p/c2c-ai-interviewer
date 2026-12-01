@@ -21,7 +21,6 @@ def test_blocked_transitions(current, new):
 
 def test_terminal_states_have_no_exits():
     assert ALLOWED[State.COMPLETE] == set()
-    assert ALLOWED[State.EXPIRED] == set()
 
 
 def test_happy_path():

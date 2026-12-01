@@ -4,10 +4,9 @@ from app.storage.records import State
 
 ALLOWED: dict[State, set[State]] = {
     State.CREATED: {State.IN_PROGRESS},
-    State.IN_PROGRESS: {State.AWAITING_FEEDBACK, State.EXPIRED},
+    State.IN_PROGRESS: {State.AWAITING_FEEDBACK},
     State.AWAITING_FEEDBACK: {State.COMPLETE},
     State.COMPLETE: set(),
-    State.EXPIRED: set(),
 }
 
 
