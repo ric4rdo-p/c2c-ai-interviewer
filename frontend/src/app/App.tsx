@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import logo from "../assets/c2c-logo.svg";
+import { QuestionStage } from "../features/interview/QuestionStage";
+import { kiriMood } from "../features/interview/kiri";
 import { LoginForm } from "../features/login/LoginForm";
 import { ResumeCheck } from "../features/resume/ResumeCheck";
 import {
@@ -10,30 +12,42 @@ import {
   startInterview,
   submitAnswer,
 } from "../lib/api";
-import type { FeedbackResponse } from "../types/interview";
+import type { FeedbackResponse, NextItem } from "../types/interview";
 
 type Phase = "loading" | "welcome" | "resume" | "interview" | "feedback";
 type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
-type ChatMessage = { speaker: "interviewer" | "student"; text: string };
+type Question = { text: string; kind: NextItem["type"] };
 
 const MAX_ANSWER_LENGTH = 5000;
 // The counter only appears near the limit, where it helps.
 const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
 const LOGIN_ENDED = "Your login has ended. Please log in again.";
+// Transition timing: long enough to read Kiri's line. These pauses aren't motion, so they stay
+// for people who turn motion off; only the wipe animations stop (see styles.css).
+const ASK_MS = 1800; // Kiri "asks" a new question before showing "your turn"
+const BETWEEN_MS = 1800; // the answered question wipes out and Kiri thanks the student
+const WRAP_MS = 2000; // Kiri's wrap-up before the feedback page
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function App() {
   const [phase, setPhase] = useState<Phase>("loading");
   const [userId, setUserId] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState("");
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [question, setQuestion] = useState<Question | null>(null);
+  // Counts questions (not follow-ups) shown on this page; null when resuming mid-interview.
+  const [questionNumber, setQuestionNumber] = useState<number | null>(null);
+  const [questionKey, setQuestionKey] = useState(0);
+  const [asking, setAsking] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [ending, setEnding] = useState(false);
   const [answer, setAnswer] = useState("");
-  const [turnCount, setTurnCount] = useState(0);
   const [feedback, setFeedback] = useState<FeedbackResponse["feedback"] | null>(
     null,
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const answerRef = useRef<HTMLTextAreaElement>(null);
 
   // A page refresh keeps the login: the browser still holds the cookie.
   useEffect(() => {
@@ -43,14 +57,20 @@ function App() {
       .finally(() => setPhase("welcome"));
   }, []);
 
+  // Each new question: Kiri asks it for a moment, then it's the student's turn.
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-      block: "end",
-    });
-  }, [messages]);
+    if (phase !== "interview" || !questionKey) return;
+    answerRef.current?.focus();
+    setAsking(true);
+    const timer = setTimeout(() => setAsking(false), ASK_MS);
+    return () => clearTimeout(timer);
+  }, [phase, questionKey]);
+
+  function showQuestion(next: NextItem, number: number | null) {
+    setQuestion({ text: next.text ?? "", kind: next.type });
+    setQuestionNumber(number);
+    setQuestionKey((key) => key + 1);
+  }
 
   /** A 401 means the login ended (expired, logged out elsewhere, or its access code was
    * removed): go back to the login form. Anything else is shown where it happened. */
@@ -70,7 +90,6 @@ function App() {
     try {
       const result = await startInterview();
       setSessionId(result.session_id);
-      setTurnCount(result.turn_count);
       if (result.state === "complete") {
         await showFeedback(result.session_id);
       } else if (
@@ -79,11 +98,9 @@ function App() {
       ) {
         await showFeedback(result.session_id);
       } else {
-        setMessages(
-          result.next?.text
-            ? [{ speaker: "interviewer", text: result.next.text }]
-            : [],
-        );
+        if (result.next) {
+          showQuestion(result.next, result.turn_count === 0 ? 1 : null);
+        }
         // A new interview starts with the resume check; a resumed one goes straight back in.
         setPhase(result.turn_count === 0 ? "resume" : "interview");
       }
@@ -137,17 +154,22 @@ function App() {
     try {
       const result = await submitAnswer(sessionId, text);
       setAnswer("");
-      setTurnCount(result.turn_count);
-      setMessages((current) => [
-        ...current,
-        { speaker: "student", text },
-        ...(result.next.text && result.next.type !== "end"
-          ? [{ speaker: "interviewer" as const, text: result.next.text }]
-          : []),
-      ]);
       if (result.next.type === "end" || result.state === "awaiting_feedback") {
+        setEnding(true);
+        await pause(WRAP_MS);
+        setEnding(false);
         await showFeedback(sessionId);
+        return;
       }
+      setLeaving(true);
+      await pause(BETWEEN_MS);
+      showQuestion(
+        result.next,
+        result.next.type === "question" && questionNumber !== null
+          ? questionNumber + 1
+          : questionNumber,
+      );
+      setLeaving(false);
     } catch (reason) {
       handleError(reason, "Your answer didn’t go through. Try again.");
     } finally {
@@ -158,10 +180,12 @@ function App() {
   function reset() {
     setPhase("welcome");
     setSessionId("");
-    setMessages([]);
+    setQuestion(null);
+    setQuestionNumber(null);
+    setLeaving(false);
+    setEnding(false);
     setAnswer("");
     setFeedback(null);
-    setTurnCount(0);
     setError("");
   }
 
@@ -261,74 +285,73 @@ function App() {
           <ResumeCheck onContinue={() => setPhase("interview")} />
         )}
 
-        {phase === "interview" && (
+        {phase === "interview" && question && (
           <section
             className="interview-layout"
             aria-labelledby="interview-title"
           >
-            <div className="interview-heading">
-              <h1 id="interview-title">Practice interview</h1>
-              <span className="progress">Question {turnCount + 1}</span>
-            </div>
-            <section className="chat-card" aria-label="Interview chat">
-              <div className="chat-thread" aria-live="polite">
-                {messages.map((message, index) => (
-                  <article
-                    className={`chat-message chat-${message.speaker} reveal`}
-                    key={`${message.speaker}-${index}`}
-                  >
-                    <span className="chat-name">
-                      {message.speaker === "interviewer"
-                        ? "Interviewer"
-                        : "You"}
-                    </span>
-                    <p>{message.text}</p>
-                  </article>
-                ))}
-                {busy && (
-                  <p className="chat-waiting" role="status">
-                    Waiting for the interviewer…
-                  </p>
-                )}
-                <div ref={messagesEndRef} />
+            <h1 id="interview-title" className="visually-hidden">
+              Practice interview
+            </h1>
+            <QuestionStage
+              mood={kiriMood({
+                error: Boolean(error),
+                ending,
+                leaving,
+                busy,
+                asking,
+                firstQuestion: questionNumber === 1,
+                followUp: question.kind === "follow_up",
+                typing: Boolean(answer.trim()),
+              })}
+              label={
+                question.kind === "follow_up"
+                  ? "Follow-up"
+                  : questionNumber
+                    ? `Question ${questionNumber}`
+                    : "Question"
+              }
+              text={question.text}
+              questionKey={questionKey}
+              leaving={leaving}
+            />
+            <form
+              className="answer-panel"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void sendAnswer();
+              }}
+            >
+              <label htmlFor="answer">Your answer</label>
+              <textarea
+                id="answer"
+                ref={answerRef}
+                value={answer}
+                onChange={(event) => setAnswer(event.target.value)}
+                maxLength={MAX_ANSWER_LENGTH}
+                placeholder="For a story question, say what happened, what you did, and how it turned out."
+                rows={4}
+                required
+              />
+              <div className="answer-footer">
+                <span>
+                  {answer.length >= SHOW_COUNTER_FROM &&
+                    `${answer.length.toLocaleString()} / ${MAX_ANSWER_LENGTH.toLocaleString()}`}
+                </span>
+                <button
+                  className="button"
+                  type="submit"
+                  disabled={busy || !answer.trim()}
+                >
+                  {busy ? "Sending…" : "Send answer"}
+                </button>
               </div>
-              <form
-                className="chat-composer"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  void sendAnswer();
-                }}
-              >
-                <label htmlFor="answer">Your answer</label>
-                <textarea
-                  id="answer"
-                  value={answer}
-                  onChange={(event) => setAnswer(event.target.value)}
-                  maxLength={MAX_ANSWER_LENGTH}
-                  placeholder="For a story question, say what happened, what you did, and how it turned out."
-                  rows={4}
-                  required
-                />
-                <div className="answer-footer">
-                  <span>
-                    {answer.length >= SHOW_COUNTER_FROM &&
-                      `${answer.length.toLocaleString()} / ${MAX_ANSWER_LENGTH.toLocaleString()}`}
-                  </span>
-                  <button
-                    className="button"
-                    type="submit"
-                    disabled={busy || !answer.trim()}
-                  >
-                    {busy ? "Sending…" : "Send answer"}
-                  </button>
-                </div>
-                {error && (
-                  <p className="error-message" role="alert">
-                    {error}
-                  </p>
-                )}
-              </form>
-            </section>
+              {error && (
+                <p className="error-message" role="alert">
+                  {error}
+                </p>
+              )}
+            </form>
           </section>
         )}
 

@@ -34,7 +34,7 @@ def next_move(session: Session, analysis: Analysis, bank: Bank, settings: Settin
     if session.turn_count >= settings.max_turns:
         return NextMove("end")
     if analysis.completeness != "strong" and _follow_ups_so_far(session) < settings.max_follow_ups:
-        return NextMove("follow_up", "Can you tell me more about that? (placeholder follow-up)")
+        return NextMove("follow_up", "Can you tell me more about that?")
     question = pick_question(session, bank, settings)
     if question is None:
         return NextMove("end")
