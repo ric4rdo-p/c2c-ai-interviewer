@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { KIRI, type KiriMood } from "./kiri";
+import { CODY, type CodyMood } from "./cody";
 
 type Props = {
-  mood: KiriMood;
+  mood: CodyMood;
   /** "Question 2", "Follow-up" or just "Question" when the number isn't known. */
   label: string;
   text: string;
@@ -12,7 +12,7 @@ type Props = {
   leaving: boolean;
 };
 
-/** One big card: Kiri on the left, the current question on the right. */
+/** One big card: Cody on the left, the current question on the right. */
 export function QuestionStage({
   mood,
   label,
@@ -20,19 +20,19 @@ export function QuestionStage({
   questionKey,
   leaving,
 }: Props) {
-  const kiri = KIRI[mood];
+  const cody = CODY[mood];
 
   // Load every sprite up front, so switching moods mid-transition never flickers.
   useEffect(() => {
-    for (const { sprite } of Object.values(KIRI)) new Image().src = sprite;
+    for (const { sprite } of Object.values(CODY)) new Image().src = sprite;
   }, []);
 
   return (
     <div className="question-stage">
-      <figure className="kiri">
-        {/* Decorative: the line under Kiri says the same thing in words. */}
-        <img src={kiri.sprite} alt="" width={168} height={168} />
-        <figcaption role="status">{kiri.line}</figcaption>
+      <figure className="cody">
+        {/* Decorative: the line under Cody says the same thing in words. */}
+        <img src={cody.sprite} alt="" width={168} height={168} />
+        <figcaption role="status">{cody.line}</figcaption>
       </figure>
       <div className="question-slot" aria-live="polite">
         {mood !== "wrap-up" && (

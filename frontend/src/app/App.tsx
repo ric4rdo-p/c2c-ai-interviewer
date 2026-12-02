@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import logo from "../assets/c2c-logo.svg";
 import { QuestionStage } from "../features/interview/QuestionStage";
-import { kiriMood } from "../features/interview/kiri";
+import { codyMood } from "../features/interview/cody";
 import { LoginForm } from "../features/login/LoginForm";
+import { Landing } from "../features/landing/Landing";
 import { ResumeCheck } from "../features/resume/ResumeCheck";
 import {
   ApiError,
@@ -22,11 +23,11 @@ const MAX_ANSWER_LENGTH = 5000;
 // The counter only appears near the limit, where it helps.
 const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
 const LOGIN_ENDED = "Your login has ended. Please log in again.";
-// Transition timing: long enough to read Kiri's line. These pauses aren't motion, so they stay
+// Transition timing: long enough to read Cody's line. These pauses aren't motion, so they stay
 // for people who turn motion off; only the wipe animations stop (see styles.css).
-const ASK_MS = 1800; // Kiri "asks" a new question before showing "your turn"
-const BETWEEN_MS = 1800; // the answered question wipes out and Kiri thanks the student
-const WRAP_MS = 2000; // Kiri's wrap-up before the feedback page
+const ASK_MS = 1800; // Cody "asks" a new question before showing "your turn"
+const BETWEEN_MS = 1800; // the answered question wipes out and Cody thanks the student
+const WRAP_MS = 2000; // Cody's wrap-up before the feedback page
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -57,7 +58,7 @@ function App() {
       .finally(() => setPhase("welcome"));
   }, []);
 
-  // Each new question: Kiri asks it for a moment, then it's the student's turn.
+  // Each new question: Cody asks it for a moment, then it's the student's turn.
   useEffect(() => {
     if (phase !== "interview" || !questionKey) return;
     answerRef.current?.focus();
@@ -217,46 +218,9 @@ function App() {
         )}
       </header>
 
-      <main>
+      <main className={phase === "welcome" ? "landing-main" : undefined}>
         {phase === "welcome" && (
-          <section className="welcome-layout" aria-labelledby="welcome-title">
-            <div className="welcome-copy">
-              <h1 id="welcome-title">
-                Practice your internship interview before the real one.
-              </h1>
-              <p className="intro">
-                There’s no timer, and your scores are never used for internship
-                placement.
-              </p>
-            </div>
-            <figure className="welcome-steps">
-              <figcaption>How it works, with an example</figcaption>
-              <ol className="steps">
-                <li className="reveal" style={{ "--i": 0 } as CSSProperties}>
-                  <span className="step-label">1. You get a question</span>
-                  <p>
-                    Tell me about a time you were stuck on a bug or problem.
-                    What did you do?
-                  </p>
-                </li>
-                <li className="reveal" style={{ "--i": 1 } as CSSProperties}>
-                  <span className="step-label">
-                    2. The interviewer may follow up
-                  </span>
-                  <p>What did you learn from that, for next time?</p>
-                </li>
-                <li className="reveal" style={{ "--i": 2 } as CSSProperties}>
-                  <span className="step-label">
-                    3. Feedback quotes your answers
-                  </span>
-                  <p>Answer structure: solid</p>
-                  <blockquote>
-                    “I printed the values at each step until I found where it
-                    broke.”
-                  </blockquote>
-                </li>
-              </ol>
-            </figure>
+          <Landing loggedIn={Boolean(userId)}>
             {userId ? (
               <div className="start-card">
                 <h2>Ready when you are</h2>
@@ -278,7 +242,7 @@ function App() {
             ) : (
               <LoginForm onLoggedIn={loggedIn} notice={error} />
             )}
-          </section>
+          </Landing>
         )}
 
         {phase === "resume" && (
@@ -294,7 +258,7 @@ function App() {
               Practice interview
             </h1>
             <QuestionStage
-              mood={kiriMood({
+              mood={codyMood({
                 error: Boolean(error),
                 ending,
                 leaving,

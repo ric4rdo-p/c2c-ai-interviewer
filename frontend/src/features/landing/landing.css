@@ -1,0 +1,831 @@
+main.landing-main {
+  display: block;
+  padding: 0;
+}
+.story-landing {
+  background: white;
+}
+.landing-wrap {
+  width: min(1248px, 88%);
+  margin-inline: auto;
+}
+.landing-close {
+  background: var(--light-blue);
+}
+.story-landing section,
+.example-wrap {
+  scroll-margin-top: var(--topbar-h);
+}
+.landing-hero-grid,
+.landing-close-grid,
+.landing-promise .landing-wrap,
+.landing-faq,
+.example-story > header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.landing-hero h1 {
+  font-size: clamp(40px, min(6.6vw, 10vh), 96px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.story-landing h2 {
+  font-size: clamp(35px, 4.3vw, 66px);
+  letter-spacing: -0.05em;
+}
+.landing-hero p,
+.landing-close p,
+.example-story > header p,
+.landing-promise p {
+  max-width: 48ch;
+  font-size: clamp(17px, 1.5vw, 22px);
+}
+.landing-hero p,
+.landing-close p {
+  margin-block: 22px;
+}
+.landing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.landing-links a {
+  color: var(--navy);
+  font-weight: bold;
+  text-underline-offset: 4px;
+}
+.landing-links .button {
+  text-decoration: none;
+}
+.cody-portrait {
+  margin: 0;
+  text-align: center;
+  font-weight: bold;
+}
+.cody-portrait img {
+  width: min(480px, 46vh);
+  aspect-ratio: 1;
+  display: block;
+  margin: auto;
+}
+.cody-portrait figcaption {
+  margin-top: 16px;
+}
+.example-wrap::before {
+  content: "";
+  display: block;
+  background:
+    url("../../assets/landing-lip.svg") center bottom / 100% 100% no-repeat,
+    var(--hill-front);
+}
+.example-story {
+  padding-top: clamp(40px, 5vw, 80px);
+}
+.example-story > header {
+  padding-bottom: 48px;
+  gap: 16%;
+}
+.story-moments {
+  position: relative;
+}
+.story-landing {
+  --pw: clamp(56px, 7vw, 100px);
+  --hill-front: #49b88b;
+  --path: #61cda6;
+  --path-shadow: #3ea983;
+}
+.example-wrap {
+  --lip: clamp(40px, 6vw, 90px);
+}
+.example-wrap::before {
+  height: var(--lip);
+}
+.example-story {
+  position: relative;
+}
+/* The trail starts inside the hero's hills, runs over the illustrations, and stays under the text. */
+.story-trail {
+  position: absolute;
+  inset: calc(var(--lip) * -1) 0 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.example-story > header,
+.moment-row {
+  z-index: 3;
+}
+.example-story > header {
+  position: relative;
+}
+.story-trail svg {
+  display: block;
+  overflow: visible;
+}
+.trail-guide,
+.trail-ink {
+  stroke-width: var(--pw);
+  stroke-linecap: round;
+}
+.trail-guide {
+  stroke: #d7f3e6;
+}
+.trail-ink {
+  stroke: var(--path);
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 10px 0 var(--path-shadow));
+}
+.trail-rider {
+  position: absolute;
+  width: clamp(96px, 11vw, 170px);
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 1px #0e3b5817);
+}
+.story-moment {
+  pointer-events: none;
+}
+.moment-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 22%;
+  min-height: clamp(360px, 49vh, 500px);
+  padding: 36px 0;
+}
+.moment-row > * {
+  pointer-events: auto;
+}
+.story-scene {
+  position: relative;
+  height: clamp(300px, 40vw, 500px);
+  --travel: 0;
+}
+.story-scene > svg {
+  position: absolute;
+  width: min(58%, 720px);
+  height: 100%;
+  left: 4%;
+}
+.scene-1 > svg {
+  right: 4%;
+  left: auto;
+}
+.story-scene g,
+.scene-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-student {
+    transform-origin: center bottom;
+    transform: rotate(calc(var(--travel) * 5deg));
+  }
+  .scene-hand {
+    transform-origin: left center;
+    transform: rotate(calc(var(--travel) * -13deg));
+  }
+  .scene-note {
+    transform: translateY(calc(var(--travel) * -19px))
+      rotate(calc(var(--travel) * 8deg));
+  }
+  .scene-plug {
+    transform: translate(
+        calc((1 - var(--travel)) * 23px),
+        calc((1 - var(--travel)) * -8px)
+      )
+      rotate(calc((1 - var(--travel)) * -4deg));
+  }
+  .scene-rover {
+    transform: translateX(calc(var(--travel) * 91px));
+  }
+  .scene-wheel {
+    transform: rotate(calc(var(--travel) * 270deg));
+  }
+  .scene-flag {
+    transform-origin: left center;
+    transform: skewY(calc(var(--travel) * 8deg));
+  }
+}
+.story-moment:nth-of-type(even) .moment-intro {
+  grid-column: 2;
+  grid-row: 1;
+}
+.story-moment:nth-of-type(even) .moment-excerpt {
+  grid-column: 1;
+  grid-row: 1;
+  background: var(--light-blue);
+}
+.moment-intro h3 {
+  font:
+    700 clamp(28px, 3vw, 46px) / 1.12 Montserrat,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 8px 0 14px;
+}
+.moment-intro small,
+.moment-excerpt strong {
+  font-weight: bold;
+  color: #20556e;
+}
+.moment-intro p {
+  color: var(--text-muted);
+}
+.moment-excerpt {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(20px, 2.5vw, 38px);
+}
+.moment-excerpt blockquote {
+  margin: 12px 0 0;
+  font-size: clamp(18px, 1.8vw, 26px);
+  line-height: 1.45;
+}
+.moment-excerpt p {
+  margin-top: 12px;
+}
+.landing-promise {
+  background: var(--navy);
+  color: white;
+  padding: 64px 0;
+}
+.landing-faq {
+  padding-block: 80px;
+  align-items: start;
+}
+.landing-faq details {
+  border-bottom: 1px solid var(--border);
+  padding: 15px 0;
+}
+.landing-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.landing-faq p {
+  margin-top: 10px;
+}
+.landing-close-grid {
+  padding-block: 72px;
+}
+.landing-close::after {
+  content: "";
+  display: block;
+  height: clamp(40px, 8vw, 110px);
+  background:
+    url("../../assets/landing-hill-3.svg") center bottom / 100% 40% no-repeat,
+    url("../../assets/landing-hill-2.svg") center bottom / 100% 68% no-repeat,
+    url("../../assets/landing-hill-1.svg") center bottom / 100% 100% no-repeat;
+}
+.landing-close .start-card {
+  grid-area: auto;
+}
+.landing-close .start-card h2 {
+  font-size: 26px;
+}
+.landing-close .start-card p {
+  font-size: 14px;
+  margin-block: 12px;
+}
+@media (max-width: 760px) {
+  .landing-hero-grid,
+  .landing-close-grid,
+  .landing-promise .landing-wrap,
+  .landing-faq,
+  .example-story > header {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .landing-hero {
+    height: 220vh;
+  }
+  .landing-hero-grid {
+    padding-block: 20px 0;
+    gap: 12px;
+  }
+  .landing-hero p {
+    margin-block: 12px;
+    font-size: 16px;
+  }
+  .cody-portrait {
+    --start: calc(100vh - 64px - 300px - 17vh);
+    scale: calc(1 + var(--m) * 0.5);
+  }
+  .cody-portrait img {
+    width: auto;
+    height: 17vh;
+  }
+  .cody-portrait figcaption {
+    display: none;
+  }
+  .moment-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 28px 0 28px 58px;
+    min-height: 0;
+  }
+  .trail-rider {
+    width: 84px;
+  }
+  .trail-guide,
+  .trail-ink {
+    stroke-width: 36px;
+  }
+  .story-landing {
+    --pw: 36px;
+  }
+  .trail-ink {
+    filter: drop-shadow(0 5px 0 #3ea983);
+  }
+  .story-scene {
+    height: clamp(175px, 45vw, 250px);
+  }
+  .decor {
+    scale: 0.75;
+  }
+  .story-scene > svg {
+    width: 80%;
+    left: 2%;
+    right: auto;
+  }
+  .landing-faq,
+  .landing-close-grid {
+    padding-block: 48px;
+  }
+  .landing-close-grid > div > img {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail-rider {
+    display: none;
+  }
+  .landing-hero {
+    --p: 0.75;
+    height: auto;
+  }
+  .landing-hero-grid {
+    opacity: 1;
+    transform: none;
+  }
+  .cody-portrait {
+    --m: 0 !important;
+    --slide: 0 !important;
+  }
+  .hero-stage {
+    position: relative;
+  }
+}
+
+/* Hero: a sticky stage. --p (0 to 1, set by useScrollProgress) is how far the page has
+   scrolled through it; each layer turns it into its own rise. */
+.landing-hero {
+  --p: 0;
+  height: 260vh;
+  background: #c4eafc;
+}
+.hero-stage {
+  /* How far the trail's stem shows below the bend, on the front hill. */
+  --stem: 16vh;
+  --curve-h: calc(var(--stem) + var(--pw) * 2);
+  position: sticky;
+  top: var(--topbar-h);
+  height: calc(100vh - var(--topbar-h));
+  min-height: 520px;
+  overflow: hidden;
+  background: linear-gradient(#e7f5fe 0%, #c4eafc 75%, #d9f5ee 100%);
+}
+.hero-sun {
+  position: absolute;
+  right: 12%;
+  top: -8%;
+  width: min(34vw, 380px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff6c9 30%, #ffe9a066 62%, #ffe9a000 72%);
+}
+.landing-hero-grid {
+  position: relative;
+  z-index: 6;
+  padding-top: clamp(20px, 6vh, 64px);
+  transform: translateY(calc(var(--p) * -36px));
+  opacity: clamp(0, calc(1.8 - var(--p) * 2.2), 1);
+}
+.landing-hero[data-late] .landing-hero-grid {
+  visibility: hidden;
+}
+/* Cody starts on the right, then drops to the middle of the hills with the crowd on both sides. */
+.cody-portrait {
+  --m: clamp(0, calc((var(--p) - 0.3) * 2.5), 1);
+  --slide: clamp(0, calc((var(--p) - 0.78) * 4.5), 1);
+  --start: calc(48vh - 104px);
+  /* Standing on the bend of the curve. */
+  --land: calc(var(--curve-h) * 0.36 - 6px);
+  position: absolute;
+  z-index: 7;
+  left: calc(50% + (1 - var(--m)) * min(337px, 23.76vw));
+  bottom: calc(var(--start) + var(--m) * (var(--land) - var(--start)));
+  /* Then down the stem, speeding up, and out the bottom of the stage. */
+  translate: -50% calc(var(--slide) * var(--slide) * (var(--land) + 44vh));
+  scale: calc(1 + var(--m) * -0.2);
+  transform-origin: 50% 100%;
+}
+/* The circle is its own layer, not the picture's rounded background: rounding the picture
+   would clip Cody's waving arms at the circle's edge. It fades out as Cody lands. */
+.cody-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / calc(0.75 * (1 - var(--m))));
+}
+.cody-portrait figcaption {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  opacity: clamp(0, calc(1 - var(--m) * 3), 1);
+}
+/* The trail starts on the hills: it runs along the grass, bends over, and drops out of the
+   hero. It rises with the front hill and uses the same stroke as the trail below. */
+.hero-curve {
+  --k: clamp(0, calc((var(--p) - 0.3) * 2.2), 1);
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--pw) * 3);
+  height: var(--curve-h);
+  translate: -50% 0;
+  transform: translateY(calc((1 - var(--k)) * 110%));
+  overflow: visible;
+  filter: drop-shadow(0 10px 0 var(--path-shadow));
+  pointer-events: none;
+}
+.hero-curve-line {
+  fill: none;
+  stroke: var(--path);
+  stroke-width: var(--pw);
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.hero-hill {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  pointer-events: none;
+  transform: translateY(calc((1 - var(--k)) * var(--drop)));
+}
+.hill-far {
+  height: 52%;
+  z-index: 1;
+  --drop: 75%;
+  --k: clamp(0, calc(var(--p) * 2.2), 1);
+}
+.hill-mid {
+  height: 38%;
+  z-index: 2;
+  --drop: 95%;
+  --k: clamp(0, calc((var(--p) - 0.12) * 2.2), 1);
+}
+.hill-front path {
+  fill: var(--hill-front);
+}
+.hill-front {
+  height: 17%;
+  z-index: 5;
+  --drop: 100%;
+  --k: clamp(0, calc((var(--p) - 0.3) * 2.2), 1);
+}
+.hero-crowd {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.person {
+  --d: calc(var(--i) * 0.03);
+  --k: clamp(0, calc((var(--p) * 1.5 - 0.1 - var(--d)) * 2.2), 1);
+  --h: calc(clamp(110px, 25vh, 240px) * var(--s));
+  position: absolute;
+  bottom: 5%;
+  height: var(--h);
+  margin-left: calc(var(--h) * -0.267);
+  aspect-ratio: 64 / 120;
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  transform: translateY(calc(68% - var(--k) * 66%))
+    scale(calc(0.75 + var(--k) * 0.25));
+  transition: translate 0.25s var(--ease);
+}
+.person:hover {
+  translate: 0 -16px;
+}
+.person-art {
+  display: block;
+  height: 100%;
+  overflow: visible;
+}
+.story-moment {
+  position: relative;
+}
+.story-landing .button {
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.story-landing .button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #0e3b5826;
+}
+.moment-excerpt {
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.moment-excerpt:hover {
+  transform: translateY(-5px) rotate(-0.4deg);
+  box-shadow: 0 14px 0 #61cda633;
+}
+.landing-faq summary {
+  transition: color 0.2s;
+}
+.landing-faq summary:hover {
+  color: var(--cyan);
+}
+
+/* Illustrations that loop on their own. Each decor sits in a box sized by --size. */
+.decor {
+  position: absolute;
+  z-index: 1;
+  width: var(--size);
+  pointer-events: none;
+}
+.decor svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.decor-flip svg {
+  transform: scaleX(-1);
+}
+.hero-stage > .decor {
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll-driven reveals, where the browser supports them. */
+  @supports (animation-timeline: view()) {
+    .moment-intro,
+    .moment-excerpt,
+    .landing-promise .landing-wrap > *,
+    .landing-faq > *,
+    .landing-close-grid > * {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+    .landing-close-grid > div > img {
+      animation: cody-arrives linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        translate: 0 56px;
+      }
+    }
+    @keyframes cody-arrives {
+      from {
+        transform: translate(-46px, 16px) rotate(-10deg);
+      }
+    }
+  }
+
+  .cody-portrait img {
+    animation: float 5s ease-in-out infinite;
+  }
+  .hero-sun {
+    animation: breathe 6s ease-in-out infinite;
+  }
+  .person-body {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: bob 1.8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.37s);
+  }
+  .person-wave {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: wave 0.9s ease-in-out infinite alternate;
+  }
+  .decor-cloud {
+    animation: drift 14s ease-in-out infinite alternate;
+    animation-delay: var(--delay);
+  }
+  .hero-stage > .decor-cloud {
+    animation: cross 60s linear infinite;
+    animation-delay: var(--delay);
+  }
+  .decor-sparkle {
+    animation: twinkle 2.6s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .decor-plane {
+    animation: fly 9s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .decor-plane.decor-flip {
+    animation-name: fly-back;
+  }
+  .decor-notes {
+    animation: float-up 3.2s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .decor-bulb {
+    animation: glow 2.4s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .decor-ball {
+    animation: bounce 1.1s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+    animation-delay: var(--delay);
+  }
+
+  /* Idle loops on the scene props use the individual transform properties, so they combine
+     with the scroll-driven transform set above instead of replacing it. */
+  .scene-student {
+    animation: sway 4.5s ease-in-out infinite alternate;
+  }
+  .scene-hand {
+    animation: wave 1.1s ease-in-out infinite alternate;
+  }
+  .scene-note {
+    animation: float 3s ease-in-out infinite;
+  }
+  .scene-plug {
+    animation: wiggle 0.7s ease-in-out infinite alternate;
+  }
+  .scene-rover {
+    animation: jiggle 0.45s ease-in-out infinite alternate;
+  }
+  .scene-wheel {
+    animation: spin 1.1s linear infinite;
+  }
+  .scene-flag {
+    animation: flutter 1.3s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    50% {
+      translate: 0 -12px;
+    }
+  }
+  @keyframes breathe {
+    50% {
+      scale: 1.07;
+    }
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 -4px;
+      scale: 1 1.025;
+    }
+  }
+  @keyframes wave {
+    from {
+      rotate: -14deg;
+    }
+    to {
+      rotate: 16deg;
+    }
+  }
+  @keyframes drift {
+    to {
+      translate: 36px 6px;
+    }
+  }
+  @keyframes cross {
+    from {
+      translate: -30vw 0;
+    }
+    to {
+      translate: 120vw 0;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      scale: 0.5;
+      rotate: 0deg;
+      opacity: 0.5;
+    }
+    50% {
+      scale: 1.15;
+      rotate: 25deg;
+      opacity: 1;
+    }
+  }
+  @keyframes fly {
+    0% {
+      translate: 0 40px;
+      rotate: 8deg;
+      opacity: 0;
+    }
+    15%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      translate: 220px -40px;
+      rotate: -10deg;
+      opacity: 0;
+    }
+  }
+  @keyframes fly-back {
+    0% {
+      translate: 0 40px;
+      rotate: -8deg;
+      opacity: 0;
+    }
+    15%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      translate: -220px -40px;
+      rotate: 10deg;
+      opacity: 0;
+    }
+  }
+  @keyframes float-up {
+    0% {
+      translate: 0 14px;
+      opacity: 0;
+    }
+    40%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      translate: 6px -26px;
+      opacity: 0;
+    }
+  }
+  @keyframes glow {
+    50% {
+      scale: 1.1;
+      filter: drop-shadow(0 0 14px #ffd166);
+    }
+  }
+  @keyframes bounce {
+    from {
+      translate: 0 0;
+      scale: 1.12 0.88;
+    }
+    to {
+      translate: 0 -64px;
+      scale: 1;
+    }
+  }
+  @keyframes sway {
+    to {
+      rotate: 2.5deg;
+    }
+  }
+  @keyframes wiggle {
+    to {
+      rotate: 3deg;
+      translate: 0 -2px;
+    }
+  }
+  @keyframes jiggle {
+    to {
+      translate: 0 -2px;
+    }
+  }
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes flutter {
+    to {
+      rotate: 3.5deg;
+      scale: 1 0.96;
+    }
+  }
+}
+
+/* Cody is in the hero or on the trail, never both. */
+.landing-hero[data-done] .cody-portrait {
+  visibility: hidden;
+}
+.landing-hero:not([data-done]) ~ .example-wrap .trail-rider {
+  visibility: hidden;
+}

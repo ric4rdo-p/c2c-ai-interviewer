@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Kiri, thinking, calm" xmlns:c2pa="http://c2pa.org/manifest">
-  <title>Kiri: thinking, calm</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Cody, thinking, calm" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Cody: thinking, calm</title>
   <style>
   #character{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
   .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite}

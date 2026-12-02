@@ -19,6 +19,7 @@
   --text-muted: #3e5b70;
   --text-on-navy: var(--light-blue);
   --radius: 10px;
+  --topbar-h: 64px;
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
   font-family: "Open Sans", "Segoe UI", sans-serif;
   font-size: 16px;
@@ -86,6 +87,9 @@ p {
   flex-direction: column;
 }
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -359,17 +363,17 @@ textarea::placeholder {
   border: 2px solid var(--navy);
   border-radius: var(--radius);
 }
-.kiri {
+.cody {
   margin: 0;
   text-align: center;
 }
-.kiri img {
+.cody img {
   display: block;
   width: 168px;
   height: 168px;
 }
-.kiri figcaption {
-  /* Always three lines tall (the longest line needs that), so a shorter line from Kiri never
+.cody figcaption {
+  /* Always three lines tall (the longest line needs that), so a shorter line from Cody never
      resizes the card. */
   min-height: calc(3 * 1.6em);
   margin-top: 8px;
@@ -502,25 +506,25 @@ textarea::placeholder {
   .start-card {
     padding: 24px;
   }
-  /* Phones: Kiri and her line sit in a row above the question, so the line has room. */
+  /* Phones: Cody and her line sit in a row above the question, so the line has room. */
   .question-stage {
     grid-template-columns: 1fr;
     gap: 16px;
     min-height: 0;
     padding: 20px;
   }
-  .kiri {
+  .cody {
     display: flex;
     align-items: center;
     gap: 12px;
     text-align: left;
   }
-  .kiri img {
+  .cody img {
     flex: none;
     width: 72px;
     height: 72px;
   }
-  .kiri figcaption {
+  .cody figcaption {
     min-height: calc(2 * 1.6em);
     margin-top: 0;
     display: flex;
