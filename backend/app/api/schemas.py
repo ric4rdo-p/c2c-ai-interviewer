@@ -56,3 +56,11 @@ def current_item(session: Session) -> NextItem | None:
     if turn is None:
         return None
     return NextItem(type=turn.kind, text=turn.text, question_id=turn.question_id)
+
+
+class ResumeRedactionResponse(BaseModel):
+    """The redacted resume text. The original file and text are never stored or returned."""
+
+    redacted_text: str
+    pages: int
+    removed: dict[str, int]  # label -> count, e.g. {"PERSON": 3, "EMAIL": 1}

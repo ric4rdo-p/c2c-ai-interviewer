@@ -50,6 +50,7 @@ NAME_THEN_CONTACT = re.compile(
 HEADER_WORD = re.compile(r"[A-Za-zÀ-ÿ'.\-]+")
 NAME_PART = re.compile(r"[^\W\d_][\w'\-]{2,}")
 LIST_SEPARATOR = re.compile(r"[,;|\n]+")
+GPA = re.compile(r"\d\.\d{1,3}\s*/\s*\d(?:\.\d{1,3})?")  # "3.92 / 4.00", "4.6/5"
 
 
 @cache
@@ -65,7 +66,11 @@ def _read_terms(path: Path) -> list[str]:
 
 def _rule(entity: str, regexes: list[str], score: float = 0.85) -> PatternRecognizer:
     patterns = [Pattern(f"{entity}_{i}", r, score) for i, r in enumerate(regexes)]
-    return PatternRecognizer(supported_entity=entity, patterns=patterns)
+    # Presidio ignores case by default, which turns "[A-Z][a-z]+" into "any word": "a teammate
+    # and I" redacted "and". Rules here are case-sensitive; a rule that needs otherwise says (?i).
+    return PatternRecognizer(
+        supported_entity=entity, patterns=patterns, global_regex_flags=re.MULTILINE | re.DOTALL
+    )
 
 
 def custom_recognizers() -> list[PatternRecognizer]:
@@ -75,12 +80,12 @@ def custom_recognizers() -> list[PatternRecognizer]:
         _rule(
             "SCHOOL",
             [
-                r"\b(?:[A-Z][a-z]+ ){1,3}(?:High School|Academy|Preparatory)\b",
-                r"\b(?:[A-Z][a-z]+ ){1,3}(?:HS|H\.S\.)(?=\W)",
-                r"\b(?:[A-Z][a-z]+ ){1,3}High\b",
+                r"\b(?:[A-Z][A-Za-z'\-]+ ){1,3}(?i:High School|Academy|Preparatory)\b",
+                r"\b(?:[A-Z][A-Za-z'\-]+ ){1,3}(?:HS|H\.S\.)(?=\W)",
+                r"\b(?:[A-Z][A-Za-z'\-]+ ){1,3}(?i:High)\b",
             ],
         ),
-        _rule("ADDRESS", [rf"\b\d{{2,5}} (?:[A-Z][a-z]+ ){{1,3}}{street}\b"]),
+        _rule("ADDRESS", [rf"\b\d{{2,5}} (?:[A-Z][A-Za-z'\-]+ ){{1,3}}{street}\b"]),
         # Looser than Presidio's built-in email check, which drops addresses whose domain was
         # cut off by a line wrap, and which downloads a domain list from the internet.
         _rule("EMAIL_ADDRESS", [r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*"], 0.8),
@@ -98,16 +103,15 @@ def custom_recognizers() -> list[PatternRecognizer]:
         _rule(
             "PERSON",
             [
-                r"\b(?:Mr|Ms|Mrs|Dr|Prof)\.? [A-Z][a-z]+",
-                r"(?<=teammate )[A-Z][a-z]+",
-                r"(?<=partner )[A-Z][a-z]+",
-                r"(?<=mentor )[A-Z][a-z]+",
-                # "My name is Will": the model misses short names that are also words. Presidio
-                # matches case-insensitively, so (?-i:...) keeps this to capitalized words.
-                r"(?<=\bname is )(?-i:[A-Z][a-z]+(?: [A-Z][a-z]+)?)",
-                rf"(?<=Guardian: ){labeled_person}",
-                rf"(?<=Parent: ){labeled_person}",
-                rf"(?<=Emergency contact: ){labeled_person}",
+                r"\b(?:Mr|Ms|Mrs|Dr|Prof)\.? [A-Z][A-Za-z'\-]+",
+                r"(?<=(?i:teammate) )[A-Z][A-Za-z'\-]+",
+                r"(?<=(?i:partner) )[A-Z][A-Za-z'\-]+",
+                r"(?<=(?i:mentor) )[A-Z][A-Za-z'\-]+",
+                # "My name is Will": the model misses short names that are also words.
+                r"(?<=\b(?i:name is) )[A-Z][A-Za-z'\-]+(?: [A-Z][A-Za-z'\-]+)?",
+                rf"(?<=(?i:Guardian): ){labeled_person}",
+                rf"(?<=(?i:Parent): ){labeled_person}",
+                rf"(?<=(?i:Emergency contact): ){labeled_person}",
             ],
         ),
     ]
@@ -195,5 +199,21 @@ def find_pii(text: str, kind: TextKind) -> list[RecognizerResult]:
     found = analyzer().analyze(text=text, language="en", entities=ENTITIES)
     if kind == "resume":
         found += header_names(text)
-    found = [r for r in found if not is_allowed(text[r.start : r.end])]
+    found = [
+        r
+        for r in found
+        if not is_allowed(text[r.start : r.end])
+        and not is_misread(r.entity_type, text[r.start : r.end])
+    ]
     return found + other_mentions(text, found, ignore_case=kind == "resume")
+
+
+def is_misread(entity: str, span_text: str) -> bool:
+    """Spans the models get wrong on resumes. Dropped before name parts spread, so a date
+    tagged as a name doesn't also remove every "Jun" and "Aug" on the page."""
+    if entity == "PERSON":
+        return any(c.isdigit() for c in span_text)  # "Jun 2026 - Aug 2026"; names have no digits
+    if entity == "PHONE_NUMBER":
+        digits = sum(c.isdigit() for c in span_text)
+        return digits < 7 or bool(GPA.fullmatch(span_text.strip()))  # "3.92 / 4.00"
+    return False

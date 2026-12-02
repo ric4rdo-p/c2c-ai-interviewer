@@ -7,7 +7,17 @@ exist.
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Request, Response
+from fastapi import (
+    APIRouter,
+    Depends,
+    FastAPI,
+    File,
+    Header,
+    HTTPException,
+    Request,
+    Response,
+    UploadFile,
+)
 from fastapi.responses import JSONResponse
 
 from app.api.schemas import (
@@ -16,6 +26,7 @@ from app.api.schemas import (
     EndResponse,
     FeedbackResponse,
     NextItem,
+    ResumeRedactionResponse,
     SessionView,
     StartResponse,
     current_item,
@@ -30,6 +41,13 @@ from app.interview.service import (
     SessionNotFound,
 )
 from app.interview.state import InvalidTransition
+from app.privacy.resume import (
+    MAX_BYTES,
+    ResumeNotProcessed,
+    ResumeNotReadable,
+    ResumeTooLarge,
+    redact_resume,
+)
 from app.storage.records import Session, State
 from app.storage.repository import StaleSession
 
@@ -40,6 +58,9 @@ ERROR_STATUS: dict[type[Exception], int] = {
     StaleSession: 409,
     AnswerNotProcessed: 503,
     NoQuestions: 503,
+    ResumeTooLarge: 413,
+    ResumeNotReadable: 422,
+    ResumeNotProcessed: 503,
 }
 SAFE_MESSAGES: dict[type[Exception], str] = {
     StaleSession: "this session was changed by another request; reload it and try again",
@@ -107,6 +128,16 @@ def build_router(service: InterviewService, settings: Settings) -> APIRouter:
     def get_feedback(session_id: str, student: Student) -> FeedbackResponse:
         """Read feedback that was already generated. 409 until then."""
         return _feedback_response(service.feedback(session_id, student))
+
+    @router.post("/resumes/redact", response_model=ResumeRedactionResponse)
+    def redact_resume_upload(
+        student: Student, file: Annotated[UploadFile, File()]
+    ) -> ResumeRedactionResponse:
+        """Redact an uploaded PDF resume and return only the redacted text. Nothing is stored."""
+        resume = redact_resume(file.file.read(MAX_BYTES + 1))
+        return ResumeRedactionResponse(
+            redacted_text=resume.text.text, pages=resume.pages, removed=resume.removed
+        )
 
     return router
 

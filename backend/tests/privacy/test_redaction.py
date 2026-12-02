@@ -129,6 +129,12 @@ def test_tech_terms_in_fake_resumes_survive(name):
             ["Java", "YOLO", "PyTorch", "Raspberry Pi", "Terraform", "Grafana"],
         ),
         (
+            # Rules are case-sensitive: an ordinary word after "teammate" or "mentor" stays.
+            "On a group project a teammate and I disagreed, so my mentor told us to compromise.",
+            [],
+            ["a teammate and I disagreed", "mentor told us"],
+        ),
+        (
             "My teammate Jenkins set up the pipeline while I wrote the Streamlit app.",
             ["Jenkins"],
             ["Streamlit"],
@@ -209,3 +215,15 @@ def test_is_allowed(span, allowed):
 
 def test_allow_list_leaves_out_name_like_terms():
     assert not {t.lower() for t in NAME_LIKE_TERMS} & allow_list()
+
+
+def test_gpas_and_date_ranges_are_not_mistaken_for_phones_or_names():
+    text = (
+        "Maya Okonkwo\nAustin, TX | (512) 555-0147\nEDUCATION\nGPA: 3.92 / 4.00 (unweighted)\n"
+        "Summer Coding Fellow, Code2College | Jun 2026 - Aug 2026\n"
+        "Peer Tutor | Sep 2025 - Present\nGPA 4.6/5.0"
+    )
+    result = redact(text, kind="resume").text
+    for kept in ["3.92 / 4.00", "Jun 2026 - Aug 2026", "Sep 2025 - Present", "4.6/5.0"]:
+        assert kept in result
+    assert "555-0147" not in result and "Okonkwo" not in result
