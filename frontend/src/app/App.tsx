@@ -72,17 +72,13 @@ function App() {
   const [questionNumber, setQuestionNumber] = useState<number | null>(null);
   const [questionKey, setQuestionKey] = useState(0);
   const [asking, setAsking] = useState(false);
-  const [nextDraft, setNextDraft] = useState("");
-  const nextDraftRef = useRef("");
   const [answer, setAnswer] = useState("");
   const [turnCount, setTurnCount] = useState(0);
   const [feedback, setFeedback] = useState<FeedbackResponse["feedback"] | null>(
     null,
   );
-  const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const draftingNext = busy && preview.endsWith("?");
   const interruptedAnswer = useRef<{
     sessionId: string;
     turn: number;
@@ -261,12 +257,8 @@ function App() {
     try {
       sessionStorage.setItem("pendingInterview", sessionId);
       let result;
-      nextDraftRef.current = "";
-      setNextDraft("");
       try {
-        result = await submitAnswer(sessionId, text, turnCount, (text) => {
-          setPreview(text);
-        });
+        result = await submitAnswer(sessionId, text, turnCount);
       } catch (reason) {
         if (reason instanceof ApiError && reason.status === 401) throw reason;
         const saved = await getSession(sessionId);
@@ -282,9 +274,8 @@ function App() {
           },
         };
       }
-      setAnswer(nextDraftRef.current);
+      setAnswer("");
       setTurnCount(result.turn_count);
-      setPreview("");
       if (result.next.type === "end" || result.state === "awaiting_feedback") {
         await showFeedback(sessionId);
         return;
@@ -298,7 +289,6 @@ function App() {
     } catch (reason) {
       handleError(reason, "Your answer didn’t go through. Try again.");
     } finally {
-      setPreview("");
       setBusy(false);
     }
   }
@@ -308,9 +298,6 @@ function App() {
     setSessionId("");
     setQuestion(null);
     setQuestionNumber(null);
-    nextDraftRef.current = "";
-    setNextDraft("");
-    setPreview("");
     setAnswer("");
     setFeedback(null);
     setTurnCount(0);
@@ -405,30 +392,24 @@ function App() {
               Practice interview
             </h1>
             <QuestionStage
-              mood={
-                preview
-                  ? "speaking"
-                  : codyMood({
-                      error: Boolean(error),
-                      ending: false,
-                      leaving: false,
-                      busy,
-                      asking,
-                      firstQuestion: questionNumber === 1,
-                      followUp: question.kind === "follow_up",
-                      typing: Boolean(answer.trim()),
-                    })
-              }
+              mood={codyMood({
+                error: Boolean(error),
+                ending: false,
+                leaving: false,
+                busy,
+                asking,
+                firstQuestion: questionNumber === 1,
+                followUp: question.kind === "follow_up",
+                typing: Boolean(answer.trim()),
+              })}
               label={
-                preview
-                  ? "Interviewer"
-                  : question.kind === "follow_up"
-                    ? "Follow-up"
-                    : questionNumber
-                      ? `Question ${questionNumber}`
-                      : "Question"
+                question.kind === "follow_up"
+                  ? "Follow-up"
+                  : questionNumber
+                    ? `Question ${questionNumber}`
+                    : "Question"
               }
-              text={preview || question.text}
+              text={question.text}
               questionKey={questionKey}
               leaving={false}
             />
@@ -439,22 +420,13 @@ function App() {
                 void sendAnswer();
               }}
             >
-              <label htmlFor="answer">
-                {draftingNext ? "Your next answer" : "Your answer"}
-              </label>
+              <label htmlFor="answer">Your answer</label>
               <textarea
                 id="answer"
                 ref={answerRef}
-                disabled={busy && !draftingNext}
-                value={draftingNext ? nextDraft : answer}
-                onChange={(event) => {
-                  if (draftingNext) {
-                    nextDraftRef.current = event.target.value;
-                    setNextDraft(event.target.value);
-                  } else {
-                    setAnswer(event.target.value);
-                  }
-                }}
+                disabled={busy}
+                value={answer}
+                onChange={(event) => setAnswer(event.target.value)}
                 maxLength={MAX_ANSWER_LENGTH}
                 placeholder="For a story question, say what happened, what you did, and how it turned out."
                 rows={4}
@@ -462,20 +434,15 @@ function App() {
               />
               <div className="answer-footer">
                 <span>
-                  {(draftingNext ? nextDraft : answer).length >=
-                    SHOW_COUNTER_FROM &&
-                    `${(draftingNext ? nextDraft : answer).length.toLocaleString()} / ${MAX_ANSWER_LENGTH.toLocaleString()}`}
+                  {answer.length >= SHOW_COUNTER_FROM &&
+                    `${answer.length.toLocaleString()} / ${MAX_ANSWER_LENGTH.toLocaleString()}`}
                 </span>
                 <button
                   className="button"
                   type="submit"
                   disabled={busy || !answer.trim()}
                 >
-                  {draftingNext
-                    ? "Saving previous answer…"
-                    : busy
-                      ? "Sending…"
-                      : "Send answer"}
+                  {busy ? "Sending…" : "Send answer"}
                 </button>
               </div>
               {error && (

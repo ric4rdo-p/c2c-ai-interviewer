@@ -99,7 +99,6 @@ export async function submitAnswer(
   sessionId: string,
   text: string,
   turn: number,
-  preview: (text: string) => void,
 ): Promise<AnswerResponse> {
   const response = await fetchApi(
     "/sessions/" + encodeURIComponent(sessionId) + "/answers/stream",
@@ -128,7 +127,6 @@ export async function submitAnswer(
         pending = pending.slice(newline + 1);
         if (event.type === "error")
           throw new ApiError(event.detail, event.status);
-        if (event.type === "preview") preview(event.text);
         if (event.type === "result") return event.answer;
       }
     }
