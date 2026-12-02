@@ -20,7 +20,8 @@ class LoginResponse(BaseModel):
 
 
 class ResumeOpenerRequest(BaseModel):
-    topic: Literal["project", "service", "work"]
+    topic: Literal["project", "service", "work"] | None = None
+    resume_text: str = Field(default="", max_length=12000)
 
 
 class AnswerRequest(BaseModel):
@@ -71,6 +72,8 @@ class FeedbackQuestion(BaseModel):
 
 
 class InterviewFeedback(FeedbackBase):
+    can_retry: bool
+    practice_tips: list[str]
     glows: list[Highlight]
     grows: list[Highlight]
     questions: list[FeedbackQuestion]

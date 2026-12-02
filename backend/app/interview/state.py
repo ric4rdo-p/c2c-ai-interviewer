@@ -8,7 +8,7 @@ ALLOWED: dict[State, set[State]] = {
     State.AWAITING_FEEDBACK: {State.SCORING},
     # Back to awaiting_feedback if scoring fails or was abandoned, so it can be retried.
     State.SCORING: {State.COMPLETE, State.AWAITING_FEEDBACK},
-    State.COMPLETE: set(),
+    State.COMPLETE: {State.SCORING},  # explicit retry of missing scores only
 }
 
 

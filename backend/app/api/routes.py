@@ -47,6 +47,7 @@ from app.core.auth import student_id_for
 from app.core.login import LoginFailed, LoginService, NotLoggedIn
 from app.core.settings import Settings
 from app.feedback.highlights import highlights
+from app.feedback.scoring import coaching_note
 from app.interview.service import (
     ActionNotAllowed,
     AnswerNotProcessed,
@@ -154,7 +155,7 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
 
     @router.post("/sessions/{session_id}/opener", response_model=NextItem)
     def resume_opener(session_id: str, request: ResumeOpenerRequest, student: Student) -> NextItem:
-        turn = service.resume_opener(session_id, student, request.topic)
+        turn = service.resume_opener(session_id, student, request.topic, request.resume_text)
         return NextItem(type=turn.kind, text=turn.text, question_id=turn.question_id)
 
     @router.get("/sessions/{session_id}", response_model=SessionView)
@@ -240,14 +241,18 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
         return EndResponse(state=service.end(session_id, student).state)
 
     @router.post("/sessions/{session_id}/feedback", response_model=FeedbackResponse)
-    def generate_feedback(session_id: str, student: Student) -> FeedbackResponse:
+    def generate_feedback(
+        session_id: str, student: Student, retry_missing: bool = False
+    ) -> FeedbackResponse:
         """Score the interview once it has ended. Safe to call again: returns the same result."""
-        return _feedback_response(service.generate_feedback(session_id, student))
+        session = service.generate_feedback(session_id, student, retry_missing=retry_missing)
+        return _feedback_response(session, service.practice_tips(session))
 
     @router.get("/sessions/{session_id}/feedback", response_model=FeedbackResponse)
     def get_feedback(session_id: str, student: Student) -> FeedbackResponse:
         """Read feedback that was already generated. 409 until then."""
-        return _feedback_response(service.feedback(session_id, student))
+        session = service.feedback(session_id, student)
+        return _feedback_response(session, service.practice_tips(session))
 
     @router.post("/resumes/redact", response_model=ResumeRedactionResponse)
     def redact_resume_upload(
@@ -270,7 +275,7 @@ def _answer_response(session: Session) -> AnswerResponse:
     )
 
 
-def _feedback_response(session: Session) -> FeedbackResponse:
+def _feedback_response(session: Session, tips: list[str]) -> FeedbackResponse:
     questions = []
     number = 0
     for turn in session.turns:
@@ -282,8 +287,10 @@ def _feedback_response(session: Session) -> FeedbackResponse:
         session_id=session.session_id,
         state=session.state,
         feedback=InterviewFeedback(
+            practice_tips=tips,
+            can_retry=bool(session.feedback.pending_scores),
             dimensions=session.feedback.dimensions,
-            note=session.feedback.note,
+            note=coaching_note(session.feedback.note),
             questions=questions,
             glows=glows,
             grows=grows,

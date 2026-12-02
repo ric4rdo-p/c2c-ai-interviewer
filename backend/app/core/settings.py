@@ -30,24 +30,20 @@ class Settings(BaseSettings):
     # Pilot access: a student enters one of these codes, with their user ID and password, to log
     # in. Removing a code logs out everyone who used it. Empty lets no one in.
     access_codes: Annotated[frozenset[str], NoDecode] = frozenset()
-    gemini_api_key: SecretStr | None = None
-    hf_token: SecretStr | None = None
-    gemini_model: str = "gemini-3.1-flash-lite"
-    hf_model: str = "Qwen/Qwen3-32B"
+    openai_api_key: SecretStr | None = None
     login_ttl_hours: int = Field(default=8, ge=1, le=24 * 7)  # how long a login lasts
     cookie_secure: bool = False  # true once the app is served over HTTPS
     llm_model: str = "gpt-6-luna"  # must have an entry in the price table
-    max_turns: int = Field(default=12, ge=1, le=12)  # answers per session, follow-ups included
-    max_follow_ups: int = Field(default=1, ge=0, le=2)  # per question
+    max_turns: int = Field(default=6, ge=1, le=12)  # answers per session, follow-ups included
+    max_follow_ups: int = Field(
+        default=1, ge=0, le=2
+    )  # a positive value enables one demo follow-up per question
     # A scoring claim older than this is treated as abandoned (the server stopped mid-scoring).
     scoring_timeout_s: int = Field(default=300, ge=1)
     # Question mix per session, by category in the question bank.
     question_plan: tuple[str, ...] = (
         "behavioral",
         "behavioral",
-        "behavioral",
-        "behavioral",
-        "technical",
         "technical",
     )
 

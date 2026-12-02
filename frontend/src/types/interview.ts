@@ -37,6 +37,8 @@ export interface FeedbackResponse {
   session_id: string;
   state: SessionState;
   feedback: {
+    can_retry: boolean;
+    practice_tips: string[];
     glows: FeedbackHighlight[];
     grows: FeedbackHighlight[];
     questions: Array<{
@@ -47,7 +49,11 @@ export interface FeedbackResponse {
     dimensions: Array<{
       dimension: string;
       level: "developing" | "solid" | "strong";
-      evidence: Array<{ quote: string; turn_index: number }>;
+      evidence: Array<{
+        quote: string;
+        turn_index: number;
+        rationale?: string | null;
+      }>;
     }>;
     note: string;
   };

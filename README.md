@@ -10,9 +10,9 @@ Early development. The current goal is a text-only prototype of the full intervi
 
 ## How it works
 
-1. **Setup:** mic check and a short tutorial.
-2. **Interview:** behavioral questions, plus an optional technical track (Beginner or Advanced) where the student solves a short coding problem out loud. The interviewer asks follow-ups when part of an answer is missing.
-3. **Feedback:** scores for each rubric category, an overall result, and specific "Glow" and "Grow" points tied to moments in the interview.
+1. **Setup.** Sign in and optionally upload a résumé for a personalized opener.
+2. **Interview.** Answer a résumé question, a behavioral question, and a technical question. Each can have one follow-up based on your answer.
+3. **Feedback.** Review consistent strengths, concrete next steps, and skill explanations with excerpts from your answers.
 
 Every quote in the feedback is checked against the transcript automatically, so the tool never claims a student said something they didn't.
 
@@ -142,7 +142,7 @@ More detail: `backend/README.md` (API, login, redaction) and the `AGENTS.md` in 
 
 ### Test answer evaluation and follow-ups
 
-Use Python 3.12. Set `GEMINI_API_KEY` or `HF_TOKEN` in the shell environment before starting the demo.
+Use Python 3.12. Set `OPENAI_API_KEY` in the shell environment before starting the demo.
 
 Run these commands from the repository root.
 
@@ -154,17 +154,7 @@ python -m streamlit run backend/answer_evaluation_demo.py --server.address 127.0
 The demo locally redacts your inputs and shows the evaluation, follow-up decision,
 and API trace. Use fictional answers for testing.
 
-After an HTTP 429, each evaluation or follow-up tries the next configured model in order.
-
-| Order | Model | Environment variable |
-| --- | --- | --- |
-| 1 | Gemini 3.1 Flash-Lite (override with `GEMINI_MODEL`) | `GEMINI_API_KEY` |
-| 2 | Hugging Face Qwen3-32B (override with `HF_MODEL`) | `HF_TOKEN` with Inference Providers permission |
-
-Set optional keys before starting Streamlit. The app skips providers whose key is missing.
-For zero-cost testing, use a Gemini free-tier project and a Hugging Face account with
-available included credits and paid usage disabled. [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
-and [Hugging Face credits](https://huggingface.co/docs/inference-providers/pricing).
+The demo uses the OpenAI Responses API with strict structured outputs and the model `gpt-6-luna`.
 
 #### Run the evaluator directly
 
@@ -175,7 +165,7 @@ expects its caller to redact the text before passing it in.
 
 ```python
 from answer_evaluation import (
-    create_hosted_client,
+    create_luna_client,
     evaluate_answer,
     generate_follow_up_question,
     select_follow_up,
@@ -188,7 +178,7 @@ if safe_question.status != "ok" or safe_answer.status != "ok":
     raise RuntimeError("Local redaction failed.")
 question, answer = safe_question.text, safe_answer.text
 
-with create_hosted_client() as client:
+with create_luna_client() as client:
     evaluation = evaluate_answer(question, answer, "behavioral", client=client)
     decision = select_follow_up(evaluation, follow_ups_asked=0, interviewer_turns=1)
     follow_up = generate_follow_up_question(decision, question, answer, client=client)
