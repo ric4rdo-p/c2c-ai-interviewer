@@ -19,8 +19,8 @@ def test_blocked_transitions(current, new):
         transition(current, new)
 
 
-def test_terminal_states_have_no_exits():
-    assert ALLOWED[State.COMPLETE] == set()
+def test_completed_interview_can_only_retry_scoring():
+    assert ALLOWED[State.COMPLETE] == {State.SCORING}
 
 
 def test_happy_path():

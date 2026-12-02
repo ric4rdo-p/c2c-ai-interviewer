@@ -15,7 +15,7 @@ from answer_evaluation import (
     EvaluationError,
     FollowUpDecision,
     QuestionType,
-    create_hosted_client,
+    create_luna_client,
     evaluate_answer,
     generate_follow_up_question,
     select_follow_up,
@@ -131,7 +131,7 @@ def show_trace(calls: list[ApiCall]) -> None:
 def main() -> None:
     st.set_page_config(page_title="HireWheel Evaluation", layout="wide")
     st.title("HireWheel Evaluation")
-    st.caption("Hosted evaluation with Gemini and Hugging Face.")
+    st.caption("Hosted evaluation with OpenAI Luna.")
 
     with st.sidebar:
         st.caption("Use fictional answers. Text is redacted locally before evaluation.")
@@ -170,8 +170,8 @@ def main() -> None:
 
     if not submitted:
         return
-    if not any(os.getenv(key, "").strip() for key in ("GEMINI_API_KEY", "HF_TOKEN")):
-        st.error("Set GEMINI_API_KEY or HF_TOKEN before starting Streamlit.")
+    if not os.getenv("OPENAI_API_KEY", "").strip():
+        st.error("Set OPENAI_API_KEY before starting Streamlit.")
         return
     if not question.strip():
         st.error("Enter an interview question.")
@@ -190,7 +190,7 @@ def main() -> None:
 
     def record_request(request: Request) -> None:
         body = json.loads(request.content)
-        body["messages"][1]["content"] = json.loads(body["messages"][1]["content"])
+        body["input"] = json.loads(body["input"])
         calls.append(ApiCall(f"{phase} · {request.url.host} · {body['model']}", body))
 
     def record_response(response: Response) -> None:
@@ -203,7 +203,7 @@ def main() -> None:
     result = decision = wording = wording_error = None
     try:
         with st.spinner("Evaluating answer…"):
-            with create_hosted_client(
+            with create_luna_client(
                 http_client=DefaultHttpxClient(
                     event_hooks={"request": [record_request], "response": [record_response]},
                     follow_redirects=False,
@@ -220,7 +220,10 @@ def main() -> None:
                     client=client,
                 )
                 decision = select_follow_up(
-                    result, interviewer_turns=interviewer_turns, follow_ups_asked=follow_ups_asked
+                    result,
+                    interviewer_turns=interviewer_turns,
+                    follow_ups_asked=follow_ups_asked,
+                    question_type=question_type,
                 )
                 phase = "Follow-up wording"
                 wording = generate_follow_up_question(

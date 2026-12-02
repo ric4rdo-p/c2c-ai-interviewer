@@ -10,6 +10,7 @@ from app.api.routes import add_error_handlers, build_router
 from app.core.login import LoginService
 from app.core.settings import Settings
 from app.interview.cost import load_prices
+from app.interview.plan import DEMO_PLAN, InterviewPlan
 from app.interview.questions import load_bank
 from app.interview.service import InterviewService
 from app.storage.repository import SessionRepository
@@ -17,9 +18,16 @@ from app.storage.users import UserRepository
 
 
 def create_app(
-    settings: Settings | None = None, clock: Callable[[], datetime] | None = None
+    settings: Settings | None = None,
+    clock: Callable[[], datetime] | None = None,
+    *,
+    plan: InterviewPlan = DEMO_PLAN,
 ) -> FastAPI:
     settings = settings or Settings()
+    if not settings.openai_api_key or not settings.openai_api_key.get_secret_value().strip():
+        raise RuntimeError(
+            "Set OPENAI_API_KEY in the backend environment or backend/.env, then restart the API."
+        )
     clock = clock or (lambda: datetime.now(UTC))
     repository = SessionRepository(settings.database_url)
     service = InterviewService(
@@ -28,6 +36,7 @@ def create_app(
         load_prices(settings.prices_path),
         settings,
         clock,
+        plan,
     )
     logins = LoginService(UserRepository(repository.engine, repository.lock), settings, clock)
 

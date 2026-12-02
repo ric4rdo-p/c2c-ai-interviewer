@@ -38,6 +38,7 @@ class LLMCall(BaseModel):
 
 
 class Evidence(BaseModel):
+    rationale: str | None = None
     quote: str
     turn_index: int
 
@@ -48,9 +49,23 @@ class DimensionScore(BaseModel):
     evidence: list[Evidence] = Field(default_factory=list)
 
 
-class Feedback(BaseModel):
+class AnswerCoaching(BaseModel):
+    turn_index: int
+    glow: str | None = None
+    glow_quote: str | None = None
+    strengths: dict[str, str]
+    grow: str
+    has_gap: bool
+
+
+class FeedbackBase(BaseModel):
     dimensions: list[DimensionScore]
     note: str = ""
+
+
+class Feedback(FeedbackBase):
+    pending_scores: list[int] = Field(default_factory=list)
+    coaching: list[AnswerCoaching] = Field(default_factory=list)
 
 
 class User(BaseModel):

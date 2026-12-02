@@ -12,15 +12,16 @@ from datetime import datetime, timedelta
 from answer_evaluation import EvaluationError
 from app.core.settings import Settings
 from app.feedback.quote_check import verify_quotes
-from app.feedback.scoring import include_evaluation, score
+from app.feedback.scoring import include_evaluation, include_scores, score
 from app.interview.cost import Prices, check_priced, record_llm_call, session_cost
-from app.interview.questions import Bank, pick_question
-from app.interview.rules import follow_ups_so_far, next_move
+from app.interview.plan import DEMO_PLAN, INTERVIEW_MODEL, InterviewPlan
+from app.interview.questions import Bank, pick_question, resume_question
+from app.interview.rules import can_follow_up, follow_ups_so_far, next_move
 from app.interview.state import transition
 from app.privacy.redaction import redact
-from app.providers.hosted import assess
+from app.providers.hosted import assess, recover_missed
 from app.providers.llm import LLMResult
-from app.storage.records import LLMCall, Session, State, Turn
+from app.storage.records import Feedback, LLMCall, Session, State, Turn
 from app.storage.repository import AlreadyOpen, SessionRepository
 
 log = logging.getLogger("ai_interviewer")
@@ -42,6 +43,10 @@ class AnswerNotProcessed(Exception):
     """Redaction failed, so the answer was not stored. The student can submit it again."""
 
 
+class InterviewUnavailable(Exception):
+    """The provider could not finish the requested interview operation."""
+
+
 class InterviewService:
     def __init__(
         self,
@@ -50,16 +55,14 @@ class InterviewService:
         prices: Prices,
         settings: Settings,
         clock: Callable[[], datetime],
+        plan: InterviewPlan = DEMO_PLAN,
     ):
-        check_priced(settings.llm_model, prices)  # fail at startup, not after a paid call
-        if settings.gemini_api_key:
-            check_priced(settings.gemini_model, prices)
-        if settings.hf_token:
-            check_priced(settings.hf_model, prices)
+        check_priced(INTERVIEW_MODEL, prices)  # fail at startup, not after a paid call
         self._repository = repository
         self._bank = bank
         self._prices = prices
         self._settings = settings
+        self._plan = plan
         self._now = clock
 
     def start(self, student_id: str) -> tuple[Session, bool]:
@@ -77,7 +80,7 @@ class InterviewService:
             started_at=now,
             updated_at=now,
         )
-        question = pick_question(session, self._bank, self._settings)
+        question = pick_question(session, self._bank, self._plan)
         if question is None:
             raise NoQuestions("no questions available")
         session.turns.append(
@@ -94,6 +97,26 @@ class InterviewService:
             return existing, True
         return session, False
 
+    def resume_opener(
+        self, session_id: str, student_id: str, topic: str | None, resume_text: str = ""
+    ) -> Turn:
+        session = self.get(session_id, student_id)
+        turn = session.open_turn()
+        if session.state != State.IN_PROGRESS or session.turn_count or turn is None:
+            raise ActionNotAllowed("the opening question has already been answered")
+        for question in self._bank.get("behavioral", []):
+            if question.id == turn.question_id and question.resume_prompts:
+                safe = redact(resume_text, kind="resume") if resume_text else None
+                tailored = (
+                    resume_question(safe.text, session_id, question.resume_prompts)
+                    if safe and safe.status == "ok"
+                    else None
+                )
+                turn.text = tailored or question.resume_prompts.get(topic, question.text)
+                self._save(session)
+                break
+        return turn
+
     def get(self, session_id: str, student_id: str) -> Session:
         """Load one of the student's sessions. Sessions never time out."""
         session = self._repository.get(session_id)
@@ -101,8 +124,18 @@ class InterviewService:
             raise SessionNotFound("session not found")
         return session
 
-    def answer(self, session_id: str, student_id: str, text: str) -> Session:
+    def answer(
+        self,
+        session_id: str,
+        student_id: str,
+        text: str,
+        *,
+        expected_turn: int | None = None,
+        preview: Callable[[str], None] | None = None,
+    ) -> Session:
         session = self.get(session_id, student_id)
+        if expected_turn is not None and session.turn_count != expected_turn:
+            raise ActionNotAllowed("this interview already advanced")
         if session.state != State.IN_PROGRESS:
             raise ActionNotAllowed(f"session is {session.state.value}, not in_progress")
         turn = session.open_turn()
@@ -119,30 +152,63 @@ class InterviewService:
         session.turn_count += 1
 
         root = next(t for t in reversed(session.turns) if t.kind == "question")
-        category = next(
-            (
-                category
-                for category, questions in self._bank.items()
-                if any(q.id == root.question_id for q in questions)
-            ),
-            "behavioral",
+        question = next(
+            (q for questions in self._bank.values() for q in questions if q.id == root.question_id),
+            None,
         )
         count = follow_ups_so_far(session)
+        prior_turns = session.turns[-count - 1 : -1] if count else []
+        context = "\n".join(f"Question: {t.text}\nAnswer: {t.answer}" for t in prior_turns)
+        allow_follow_up = can_follow_up(session, self._plan)
+        planned = next_move(session, None, self._bank, self._plan)
+        next_prompt = planned.text or "Thanks for your time. Let’s look at your interview feedback."
+        if preview and not allow_follow_up:
+            preview(next_prompt)
+        recoverable = True
         try:
             evaluation, wording = assess(
                 redacted,
                 turn.text,
-                category,
-                root.text,
+                question.category if question else "behavioral",
+                context,
                 count,
                 session.turn_count,
                 self._settings,
                 lambda result, purpose: self.record_llm_call(session, result, purpose),
+                preview=preview,
+                next_prompt=next_prompt,
+                allow_follow_up=allow_follow_up,
+                story_question=question is None
+                or question.story_question
+                or (bool(question.resume_prompts) and root.text != question.text),
             )
         except EvaluationError as error:
-            raise AnswerNotProcessed("Evaluation unavailable. Please retry this answer.") from error
-        session.feedback = include_evaluation(session, evaluation)
-        move = next_move(session, wording, self._bank, self._settings)
+            log.warning(
+                "session %s turn %d evaluation unavailable (%s)",
+                session.session_id,
+                session.turn_count,
+                error.kind,
+            )
+            if error.kind == "configuration":
+                raise InterviewUnavailable(
+                    "The interview service cannot access Luna. Check the backend OPENAI_API_KEY, "
+                    "model access and quota, then retry this answer."
+                ) from error
+            if allow_follow_up and error.kind != "refusal":
+                raise InterviewUnavailable(
+                    "The interviewer could not finish this turn. Your question is still open. "
+                    "Try sending your answer again."
+                ) from error
+            evaluation, wording = None, None
+            recoverable = error.kind != "refusal"
+        if evaluation is None:
+            feedback = session.feedback or Feedback(dimensions=[])
+            if recoverable:
+                feedback.pending_scores.append(len(session.turns) - 1)
+            session.feedback = feedback
+        else:
+            session.feedback = include_evaluation(session, evaluation)
+        move = next_move(session, wording, self._bank, self._plan)
         if move.kind == "end":
             self._move(session, State.AWAITING_FEEDBACK)
         else:
@@ -158,24 +224,59 @@ class InterviewService:
         self._save(session)
         return session
 
-    def generate_feedback(self, session_id: str, student_id: str) -> Session:
+    def generate_feedback(
+        self, session_id: str, student_id: str, *, retry_missing: bool = False
+    ) -> Session:
         """Score the interview once. The session is claimed (moved to scoring and saved) before
-        scoring starts, so a second request at the same time is refused instead of paying for
-        a second round of LLM calls. Calling it again after it finished just returns the result.
+        scoring starts, so concurrent requests cannot double-score an answer. Completed reports
+        are cached unless the student explicitly retries answers still missing feedback.
         """
         session = self.get(session_id, student_id)
-        if session.state == State.COMPLETE:
+        if session.state == State.COMPLETE and not (
+            retry_missing and session.feedback and session.feedback.pending_scores
+        ):
             return session
         if session.state == State.SCORING and self._claim_abandoned(session):
             self._move(session, State.AWAITING_FEEDBACK)
         if session.state == State.SCORING:
             raise ActionNotAllowed("feedback is already being generated; try again shortly")
-        if session.state != State.AWAITING_FEEDBACK:
+        if session.state not in (State.AWAITING_FEEDBACK, State.COMPLETE):
             raise ActionNotAllowed(f"feedback not ready: session is {session.state.value}")
 
         self._move(session, State.SCORING)
         self._save(session)  # the claim: only one request gets past this line
         try:
+            pending = session.feedback.pending_scores if session.feedback else []
+            if pending:
+                try:
+                    recovered = recover_missed(
+                        self._settings,
+                        [(i, session.turns[i]) for i in pending],
+                        lambda result, purpose: self.record_llm_call(session, result, purpose),
+                    )
+                except EvaluationError as error:
+                    log.warning(
+                        "session %s feedback recovery failed (%s)", session.session_id, error.kind
+                    )
+                    if (
+                        error.kind == "configuration"
+                        and not session.feedback.coaching
+                        and not session.feedback.dimensions
+                    ):
+                        raise InterviewUnavailable(
+                            "Your answers are saved. Check the backend OpenAI key, model access "
+                            "and quota, then load feedback again."
+                        ) from error
+                else:
+                    for item in recovered:
+                        session.feedback = include_scores(
+                            session,
+                            item.turn_index,
+                            [(g.dimension, g.score, g.evidence, g.rationale) for g in item.grades],
+                            item.grow,
+                            None,
+                            False,
+                        )
             feedback = verify_quotes(score(session), session)
         except Exception:
             self._move(session, State.AWAITING_FEEDBACK)  # release the claim so it can be retried
@@ -185,6 +286,21 @@ class InterviewService:
         self._move(session, State.COMPLETE)
         self._save(session)
         return session
+
+    def practice_tips(self, session: Session) -> list[str]:
+        """Question-specific exercises for a report with no assessed coaching."""
+        if not session.turn_count or (
+            session.feedback and (session.feedback.coaching or session.feedback.dimensions)
+        ):
+            return []
+        tips = {q.id: q.practice_tip for group in self._bank.values() for q in group}
+        return list(
+            dict.fromkeys(
+                tips[t.question_id]
+                for t in session.turns
+                if t.kind == "question" and t.answer is not None and tips.get(t.question_id)
+            )
+        )[:3]
 
     def feedback(self, session_id: str, student_id: str) -> Session:
         """Read feedback that was already generated. Changes nothing."""

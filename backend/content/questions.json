@@ -2,14 +2,14 @@
   "_note": "PLACEHOLDER bank for the skeleton. Replace with the question bank Zachary approves.",
   "categories": {
     "behavioral": [
-      {"id": "b1", "text": "Tell me a little about yourself.", "category": "behavioral", "difficulty": "E"},
-      {"id": "b2", "text": "Tell me about a time you were stuck on a bug or problem. What did you do?", "category": "behavioral", "difficulty": "E"},
-      {"id": "b3", "text": "Describe a disagreement with a teammate. How did you handle it?", "category": "behavioral", "difficulty": "M"},
-      {"id": "b4", "text": "Tell me about a time you had to learn something quickly. How did you approach it?", "category": "behavioral", "difficulty": "M"}
+      {"id": "b1", "practice_tip": "Pick one decision you made on the project. Explain what you chose, why you chose it, and what changed.", "story_question": true, "resume_prompts": {"named_project": "I saw {detail} on your resume. What’s one decision you made while working on it?", "named_role": "Your resume lists “{detail}”. What responsibility did you take on there?", "achievement": "Your resume mentions “{detail}”. What part of that work was most challenging for you?", "named_skill": "You listed {detail} on your resume. Can you walk me through a time you used it?", "project": "Choose a project from your resume. What problem were you trying to solve, and what part did you own?", "service": "Tell me about a time you helped someone through the volunteer work on your resume. What did you do?", "work": "Think about a responsibility from a job or internship on your resume. How did you handle it?"}, "text": "Which project or experience from your resume would you like to discuss, and what was your role?", "category": "behavioral", "difficulty": "E"},
+      {"id": "b2", "practice_tip": "Walk through the first thing you tried when you got stuck. Say what you observed and how that shaped your next step.", "transition": "Thanks. Let’s move on to the behavioral part of the interview.", "text": "Tell me about a time you were stuck on a bug or problem. What did you do?", "category": "behavioral", "difficulty": "E"},
+      {"id": "b3", "transition": "Let’s switch to teamwork.", "text": "Describe a disagreement with a teammate. How did you handle it?", "category": "behavioral", "difficulty": "M"},
+      {"id": "b4", "transition": "Now I’d like to hear about learning something new.", "text": "Tell me about a time you had to learn something quickly. How did you approach it?", "category": "behavioral", "difficulty": "M"}
     ],
     "technical": [
-      {"id": "t1", "text": "What is a function, and why do we use them?", "category": "technical", "difficulty": "E"},
-      {"id": "t2", "text": "How would you find duplicate values in a list? Can you think of more than one approach?", "category": "technical", "difficulty": "M"},
+      {"id": "t1", "practice_tip": "Trace your approach on a short list of negative numbers. Say what you keep track of after each comparison and what you would do with an empty list.", "transition": "Let’s finish with a technical question. You can talk me through your thinking.", "text": "Given a list of numbers, how would you find the largest one?", "category": "technical", "difficulty": "E"},
+      {"id": "t2", "transition": "Let’s try a practical example.", "text": "How would you find duplicate values in a list? Can you think of more than one approach?", "category": "technical", "difficulty": "M"},
       {"id": "t3", "text": "What's the difference between a stack and a queue? Give a real-world example of each.", "category": "technical", "difficulty": "M"},
       {"id": "t4", "text": "What does Big-O notation describe? Why does it matter?", "category": "technical", "difficulty": "M"}
     ]

@@ -1,3 +1,4 @@
+export type ResumeTopic = "project" | "service" | "work";
 export type TurnType = "question" | "follow_up" | "end";
 export type SessionState =
   | "created"
@@ -26,14 +27,33 @@ export interface AnswerResponse {
   next: NextItem;
 }
 
+export interface FeedbackHighlight {
+  text: string;
+  turn_index: number;
+  quote: string | null;
+}
+
 export interface FeedbackResponse {
   session_id: string;
   state: SessionState;
   feedback: {
+    can_retry: boolean;
+    practice_tips: string[];
+    glows: FeedbackHighlight[];
+    grows: FeedbackHighlight[];
+    questions: Array<{
+      number: number;
+      kind: "question" | "follow_up";
+      text: string;
+    }>;
     dimensions: Array<{
       dimension: string;
       level: "developing" | "solid" | "strong";
-      evidence: Array<{ quote: string; turn_index: number }>;
+      evidence: Array<{
+        quote: string;
+        turn_index: number;
+        rationale?: string | null;
+      }>;
     }>;
     note: string;
   };

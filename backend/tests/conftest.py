@@ -5,8 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 from httpx2 import Client, MockTransport, Response
 
-from answer_evaluation import RubricAssessment, create_hosted_client
+from answer_evaluation import RubricAssessment, create_luna_client
 from app.core.settings import Settings
+from app.interview.plan import DEMO_PLAN, InterviewPlan
 from app.main import create_app
 
 
@@ -35,7 +36,11 @@ STUDENT, OTHER_STUDENT = "c2c-0001", "c2c-0002"  # created in this order by make
 
 def fake_settings(**overrides) -> Settings:
     """Settings for tests. Ignores any local backend/.env so tests behave the same everywhere."""
-    values = {"database_url": "sqlite://", "access_codes": CODES} | overrides
+    values = {
+        "database_url": "sqlite://",
+        "access_codes": CODES,
+        "openai_api_key": "fixture-key",
+    } | overrides
     return Settings(_env_file=None, **values)
 
 
@@ -49,8 +54,29 @@ def log_in(client: TestClient, user_id: str = STUDENT, code: str = "code-1", pas
 def make_client(clock, monkeypatch):
     def respond(request):
         body = json.loads(request.content)
-        payload = json.loads(body["messages"][1]["content"])
-        if "action" in payload:
+        assert request.url.path == "/v1/responses"
+        assert body["store"] is False and body["text"]["format"]["strict"] is True
+        assert body["model"] == "gpt-6-luna"
+        payload = json.loads(body["input"])
+        if "answers" in payload:
+            output = {
+                "turns": [
+                    {
+                        "turn_index": a["turn_index"],
+                        "grades": [
+                            {
+                                "dimension": "communication",
+                                "score": 3,
+                                "evidence": a["answer"],
+                                "rationale": "You explained the action. Add the outcome.",
+                            }
+                        ],
+                        "grow": "Explain what changed after the test.",
+                    }
+                    for a in payload["answers"]
+                ]
+            }
+        elif "action" in payload:
             output = {"question": "How did you check your result?"}
         else:
             quote = payload["answer"].split()[0]
@@ -89,29 +115,74 @@ def make_client(clock, monkeypatch):
                 specificity_gap=None,
                 probe=None,
             )
-        return Response(
-            200,
-            json={
-                "choices": [
-                    {
-                        "finish_reason": "stop",
-                        "message": {"role": "assistant", "content": json.dumps(output)},
-                    }
-                ],
-                "usage": {"prompt_tokens": 100, "completion_tokens": 30, "total_tokens": 130},
-            },
-        )
+        if body["text"]["format"]["name"] == "_LiveAnswer":
+            signals = {
+                k: output.pop(k)
+                for k in (
+                    "off_topic",
+                    "vague",
+                    "answer_quality_reason",
+                    "material_gap",
+                    "specificity_gap",
+                    "probe",
+                )
+            }
+            if payload["answer"] == "I tested the inputs.":
+                signals.update(
+                    material_gap=None,
+                    probe={
+                        "target": "test design",
+                        "reason": "Interesting detail.",
+                        "evidence": "tested",
+                    },
+                )
+            output = {
+                "signals": signals,
+                "question": "How did you check your result?",
+                "assessment": output,
+            }
+        result = {
+            "id": "resp-test",
+            "object": "response",
+            "status": "completed",
+            "model": body["model"],
+            "output": [
+                {
+                    "id": "msg-test",
+                    "type": "message",
+                    "role": "assistant",
+                    "status": "completed",
+                    "content": [
+                        {"type": "output_text", "text": json.dumps(output), "annotations": []}
+                    ],
+                }
+            ],
+            "usage": {"input_tokens": 100, "output_tokens": 30, "total_tokens": 130},
+        }
+        if body.get("stream"):
+            serialized = json.dumps(output)
+            events = [
+                {"type": "response.output_text.delta", "delta": serialized[i : i + 11]}
+                for i in range(0, len(serialized), 11)
+            ]
+            events.append({"type": "response.completed", "response": result})
+            return Response(
+                200,
+                headers={"content-type": "text/event-stream"},
+                text="".join("data: " + json.dumps(e) + "\n\n" for e in events),
+            )
+        return Response(200, json=result)
 
     def fake_client(*, config):
-        return create_hosted_client(
-            config={"GEMINI_API_KEY": "fixture-key"},
+        return create_luna_client(
+            config={**config, "OPENAI_API_KEY": "fixture-key"},
             http_client=Client(transport=MockTransport(respond)),
         )
 
-    monkeypatch.setattr("app.providers.hosted.create_hosted_client", fake_client)
+    monkeypatch.setattr("app.providers.hosted.create_luna_client", fake_client)
 
-    def _make(logged_in: bool = True, **overrides) -> TestClient:
-        app = create_app(fake_settings(**overrides), clock=clock)
+    def _make(logged_in: bool = True, plan: InterviewPlan = DEMO_PLAN, **overrides) -> TestClient:
+        app = create_app(fake_settings(**overrides), clock=clock, plan=plan)
         app.state.repository.create_schema()
         for _ in (STUDENT, OTHER_STUDENT):
             app.state.logins.create_user(PASSWORD)

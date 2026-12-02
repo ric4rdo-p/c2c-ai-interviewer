@@ -39,13 +39,7 @@ const moments = [
   },
 ];
 
-export function Landing({
-  children,
-  loggedIn,
-}: {
-  children: ReactNode;
-  loggedIn: boolean;
-}) {
+export function Landing({ children }: { children: ReactNode }) {
   useSmoothScroll();
   return (
     <div className="story-landing">
@@ -63,7 +57,7 @@ export function Landing({
             </p>
             <div className="landing-links">
               <a className="button" href="#practice">
-                {loggedIn ? "Start practicing" : "Log in to practice"}
+                Log in to practice
               </a>
               <a href="#example">See how it works ↓</a>
             </div>

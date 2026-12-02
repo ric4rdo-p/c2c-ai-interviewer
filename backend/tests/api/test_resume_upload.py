@@ -42,3 +42,13 @@ def test_failed_redaction_is_503_with_no_text(client, monkeypatch):
     r = upload(client, SOFIA.read_bytes())
     assert r.status_code == 503 and "upload it again" in r.json()["detail"]
     assert "Brackenridge" not in r.text
+
+
+def test_uploaded_fixture_names_a_real_project_in_opening_question(client):
+    resume = upload(client, SOFIA.read_bytes()).json()
+    sid = client.post("/sessions").json()["session_id"]
+    result = client.post(f"/sessions/{sid}/opener", json={"resume_text": resume["redacted_text"]})
+    result.raise_for_status()
+    assert any(
+        name in result.json()["text"] for name in ("Bluebonnet Bloom Tracker", "Recipe Scaler")
+    )

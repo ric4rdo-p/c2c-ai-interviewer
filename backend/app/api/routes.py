@@ -6,6 +6,9 @@ sessions; anyone else's return 404, the same as a session that doesn't exist. Ev
 browser must come from the configured frontend origin.
 """
 
+import asyncio
+import json
+import logging
 from typing import Annotated
 
 from fastapi import (
@@ -20,28 +23,36 @@ from fastapi import (
     Response,
     UploadFile,
 )
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.api.schemas import (
     AnswerRequest,
     AnswerResponse,
     EndResponse,
+    FeedbackQuestion,
     FeedbackResponse,
+    InterviewFeedback,
     LoginRequest,
     LoginResponse,
     NextItem,
+    ResumeOpenerRequest,
     ResumeRedactionResponse,
     SessionView,
     StartResponse,
+    StreamAnswerRequest,
     current_item,
 )
 from app.core.auth import student_id_for
 from app.core.login import LoginFailed, LoginService, NotLoggedIn
 from app.core.settings import Settings
+from app.feedback.highlights import highlights
+from app.feedback.scoring import coaching_note
 from app.interview.service import (
     ActionNotAllowed,
     AnswerNotProcessed,
     InterviewService,
+    InterviewUnavailable,
     NoQuestions,
     SessionNotFound,
 )
@@ -62,6 +73,7 @@ ERROR_STATUS: dict[type[Exception], int] = {
     InvalidTransition: 409,
     StaleSession: 409,
     AnswerNotProcessed: 503,
+    InterviewUnavailable: 503,
     NoQuestions: 503,
     ResumeTooLarge: 413,
     ResumeNotReadable: 422,
@@ -117,6 +129,14 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
             LOGIN_COOKIE, path="/", httponly=True, samesite="strict", secure=settings.cookie_secure
         )
 
+    @router.get("/auth/status", response_model=LoginResponse | None)
+    def login_status(response: Response, c2c_login: LoginCookie = "") -> LoginResponse | None:
+        response.headers["Cache-Control"] = "no-store"
+        try:
+            return LoginResponse(user_id=logins.user_for_token(c2c_login))
+        except NotLoggedIn:
+            return None
+
     @router.get("/auth/me", response_model=LoginResponse)
     def who_am_i(user_id: Annotated[str, Depends(current_user)]) -> LoginResponse:
         return LoginResponse(user_id=user_id)
@@ -135,6 +155,11 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
             next=current_item(session),
         )
 
+    @router.post("/sessions/{session_id}/opener", response_model=NextItem)
+    def resume_opener(session_id: str, request: ResumeOpenerRequest, student: Student) -> NextItem:
+        turn = service.resume_opener(session_id, student, request.topic, request.resume_text)
+        return NextItem(type=turn.kind, text=turn.text, question_id=turn.question_id)
+
     @router.get("/sessions/{session_id}", response_model=SessionView)
     def get_session(session_id: str, student: Student) -> SessionView:
         session = service.get(session_id, student)
@@ -150,11 +175,67 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
     @router.post("/sessions/{session_id}/answers", response_model=AnswerResponse)
     def submit_answer(session_id: str, request: AnswerRequest, student: Student) -> AnswerResponse:
         session = service.answer(session_id, student, request.text)
-        ended = session.state != State.IN_PROGRESS
-        return AnswerResponse(
-            state=session.state,
-            turn_count=session.turn_count,
-            next=NextItem(type="end") if ended else current_item(session),
+        return _answer_response(session)
+
+    @router.post("/sessions/{session_id}/answers/stream")
+    async def stream_answer(session_id: str, request: StreamAnswerRequest, student: Student):
+        current = await run_in_threadpool(service.get, session_id, student)
+        if current.turn_count != request.expected_turn or current.state != State.IN_PROGRESS:
+            raise ActionNotAllowed("this interview already advanced")
+
+        async def events():
+            loop = asyncio.get_running_loop()
+            queue: asyncio.Queue[dict] = asyncio.Queue()
+
+            def emit(event: dict) -> None:
+                loop.call_soon_threadsafe(queue.put_nowait, event)
+
+            def process() -> None:
+                try:
+                    session = service.answer(
+                        session_id,
+                        student,
+                        request.text,
+                        expected_turn=request.expected_turn,
+                        preview=lambda text: emit({"type": "preview", "text": text}),
+                    )
+                    emit({"type": "result", "answer": _answer_response(session).model_dump()})
+                except tuple(ERROR_STATUS) as exc:
+                    code = next(cls for cls in ERROR_STATUS if isinstance(exc, cls))
+                    emit(
+                        {
+                            "type": "error",
+                            "status": ERROR_STATUS[code],
+                            "detail": SAFE_MESSAGES.get(code, str(exc)),
+                        }
+                    )
+                except Exception:
+                    logging.getLogger("ai_interviewer").error(
+                        "answer stream failed for session %s", session_id
+                    )
+                    emit(
+                        {
+                            "type": "error",
+                            "status": 500,
+                            "detail": "Could not finish this turn. Try again.",
+                        }
+                    )
+
+            yield '{"type":"processing"}\n'
+            worker = asyncio.create_task(run_in_threadpool(process))
+            try:
+                while True:
+                    event = await queue.get()
+                    yield json.dumps(event) + "\n"
+                    if event["type"] in ("error", "result"):
+                        break
+            finally:
+                await asyncio.shield(worker)
+
+        return StreamingResponse(
+            events(),
+            media_type="application/x-ndjson",
+            headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
         )
 
     @router.post("/sessions/{session_id}/end", response_model=EndResponse)
@@ -162,14 +243,18 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
         return EndResponse(state=service.end(session_id, student).state)
 
     @router.post("/sessions/{session_id}/feedback", response_model=FeedbackResponse)
-    def generate_feedback(session_id: str, student: Student) -> FeedbackResponse:
+    def generate_feedback(
+        session_id: str, student: Student, retry_missing: bool = False
+    ) -> FeedbackResponse:
         """Score the interview once it has ended. Safe to call again: returns the same result."""
-        return _feedback_response(service.generate_feedback(session_id, student))
+        session = service.generate_feedback(session_id, student, retry_missing=retry_missing)
+        return _feedback_response(session, service.practice_tips(session))
 
     @router.get("/sessions/{session_id}/feedback", response_model=FeedbackResponse)
     def get_feedback(session_id: str, student: Student) -> FeedbackResponse:
         """Read feedback that was already generated. 409 until then."""
-        return _feedback_response(service.feedback(session_id, student))
+        session = service.feedback(session_id, student)
+        return _feedback_response(session, service.practice_tips(session))
 
     @router.post("/resumes/redact", response_model=ResumeRedactionResponse)
     def redact_resume_upload(
@@ -184,9 +269,34 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
     return router
 
 
-def _feedback_response(session: Session) -> FeedbackResponse:
+def _answer_response(session: Session) -> AnswerResponse:
+    return AnswerResponse(
+        state=session.state,
+        turn_count=session.turn_count,
+        next=current_item(session) if session.state == State.IN_PROGRESS else NextItem(type="end"),
+    )
+
+
+def _feedback_response(session: Session, tips: list[str]) -> FeedbackResponse:
+    questions = []
+    number = 0
+    for turn in session.turns:
+        if turn.kind == "question":
+            number += 1
+        questions.append(FeedbackQuestion(number=number, kind=turn.kind, text=turn.text))
+    glows, grows = highlights(session)
     return FeedbackResponse(
-        session_id=session.session_id, state=session.state, feedback=session.feedback
+        session_id=session.session_id,
+        state=session.state,
+        feedback=InterviewFeedback(
+            practice_tips=tips,
+            can_retry=bool(session.feedback.pending_scores),
+            dimensions=session.feedback.dimensions,
+            note=coaching_note(session.feedback.note),
+            questions=questions,
+            glows=glows,
+            grows=grows,
+        ),
     )
 
 

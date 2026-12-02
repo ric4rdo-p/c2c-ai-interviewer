@@ -23,11 +23,23 @@ function describe(label: string, count: number) {
   return `${count} ${count === 1 ? one : many}`;
 }
 
+import type { ResumeTopic } from "../../types/interview";
+
+function resumeTopic(text: string): ResumeTopic | null {
+  if (/\b(projects?|built|developed)\b/i.test(text)) return "project";
+  if (/\b(volunteer(?:ed|ing)?|community service)\b/i.test(text))
+    return "service";
+  if (/\b(intern(?:ship)?|employment|work experience)\b/i.test(text))
+    return "work";
+  return null;
+}
+
 type Props = {
-  onContinue: () => void;
+  onContinue: (topic: ResumeTopic | null, resumeText?: string) => void;
+  starting: boolean;
 };
 
-export function ResumeCheck({ onContinue }: Props) {
+export function ResumeCheck({ onContinue, starting }: Props) {
   const { file, previewUrl, result, busy, error, choose, check } =
     useResumeCheck();
   const removed = result
@@ -108,7 +120,8 @@ export function ResumeCheck({ onContinue }: Props) {
           <button
             className="button button-secondary"
             type="button"
-            onClick={onContinue}
+            onClick={() => onContinue(null)}
+            disabled={starting || busy}
           >
             Skip for now
           </button>
@@ -116,8 +129,13 @@ export function ResumeCheck({ onContinue }: Props) {
         <button
           className="button"
           type="button"
-          onClick={onContinue}
-          disabled={!result}
+          onClick={() =>
+            onContinue(
+              result ? resumeTopic(result.redacted_text) : null,
+              result?.redacted_text.slice(0, 12000),
+            )
+          }
+          disabled={!result || starting || busy}
         >
           Continue to your interview
         </button>

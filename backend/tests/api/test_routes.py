@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -5,6 +7,7 @@ from fastapi.testclient import TestClient
 import app.interview.service as service
 from app.api.routes import add_error_handlers
 from app.interview.cost import UnknownModel
+from app.interview.plan import InterviewPlan
 from app.interview.service import SessionNotFound
 from app.main import create_app
 from app.privacy.redaction import WITHHELD, RedactedText
@@ -90,14 +93,68 @@ def test_answer_validation(client):
 def test_full_interview_follows_plan_and_ends(client):
     sid = start(client)["session_id"]
     answers = run_to_end(client, sid)
-    # 6 planned questions, each with one follow-up
-    assert answers == 12
+    # Each of the three main questions can have its own follow-up.
+    assert answers == 6
     view = client.get(f"/sessions/{sid}").json()
-    assert view["state"] == "awaiting_feedback" and view["turn_count"] == 12
+    assert view["state"] == "awaiting_feedback" and view["turn_count"] == 6
+
+
+@pytest.mark.parametrize("followup_limit", [0, 1, 2])
+def test_demo_sequence_and_caps(make_client, followup_limit):
+    client = make_client(plan=InterviewPlan(max_follow_ups=followup_limit))
+    first = start(client)
+    sid = first["session_id"]
+    item = first["next"]
+    ids, counts = [], []
+    while item["type"] != "end":
+        if item["type"] == "question":
+            ids.append(item["question_id"])
+            counts.append(0)
+        else:
+            counts[-1] += 1
+        assert len(ids) + sum(counts) <= 6
+        result = client.post(f"/sessions/{sid}/answers", json={"text": "I checked the inputs."})
+        result.raise_for_status()
+        item = result.json()["next"]
+    assert ids == ["b1", "b2", "t1"]
+    assert counts == [int(followup_limit > 0)] * 3
+    feedback = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
+    assert len(feedback["note"].splitlines()) == len(ids) + sum(counts)
+
+
+@pytest.mark.parametrize(
+    "category,expected", [("behavioral", "question"), ("technical", "follow_up")]
+)
+def test_optional_detail_alone_does_not_extend_a_behavioral_answer(make_client, category, expected):
+    client = make_client(plan=InterviewPlan(question_plan=(category, category)))
+    sid = start(client)["session_id"]
+    result = client.post(f"/sessions/{sid}/answers", json={"text": "I tested the inputs."})
+    result.raise_for_status()
+    assert result.json()["next"]["type"] == expected
+
+
+def test_resume_changes_only_the_unanswered_opener(client, other_client):
+    sid = start(client)["session_id"]
+    path = f"/sessions/{sid}/opener"
+    assert other_client.post(path, json={"topic": "project"}).status_code == 404
+    assert client.post(path, json={"topic": "arbitrary text"}).status_code == 422
+    opener = client.post(path, json={"topic": "project"}).json()
+    assert "project" in opener["text"]
+    assert start(client)["next"] == opener
+    client.post(f"/sessions/{sid}/answers", json={"text": "I built a game."}).raise_for_status()
+    assert client.post(path, json={"topic": "work"}).status_code == 409
+
+
+def test_status_can_be_checked_before_login(make_client):
+    client = make_client(logged_in=False)
+    assert client.get("/auth/status").json() is None
+    assert client.post("/sessions/missing/answers", json={"text": "Hi"}).status_code == 401
+    log_in(client).raise_for_status()
+    assert client.get("/auth/status").json() == {"user_id": STUDENT}
 
 
 def test_turn_cap_is_configurable(make_client):
-    client = make_client(max_turns=3)
+    client = make_client(plan=InterviewPlan(max_turns=3))
     sid = start(client)["session_id"]
     assert run_to_end(client, sid) == 3
 
@@ -197,29 +254,89 @@ def test_end_then_feedback_completes_session(client):
     assert client.get(f"/sessions/{sid}/feedback").json() == body
 
 
-def test_provider_failure_then_retry_keeps_feedback_and_usage_consistent(client, monkeypatch):
+def test_provider_outage_on_final_turn_still_delivers_feedback(make_client, monkeypatch):
+    client = make_client(plan=InterviewPlan(max_turns=2))
     sid = start(client)["session_id"]
     path = f"/sessions/{sid}/answers"
+    client.post(path, json={"text": "I tested the change."}).raise_for_status()
 
     def unavailable(*_args, **_kwargs):
         raise service.EvaluationError("api", "private provider message")
 
-    with monkeypatch.context() as patch:
-        patch.setattr(service, "assess", unavailable)
-        response = client.post(path, json={"text": "I tested the change."})
-    assert response.status_code == 503
-    assert "private provider message" not in response.text
-    assert client.get(f"/sessions/{sid}").json()["turn_count"] == 0
-    assert client.post(path, json={"text": "I tested the change."}).status_code == 200
-    client.post(f"/sessions/{sid}/end").raise_for_status()
+    monkeypatch.setattr(service, "assess", unavailable)
+    data = {"text": "I checked the output.", "expected_turn": 1}
+    result = client.post(path + "/stream", json=data)
+    events = [json.loads(line) for line in result.text.splitlines()]
+    assert events[0]["type"] == "processing"
+    assert events[-1]["answer"]["next"]["type"] == "end"
+    assert client.post(path + "/stream", json=data).status_code == 409
     feedback = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
-    dimension = feedback["dimensions"][0]
-    assert dimension["dimension"] == "communication"
-    assert dimension["evidence"][0]["turn_index"] == 0
-    assert dimension["evidence"][0]["quote"] in "I tested the change."
-    stored = client.app.state.repository.get(sid)
-    assert len(stored.llm_calls) == 2
-    assert all(call.model == "gemini-3.1-flash-lite" for call in stored.llm_calls)
+    assert "Scoring was unavailable" not in feedback["note"]
+    assert "Turn 2: Explain what changed" in feedback["note"]
+    assert feedback["dimensions"][0]["evidence"][1]["turn_index"] == 1
+    assert "private provider" not in str(feedback)
+    assert feedback["dimensions"][0]["evidence"][0]["turn_index"] == 0
+
+
+def test_feedback_after_persistent_outage(make_client, monkeypatch):
+    client = make_client(plan=InterviewPlan(max_follow_ups=0))
+    sid = start(client)["session_id"]
+
+    def offline(*args, **kwargs):
+        raise service.EvaluationError("api", "transport error")
+
+    monkeypatch.setattr(service, "assess", offline)
+    real_recovery = service.recover_missed
+    monkeypatch.setattr(service, "recover_missed", offline)
+    client.post(f"/sessions/{sid}/answers", json={"text": "An example."}).raise_for_status()
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    result = client.post(f"/sessions/{sid}/feedback")
+    result.raise_for_status()
+    feedback = result.json()["feedback"]
+    assert not feedback["note"] and not feedback["dimensions"] and not feedback["grows"]
+    assert feedback["can_retry"] and "decision" in feedback["practice_tips"][0]
+    assert len(feedback["glows"]) == 1 and feedback["glows"][0]["quote"] is None
+    assert client.get(f"/sessions/{sid}/feedback").json()["feedback"] == feedback
+    monkeypatch.setattr(service, "recover_missed", real_recovery)
+    retried = client.post(f"/sessions/{sid}/feedback?retry_missing=true").json()["feedback"]
+    assert retried["dimensions"][0]["evidence"][0]["rationale"]
+    assert retried["grows"] and not retried["can_retry"] and not retried["practice_tips"]
+
+
+def test_resume_opener_uses_redacted_project_and_is_stable(client):
+    sid = start(client)["session_id"]
+    path = f"/sessions/{sid}/opener"
+    data = {"resume_text": "PROJECTS\nRecipe Scaler | Python"}
+    first = client.post(path, json=data).json()
+    assert "Recipe Scaler" in first["text"]
+    assert client.post(path, json=data).json() == first
+
+
+def test_capped_turn_streams_next_question_before_result(make_client):
+    client = make_client(plan=InterviewPlan(max_follow_ups=0))
+    sid = start(client)["session_id"]
+    response = client.post(
+        f"/sessions/{sid}/answers/stream", json={"text": "I like coding.", "expected_turn": 0}
+    )
+    events = [json.loads(line) for line in response.text.splitlines()]
+    assert [e["type"] for e in events] == ["processing", "preview", "result"]
+    assert events[1]["text"] == events[2]["answer"]["next"]["text"]
+
+
+def test_feedback_identifies_questions_and_follow_ups(client):
+    sid = start(client)["session_id"]
+    path = f"/sessions/{sid}"
+    first = client.post(path + "/opener", json={"topic": "project"}).json()
+    follow = client.post(path + "/answers", json={"text": "We made something."}).json()["next"]
+    second = client.post(path + "/answers", json={"text": "I built the tool."}).json()["next"]
+    client.post(path + "/answers", json={"text": "I tested the change."}).raise_for_status()
+    client.post(path + "/end").raise_for_status()
+    feedback = client.post(path + "/feedback").json()["feedback"]
+    assert feedback["questions"][:3] == [
+        {"number": 1, "kind": "question", "text": first["text"]},
+        {"number": 1, "kind": "follow_up", "text": follow["text"]},
+        {"number": 2, "kind": "question", "text": second["text"]},
+    ]
 
 
 def test_get_feedback_changes_nothing(client):
@@ -291,9 +408,11 @@ def test_cors_allows_only_configured_origin(make_client):
     assert "access-control-allow-origin" not in other.headers
 
 
-def test_app_refuses_to_start_without_a_price_for_its_model():
+def test_app_refuses_to_start_without_a_price_for_its_model(tmp_path):
+    prices = tmp_path / "prices.json"
+    prices.write_text(json.dumps({"per_million_tokens": {}}))
     with pytest.raises(UnknownModel):
-        create_app(fake_settings(llm_model="unpriced-model"))
+        create_app(fake_settings(prices_path=prices))
 
 
 def test_subclassed_errors_get_their_parents_status():
@@ -326,3 +445,122 @@ def _set_state(client, sid, state):
     session = repository.get(sid)
     session.state = state
     repository.save(session)
+
+
+def test_luna_streams_follow_up_and_records_model(client):
+    sid = start(client)["session_id"]
+    response = client.post(
+        f"/sessions/{sid}/answers/stream", json={"text": "I worked on it.", "expected_turn": 0}
+    )
+    response.raise_for_status()
+    events = [json.loads(line) for line in response.text.splitlines()]
+    assert events[-1]["answer"]["next"]["type"] == "follow_up"
+    assert any(event["type"] == "preview" and event["text"] for event in events)
+    calls = client.app.state.repository.get(sid).llm_calls
+    previews = [e["text"] for e in events if e["type"] == "preview"]
+    assert len(previews) > 1 and previews[-1] == events[-1]["answer"]["next"]["text"]
+    assert [c.model for c in calls] == ["gpt-6-luna"]
+
+
+def test_streamed_follow_up_survives_a_later_scoring_failure(client, monkeypatch):
+    def invalid_score(*args, **kwargs):
+        raise ValueError("Invalid scoring evidence.")
+
+    monkeypatch.setattr("answer_evaluation._validate_evaluation", invalid_score)
+    sid = start(client)["session_id"]
+    response = client.post(
+        f"/sessions/{sid}/answers/stream", json={"text": "Unsure.", "expected_turn": 0}
+    )
+    response.raise_for_status()
+    events = [json.loads(line) for line in response.text.splitlines()]
+    result = events[-1]["answer"]["next"]
+    assert result["type"] == "follow_up"
+    assert [e["text"] for e in events if e["type"] == "preview"][-1] == result["text"]
+    assert client.app.state.repository.get(sid).feedback.pending_scores == [0]
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    report = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
+    assert report["grows"] and not report["can_retry"]
+
+
+def test_report_saves_a_specific_glow_from_one_answer(client, monkeypatch):
+    assess = service.assess
+    example = "I tried an empty list"
+    praise = "You chose a specific case to test."
+
+    def assess_example(*args, **kwargs):
+        evaluation, wording = assess(*args, **kwargs)
+        return evaluation.model_copy(update={"glow": praise, "quotes": [example]}), wording
+
+    monkeypatch.setattr(service, "assess", assess_example)
+    sid = start(client)["session_id"]
+    client.post(f"/sessions/{sid}/answers", json={"text": f"{example} first."}).raise_for_status()
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    client.post(f"/sessions/{sid}/feedback").raise_for_status()
+    report = client.get(f"/sessions/{sid}/feedback").json()["feedback"]
+    assert report["glows"] == [{"text": praise, "turn_index": 0, "quote": example}]
+
+
+def test_web_factory_uses_the_shared_plan_despite_old_environment(monkeypatch, make_client):
+    # make_client installs the mock Luna transport; create the actual Uvicorn factory below.
+    monkeypatch.setenv("OPENAI_API_KEY", "fixture-key")
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("ACCESS_CODES", "code-1")
+    monkeypatch.setenv("LLM_MODEL", "retired-model")
+    monkeypatch.setenv("QUESTION_PLAN", "invalid old format")
+    monkeypatch.setenv("QUESTIONS_PATH", "retired-bank.json")
+    monkeypatch.setenv("MAX_TURNS", "12")
+    monkeypatch.setenv("MAX_FOLLOW_UPS", "0")
+    app = create_app()
+    app.state.repository.create_schema()
+    user_id = app.state.logins.create_user("fake-password-1")
+    client = TestClient(app)
+    log_in(client, user_id).raise_for_status()
+    sid = start(client)["session_id"]
+    assert run_to_end(client, sid) == 6
+    turns = app.state.repository.get(sid).turns
+    assert [turn.question_id for turn in turns if turn.kind == "question"] == ["b1", "b2", "t1"]
+    assert [turn.kind for turn in turns] == ["question", "follow_up"] * 3
+
+
+@pytest.mark.parametrize("key", [None, "  "])
+def test_missing_luna_key_is_reported_before_interview(key):
+    with pytest.raises(RuntimeError, match="Set OPENAI_API_KEY"):
+        create_app(fake_settings(openai_api_key=key))
+
+
+@pytest.mark.parametrize("kind", ["configuration", "api", "incomplete", "invalid_output"])
+def test_provider_failure_does_not_skip_a_follow_up_decision(client, monkeypatch, kind):
+    def unavailable(*args, **kwargs):
+        raise service.EvaluationError(kind, "private details")
+
+    monkeypatch.setattr(service, "assess", unavailable)
+    sid = start(client)["session_id"]
+    body = {"text": "I tried an empty list.", "expected_turn": 0}
+    response = client.post(f"/sessions/{sid}/answers/stream", json=body)
+    events = [json.loads(line) for line in response.text.splitlines()]
+    assert events[-1]["type"] == "error" and events[-1]["status"] == 503
+    assert "private details" not in response.text
+    assert client.get(f"/sessions/{sid}").json()["turn_count"] == 0
+
+
+def test_recovery_configuration_error_preserves_saved_answers_for_retry(make_client, monkeypatch):
+    client = make_client(plan=InterviewPlan(max_follow_ups=0))
+    sid = start(client)["session_id"]
+
+    def offline(*args, **kwargs):
+        raise service.EvaluationError("api", "test outage")
+
+    def denied(*args, **kwargs):
+        raise service.EvaluationError("configuration", "private provider detail")
+
+    monkeypatch.setattr(service, "assess", offline)
+    client.post(
+        f"/sessions/{sid}/answers", json={"text": "I tested the result."}
+    ).raise_for_status()
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    with monkeypatch.context() as patch:
+        patch.setattr(service, "recover_missed", denied)
+        failure = client.post(f"/sessions/{sid}/feedback")
+    assert failure.status_code == 503 and "answers are saved" in failure.json()["detail"]
+    report = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
+    assert report["grows"] and report["dimensions"] and not report["can_retry"]

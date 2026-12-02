@@ -12,6 +12,7 @@ from answer_evaluation import (
     RubricAssessment,
     create_groq_client,
     create_hosted_client,
+    create_luna_client,
     evaluate_answer,
     generate_follow_up_question,
     select_follow_up,
@@ -92,7 +93,7 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
     assert json.loads(first["messages"][1]["content"])["answer"] == ANSWER
     assert "Previous attempt failed validation" in retry["messages"][0]["content"]
 
-    capped = select_follow_up(evaluation, follow_ups_asked=2, interviewer_turns=1)
+    capped = select_follow_up(evaluation, follow_ups_asked=1, interviewer_turns=1)
     assert generate_follow_up_question(capped, QUESTION, ANSWER, client=client) is None
     assert create.call_count == 3
 
@@ -199,5 +200,84 @@ def test_rate_limit_fallback_chain(
     ]
     assert attempts == ([] if hosted else groq_attempts) + [
         ("generativelanguage.googleapis.com", "gemini-3.1-flash-lite", "Bearer test-gemini"),
+        *(
+            [("generativelanguage.googleapis.com", "gemini-3.5-flash-lite", "Bearer test-gemini")]
+            if hosted
+            else []
+        ),
         ("router.huggingface.co", "Qwen/Qwen3-32B", "Bearer test-hf"),
     ]
+
+
+def test_streamed_question_recovers_from_empty_primary_stream():
+    attempts, previews = [], []
+
+    def respond(request):
+        assert json.loads(request.content)["stream"] is True
+        attempts.append(request.url.host)
+        chunks = []
+        if len(attempts) == 2:
+            for text, finish in [('{"question":"How', None), (' did you test it?"}', "stop")]:
+                chunk = {
+                    "id": "test",
+                    "model": "fixture",
+                    "object": "chat.completion.chunk",
+                    "created": 0,
+                    "choices": [{"index": 0, "delta": {"content": text}, "finish_reason": finish}],
+                }
+                chunks.append("data: " + json.dumps(chunk))
+        chunks.append("data: [DONE]")
+        return Response(
+            200,
+            headers={"Content-Type": "text/event-stream"},
+            text="\n\n".join(chunks) + "\n\n",
+        )
+
+    config = {"GEMINI_API_KEY": "test-key", "HF_TOKEN": "test-token"}
+    with create_hosted_client(
+        config=config, http_client=Client(transport=MockTransport(respond))
+    ) as client:
+        client.on_question_preview = previews.append
+        decision = FollowUpDecision(action="targeted", target="testing", reason="Missing detail.")
+        question = generate_follow_up_question(decision, QUESTION, ANSWER, client=client)
+    assert len(attempts) == 2
+    assert previews == ["How", "How did you test it?"]
+    assert question == previews[-1]
+
+
+def test_luna_uses_openai_key_and_luna_model(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    with create_luna_client() as client:
+        assert client.api_key == "test-openai"
+        assert str(client.base_url) == "https://api.openai.com/v1/"
+        assert client.interview_model == "gpt-6-luna"
+    monkeypatch.delenv("OPENAI_API_KEY")
+    with pytest.raises(EvaluationError, match="OPENAI_API_KEY"):
+        create_luna_client()
+
+
+@pytest.mark.parametrize(
+    "status,code",
+    [
+        (401, "invalid_api_key"),
+        (403, "permission_denied"),
+        (404, "model_not_found"),
+        (429, "insufficient_quota"),
+    ],
+)
+def test_luna_reports_configuration_failures_without_provider_details(status, code):
+    def reject(_request):
+        return Response(
+            status, json={"error": {"code": code, "message": "private provider message"}}
+        )
+
+    with create_luna_client(
+        config={"OPENAI_API_KEY": "fixture-key"},
+        http_client=Client(transport=MockTransport(reject)),
+    ) as client:
+        with pytest.raises(EvaluationError) as failure:
+            evaluate_answer(QUESTION, ANSWER, "technical", client=client)
+    assert failure.value.kind == "configuration"
+    assert "private provider message" not in str(failure.value)

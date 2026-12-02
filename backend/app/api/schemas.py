@@ -5,7 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.storage.records import Feedback, Session, State
+from app.feedback.highlights import Highlight
+from app.storage.records import FeedbackBase, Session, State
 
 
 class LoginRequest(BaseModel):
@@ -18,8 +19,17 @@ class LoginResponse(BaseModel):
     user_id: str
 
 
+class ResumeOpenerRequest(BaseModel):
+    topic: Literal["project", "service", "work"] | None = None
+    resume_text: str = Field(default="", max_length=12000)
+
+
 class AnswerRequest(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
+
+
+class StreamAnswerRequest(AnswerRequest):
+    expected_turn: int = Field(ge=0, le=12)
 
 
 class NextItem(BaseModel):
@@ -55,10 +65,24 @@ class EndResponse(BaseModel):
     state: State
 
 
+class FeedbackQuestion(BaseModel):
+    number: int
+    kind: Literal["question", "follow_up"]
+    text: str
+
+
+class InterviewFeedback(FeedbackBase):
+    can_retry: bool
+    practice_tips: list[str]
+    glows: list[Highlight]
+    grows: list[Highlight]
+    questions: list[FeedbackQuestion]
+
+
 class FeedbackResponse(BaseModel):
     session_id: str
     state: State
-    feedback: Feedback
+    feedback: InterviewFeedback
 
 
 def current_item(session: Session) -> NextItem | None:
