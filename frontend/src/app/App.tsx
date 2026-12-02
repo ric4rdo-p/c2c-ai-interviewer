@@ -594,13 +594,13 @@ function App() {
                     {error && <p role="alert">{error}</p>}
                   </div>
                 )}
-                {(feedback.dimensions.length > 0 ||
-                  feedback.grows?.length > 0) && (
+                {(feedback.glows?.length > 0 || feedback.grows?.length > 0) && (
                   <div className="score-list">
-                    {(["glows", "grows"] as const).map((kind) => (
-                      <section key={kind} className="score-card">
-                        <h2>{kind === "glows" ? "Glows" : "Grows"}</h2>
-                        {feedback[kind]?.length ? (
+                    {(["glows", "grows"] as const)
+                      .filter((kind) => feedback[kind]?.length)
+                      .map((kind) => (
+                        <section key={kind} className="score-card">
+                          <h2>{kind === "glows" ? "Glows" : "Grows"}</h2>
                           <ul className="feedback-points">
                             {feedback[kind].map((item) => (
                               <li key={item.text}>
@@ -624,15 +624,8 @@ function App() {
                               </li>
                             ))}
                           </ul>
-                        ) : (
-                          <p>
-                            {kind === "glows"
-                              ? "There isn’t enough repeated evidence to highlight a consistent strength yet."
-                              : "No specific next step was recorded for this interview."}
-                          </p>
-                        )}
-                      </section>
-                    ))}
+                        </section>
+                      ))}
                   </div>
                 )}
                 {feedback.dimensions.length > 0 && (

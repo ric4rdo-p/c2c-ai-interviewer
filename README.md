@@ -12,7 +12,7 @@ Early development. The current goal is a text-only prototype of the full intervi
 
 1. **Setup.** Sign in and optionally upload a résumé for a personalized opener.
 2. **Interview.** Answer a résumé question, a behavioral question, and a technical question. Each can have one follow-up based on your answer.
-3. **Feedback.** Review consistent strengths, concrete next steps, and skill explanations with excerpts from your answers.
+3. **Feedback.** Review strengths from individual answers, concrete next steps, and skill explanations with excerpts from your answers.
 
 Every quote in the feedback is checked against the transcript automatically, so the tool never claims a student said something they didn't.
 

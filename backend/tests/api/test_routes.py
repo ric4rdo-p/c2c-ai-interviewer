@@ -293,6 +293,7 @@ def test_feedback_after_persistent_outage(client, monkeypatch):
     feedback = result.json()["feedback"]
     assert not feedback["note"] and not feedback["dimensions"] and not feedback["grows"]
     assert feedback["can_retry"] and "decision" in feedback["practice_tips"][0]
+    assert len(feedback["glows"]) == 1 and feedback["glows"][0]["quote"] is None
     assert client.get(f"/sessions/{sid}/feedback").json()["feedback"] == feedback
     monkeypatch.setattr(service, "recover_missed", real_recovery)
     retried = client.post(f"/sessions/{sid}/feedback?retry_missing=true").json()["feedback"]
@@ -475,3 +476,21 @@ def test_streamed_follow_up_survives_a_later_scoring_failure(client, monkeypatch
     client.post(f"/sessions/{sid}/end").raise_for_status()
     report = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
     assert report["grows"] and not report["can_retry"]
+
+
+def test_report_saves_a_specific_glow_from_one_answer(client, monkeypatch):
+    assess = service.assess
+    example = "I tried an empty list"
+    praise = "You chose a specific case to test."
+
+    def assess_example(*args, **kwargs):
+        evaluation, wording = assess(*args, **kwargs)
+        return evaluation.model_copy(update={"glow": praise, "quotes": [example]}), wording
+
+    monkeypatch.setattr(service, "assess", assess_example)
+    sid = start(client)["session_id"]
+    client.post(f"/sessions/{sid}/answers", json={"text": f"{example} first."}).raise_for_status()
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    client.post(f"/sessions/{sid}/feedback").raise_for_status()
+    report = client.get(f"/sessions/{sid}/feedback").json()["feedback"]
+    assert report["glows"] == [{"text": praise, "turn_index": 0, "quote": example}]

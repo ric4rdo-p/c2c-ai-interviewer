@@ -51,6 +51,8 @@ class DimensionScore(BaseModel):
 
 class AnswerCoaching(BaseModel):
     turn_index: int
+    glow: str | None = None
+    glow_quote: str | None = None
     strengths: dict[str, str]
     grow: str
     has_gap: bool

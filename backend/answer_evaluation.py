@@ -261,7 +261,9 @@ Cap STAR at 3 if context clearly shows a part first appeared after a follow-up. 
 supplied criterion exactly once, using its original wording. Off-topic means substantially
 missing the question; an incomplete answer can still be relevant. Vague can be true even when
 a follow-up would add little. Give one or two distinct, short, exact quotes when possible. Give
-a specific glow, or null if there is no observable strength. Start the grow with an action the
+a specific glow for something the student did in this answer, even a small first step such as
+asking a clarifying question or naming a test. Use your first quote to show that moment.
+Use null if no specific strength is observable. Start the grow with an action the
 student can try next time. Tie it to their reasoning, decision, or outcome. Never give a question
 number or "add more detail" as the entire suggestion.
 
