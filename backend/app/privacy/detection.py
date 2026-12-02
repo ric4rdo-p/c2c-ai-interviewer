@@ -50,6 +50,7 @@ NAME_THEN_CONTACT = re.compile(
 HEADER_WORD = re.compile(r"[A-Za-zÀ-ÿ'.\-]+")
 NAME_PART = re.compile(r"[^\W\d_][\w'\-]{2,}")
 LIST_SEPARATOR = re.compile(r"[,;|\n]+")
+GPA = re.compile(r"\d\.\d{1,3}\s*/\s*\d(?:\.\d{1,3})?")  # "3.92 / 4.00", "4.6/5"
 
 
 @cache
@@ -198,5 +199,21 @@ def find_pii(text: str, kind: TextKind) -> list[RecognizerResult]:
     found = analyzer().analyze(text=text, language="en", entities=ENTITIES)
     if kind == "resume":
         found += header_names(text)
-    found = [r for r in found if not is_allowed(text[r.start : r.end])]
+    found = [
+        r
+        for r in found
+        if not is_allowed(text[r.start : r.end])
+        and not is_misread(r.entity_type, text[r.start : r.end])
+    ]
     return found + other_mentions(text, found, ignore_case=kind == "resume")
+
+
+def is_misread(entity: str, span_text: str) -> bool:
+    """Spans the models get wrong on resumes. Dropped before name parts spread, so a date
+    tagged as a name doesn't also remove every "Jun" and "Aug" on the page."""
+    if entity == "PERSON":
+        return any(c.isdigit() for c in span_text)  # "Jun 2026 - Aug 2026"; names have no digits
+    if entity == "PHONE_NUMBER":
+        digits = sum(c.isdigit() for c in span_text)
+        return digits < 7 or bool(GPA.fullmatch(span_text.strip()))  # "3.92 / 4.00"
+    return False
