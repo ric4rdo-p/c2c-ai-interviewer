@@ -2,6 +2,7 @@ import json
 from unittest.mock import Mock
 
 import pytest
+from httpx2 import Client, MockTransport, Request, Response
 from openai import OpenAI, OpenAIError
 
 from answer_evaluation import (
@@ -138,3 +139,51 @@ def test_groq_client_uses_groq_credentials(monkeypatch: pytest.MonkeyPatch) -> N
     with create_groq_client() as client:
         assert str(client.base_url) == "https://api.groq.com/openai/v1/"
         assert client.api_key == "fake-groq-key"
+
+
+@pytest.mark.parametrize("success", [True, False])
+def test_rate_limit_fallback_chain(monkeypatch: pytest.MonkeyPatch, success: bool) -> None:
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini")
+    monkeypatch.setenv("HF_TOKEN", "test-hf")
+    for variable in ("LLM_MODEL", "GEMINI_MODEL", "HF_MODEL"):
+        monkeypatch.delenv(variable, raising=False)
+    attempts = []
+
+    def respond(request: Request) -> Response:
+        body = json.loads(request.content)
+        attempts.append((request.url.host, body["model"], request.headers["authorization"]))
+        if request.url.host == "router.huggingface.co" and success:
+            assert body["response_format"] == {"type": "json_object"}
+            return Response(
+                200,
+                json={
+                    "choices": [
+                        {
+                            "finish_reason": "stop",
+                            "message": {
+                                "role": "assistant",
+                                "content": '{"question":"What did you test?"}',
+                            },
+                        }
+                    ]
+                },
+            )
+        return Response(429, json={"error": {"message": "Rate limited"}})
+
+    with create_groq_client(http_client=Client(transport=MockTransport(respond))) as client:
+        decision = FollowUpDecision(action="targeted", target="testing", reason="Missing detail.")
+        if success:
+            assert (
+                generate_follow_up_question(decision, QUESTION, ANSWER, client=client)
+                == "What did you test?"
+            )
+        else:
+            with pytest.raises(EvaluationError, match="All configured models are rate-limited"):
+                generate_follow_up_question(decision, QUESTION, ANSWER, client=client)
+    assert attempts == [
+        ("api.groq.com", "openai/gpt-oss-20b", "Bearer test-groq"),
+        ("api.groq.com", "openai/gpt-oss-120b", "Bearer test-groq"),
+        ("generativelanguage.googleapis.com", "gemini-3.1-flash-lite", "Bearer test-gemini"),
+        ("router.huggingface.co", "Qwen/Qwen3-32B", "Bearer test-hf"),
+    ]

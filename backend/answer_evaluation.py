@@ -3,13 +3,13 @@
 import json
 import os
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
 
 from httpx2 import Client
-from openai import OpenAI, OpenAIError
+from openai import OpenAI, OpenAIError, RateLimitError
 from openai.types.shared_params import ResponseFormatJSONSchema
 from pydantic import (
     BaseModel,
@@ -246,7 +246,33 @@ def create_groq_client(*, http_client: Client | None = None) -> OpenAI:
     key = os.getenv("GROQ_API_KEY", "").strip()
     if not key:
         raise EvaluationError("api", "Set GROQ_API_KEY to test with Groq.")
-    return OpenAI(api_key=key, base_url=_GROQ_BASE_URL, http_client=http_client)
+    return OpenAI(api_key=key, base_url=_GROQ_BASE_URL, http_client=http_client, max_retries=0)
+
+
+def _model_candidates(client: OpenAI, primary: str) -> Iterator[tuple[str, str, OpenAI]]:
+    yield "Groq", primary, client
+    if primary != "openai/gpt-oss-120b":
+        yield "Groq", "openai/gpt-oss-120b", client
+    for provider, key_var, model_var, default_model, url in (
+        (
+            "Gemini",
+            "GEMINI_API_KEY",
+            "GEMINI_MODEL",
+            "gemini-3.1-flash-lite",
+            "https://generativelanguage.googleapis.com/v1beta/openai/",
+        ),
+        (
+            "Hugging Face",
+            "HF_TOKEN",
+            "HF_MODEL",
+            "Qwen/Qwen3-32B",
+            "https://router.huggingface.co/v1/",
+        ),
+    ):
+        key = os.getenv(key_var, "").strip()
+        if key:
+            model = os.getenv(model_var, "").strip() or default_model
+            yield provider, model, client.copy(api_key=key, base_url=url, max_retries=0)
 
 
 def _request[Output: _StructuredModel](
@@ -258,7 +284,34 @@ def _request[Output: _StructuredModel](
     max_completion_tokens: int,
     validate: Callable[[Output], Output] | None = None,
 ) -> Output:
-    request_model = model or os.getenv("LLM_MODEL") or _DEFAULT_MODEL
+    primary = model or os.getenv("LLM_MODEL") or _DEFAULT_MODEL
+    for provider, candidate, active_client in _model_candidates(client, primary):
+        try:
+            return _request_from_model(
+                active_client,
+                candidate,
+                provider,
+                instructions,
+                data,
+                output_type,
+                max_completion_tokens,
+                validate,
+            )
+        except RateLimitError:
+            continue
+    raise EvaluationError("api", "All configured models are rate-limited. Try again later.")
+
+
+def _request_from_model[Output: _StructuredModel](
+    client: OpenAI,
+    request_model: str,
+    provider: str,
+    instructions: str,
+    data: dict[str, object],
+    output_type: type[Output],
+    max_completion_tokens: int,
+    validate: Callable[[Output], Output] | None,
+) -> Output:
     request_input = json.dumps(data, ensure_ascii=False)
     response_format: ResponseFormatJSONSchema = {
         "type": "json_schema",
@@ -269,6 +322,16 @@ def _request[Output: _StructuredModel](
         },
     }
     validation_issue = ""
+    options = {
+        "reasoning_effort": "low",
+        "max_completion_tokens": max_completion_tokens,
+        "response_format": response_format,
+    }
+    if provider != "Groq":
+        instructions += "\nReturn a JSON object matching this schema:\n" + json.dumps(
+            response_format["json_schema"]["schema"]
+        )
+        options = {"max_tokens": max_completion_tokens, "response_format": {"type": "json_object"}}
     for _ in range(2):
         try:
             response = client.chat.completions.create(
@@ -277,20 +340,20 @@ def _request[Output: _StructuredModel](
                     {"role": "system", "content": instructions},
                     {"role": "user", "content": request_input},
                 ],
-                max_completion_tokens=max_completion_tokens,
-                reasoning_effort="low",
-                response_format=response_format,
+                **options,
             )
+        except RateLimitError:
+            raise
         except OpenAIError:
-            raise EvaluationError("api", "The Groq request failed.") from None
+            raise EvaluationError("api", f"The {provider} request failed.") from None
 
         if not response.choices:
-            raise EvaluationError("incomplete", "Groq returned no completion choices.")
+            raise EvaluationError("incomplete", f"{provider} returned no completion choices.")
         choice = response.choices[0]
         if choice.message.refusal or choice.finish_reason == "content_filter":
-            raise EvaluationError("refusal", "Groq declined to process the request.")
+            raise EvaluationError("refusal", f"{provider} declined to process the request.")
         if choice.finish_reason != "stop":
-            raise EvaluationError("incomplete", "Groq returned an unfinished response.")
+            raise EvaluationError("incomplete", f"{provider} returned an unfinished response.")
 
         try:
             parsed = output_type.model_validate_json(choice.message.content or "", context="groq")

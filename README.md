@@ -71,6 +71,20 @@ python -m streamlit run backend/answer_evaluation_demo.py --server.address 127.0
 The demo locally redacts your inputs and shows the evaluation, follow-up decision,
 and API trace. Use fictional answers for testing.
 
+After an HTTP 429, each evaluation or follow-up tries the next configured model in order.
+
+| Order | Model | Environment variable |
+| --- | --- | --- |
+| 1 | Groq GPT-OSS 20B (override with `LLM_MODEL`) | `GROQ_API_KEY` |
+| 2 | Groq GPT-OSS 120B | Same Groq key |
+| 3 | Gemini 3.1 Flash-Lite (override with `GEMINI_MODEL`) | `GEMINI_API_KEY` |
+| 4 | Hugging Face Qwen3-32B (override with `HF_MODEL`) | `HF_TOKEN` with Inference Providers permission |
+
+Set optional keys before starting Streamlit. The app skips providers whose key is missing.
+For zero-cost testing, use a Gemini free-tier project and a Hugging Face account with
+available included credits and paid usage disabled. [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
+and [Hugging Face credits](https://huggingface.co/docs/inference-providers/pricing).
+
 #### Run the evaluator directly
 
 Use the same dependencies and set `GROQ_API_KEY` in the shell environment. The standalone

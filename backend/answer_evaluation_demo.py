@@ -131,10 +131,12 @@ def show_trace(calls: list[ApiCall]) -> None:
 def main() -> None:
     st.set_page_config(page_title="HireWheel Evaluation", layout="wide")
     st.title("HireWheel Evaluation")
-    st.caption("Live answer evaluation and follow-up selection with Groq.")
+    st.caption("Live answer evaluation and follow-up selection.")
 
     with st.sidebar:
-        st.caption("Use fictional answers. Text is redacted locally before it is sent to Groq.")
+        st.caption(
+            "Use fictional answers. Text is redacted locally before it reaches a configured provider."
+        )
         st.header("Already sent")
         interviewer_turns = st.number_input(
             "Interviewer turns", min_value=0, max_value=MAX_INTERVIEWER_TURNS, value=1
@@ -186,13 +188,12 @@ def main() -> None:
     question, answer, criteria_text, context = (value.text for value in safe_inputs)
 
     calls: list[ApiCall] = []
+    phase = "Evaluation"
 
     def record_request(request: Request) -> None:
         body = json.loads(request.content)
         body["messages"][1]["content"] = json.loads(body["messages"][1]["content"])
-        output_name = body["response_format"]["json_schema"]["name"]
-        phase = "Evaluation" if output_name == "AnswerEvaluation" else "Follow-up wording"
-        calls.append(ApiCall(phase, body))
+        calls.append(ApiCall(f"{phase} · {request.url.host} · {body['model']}", body))
 
     def record_response(response: Response) -> None:
         calls[-1].status_code = response.status_code
@@ -203,7 +204,7 @@ def main() -> None:
     evaluation_tab, follow_up_tab, trace_tab = st.tabs(["Evaluation", "Follow-up", "API trace"])
     result = decision = wording = wording_error = None
     try:
-        with st.spinner("Evaluating with Groq…"):
+        with st.spinner("Evaluating answer…"):
             with create_groq_client(
                 http_client=DefaultHttpxClient(
                     event_hooks={"request": [record_request], "response": [record_response]},
@@ -223,6 +224,7 @@ def main() -> None:
                 decision = select_follow_up(
                     result, interviewer_turns=interviewer_turns, follow_ups_asked=follow_ups_asked
                 )
+                phase = "Follow-up wording"
                 wording = generate_follow_up_question(
                     decision,
                     question,
