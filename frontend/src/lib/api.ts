@@ -1,6 +1,7 @@
 import type {
   AnswerResponse,
   FeedbackResponse,
+  ResumeRedactionResponse,
   StartResponse,
 } from "../types/interview";
 
@@ -16,7 +17,10 @@ async function request<T>(
     response = await fetch(`${API_URL}${path}`, {
       ...init,
       headers: {
-        "Content-Type": "application/json",
+        // A file upload sets its own multipart Content-Type.
+        ...(init?.body instanceof FormData
+          ? {}
+          : { "Content-Type": "application/json" }),
         "X-Access-Code": accessCode,
         ...init?.headers,
       },
@@ -63,3 +67,12 @@ export const getFeedback = (sessionId: string, accessCode: string) =>
     accessCode,
     { method: "POST" },
   );
+
+export function redactResume(accessCode: string, file: File) {
+  const body = new FormData();
+  body.append("file", file);
+  return request<ResumeRedactionResponse>("/resumes/redact", accessCode, {
+    method: "POST",
+    body,
+  });
+}

@@ -38,3 +38,9 @@ export interface FeedbackResponse {
     note: string;
   };
 }
+
+export interface ResumeRedactionResponse {
+  redacted_text: string;
+  pages: number;
+  removed: Record<string, number>;
+}

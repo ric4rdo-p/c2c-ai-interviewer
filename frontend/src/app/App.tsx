@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import logo from "../assets/c2c-logo.svg";
+import { ResumeCheck } from "../features/resume/ResumeCheck";
 import { getFeedback, startInterview, submitAnswer } from "../lib/api";
 import type { FeedbackResponse } from "../types/interview";
 
-type Phase = "welcome" | "interview" | "feedback";
+type Phase = "welcome" | "resume" | "interview" | "feedback";
 type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
 type ChatMessage = { speaker: "interviewer" | "student"; text: string };
 
@@ -55,7 +56,8 @@ function App() {
             ? [{ speaker: "interviewer", text: result.next.text }]
             : [],
         );
-        setPhase("interview");
+        // A new interview starts with the resume check; a resumed one goes straight back in.
+        setPhase(result.turn_count === 0 ? "resume" : "interview");
       }
     } catch (reason) {
       setError(
@@ -226,6 +228,13 @@ function App() {
               )}
             </form>
           </section>
+        )}
+
+        {phase === "resume" && (
+          <ResumeCheck
+            accessCode={accessCode.trim()}
+            onContinue={() => setPhase("interview")}
+          />
         )}
 
         {phase === "interview" && (
