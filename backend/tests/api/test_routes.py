@@ -199,6 +199,31 @@ def test_end_then_feedback_completes_session(client):
     assert client.get(f"/sessions/{sid}/feedback").json() == body
 
 
+def test_provider_failure_then_retry_keeps_feedback_and_usage_consistent(client, monkeypatch):
+    sid = start(client)["session_id"]
+    path = f"/sessions/{sid}/answers"
+
+    def unavailable(*_args, **_kwargs):
+        raise service.EvaluationError("api", "private provider message")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(service, "assess", unavailable)
+        response = client.post(path, json={"text": "I tested the change."})
+    assert response.status_code == 503
+    assert "private provider message" not in response.text
+    assert client.get(f"/sessions/{sid}").json()["turn_count"] == 0
+    assert client.post(path, json={"text": "I tested the change."}).status_code == 200
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    feedback = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
+    dimension = feedback["dimensions"][0]
+    assert dimension["dimension"] == "communication"
+    assert dimension["evidence"][0]["turn_index"] == 0
+    assert dimension["evidence"][0]["quote"] in "I tested the change."
+    stored = client.app.state.repository.get(sid)
+    assert len(stored.llm_calls) == 2
+    assert all(call.model == "gemini-3.1-flash-lite" for call in stored.llm_calls)
+
+
 def test_get_feedback_changes_nothing(client):
     sid = start(client)["session_id"]
     client.post(f"/sessions/{sid}/end")

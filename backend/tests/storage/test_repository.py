@@ -115,7 +115,7 @@ def test_one_open_session_per_student():
 def test_relative_sqlite_path_is_inside_backend(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # start the app from some other folder
     url = Settings(_env_file=None, database_url="sqlite:///data/x.db").database_url
-    assert url == f"sqlite:///{BACKEND_DIR / 'data' / 'x.db'}"
+    assert sa.engine.make_url(url).database == str(BACKEND_DIR / "data" / "x.db")
 
 
 def test_turns_and_calls_are_rows_you_can_query(tmp_path, monkeypatch):

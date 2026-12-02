@@ -5,15 +5,7 @@ from typing import Literal
 
 from app.core.settings import Settings
 from app.interview.questions import Bank, pick_question
-from app.privacy.redaction import RedactedText
-from app.storage.records import Session, Turn
-
-
-@dataclass(frozen=True)
-class Analysis:
-    on_topic: bool
-    completeness: Literal["weak", "partial", "strong"]
-    notes: str
+from app.storage.records import Session
 
 
 @dataclass(frozen=True)
@@ -23,25 +15,18 @@ class NextMove:
     question_id: str | None = None
 
 
-def analyze_answer(answer: RedactedText, turn: Turn) -> Analysis:
-    """STUB: fixed analysis. The real version calls the LLM provider."""
-    return Analysis(on_topic=True, completeness="partial", notes="stub analysis")
-
-
-def next_move(session: Session, analysis: Analysis, bank: Bank, settings: Settings) -> NextMove:
-    """STUB rules: stop at the turn cap, follow up unless the answer was strong and the
-    follow-up cap allows, otherwise move to the next planned question or end."""
+def next_move(session: Session, wording: str | None, bank: Bank, settings: Settings) -> NextMove:
     if session.turn_count >= settings.max_turns:
         return NextMove("end")
-    if analysis.completeness != "strong" and _follow_ups_so_far(session) < settings.max_follow_ups:
-        return NextMove("follow_up", "Can you tell me more about that? (placeholder follow-up)")
+    if wording and follow_ups_so_far(session) < settings.max_follow_ups:
+        return NextMove("follow_up", wording)
     question = pick_question(session, bank, settings)
     if question is None:
         return NextMove("end")
     return NextMove("question", question.text, question.id)
 
 
-def _follow_ups_so_far(session: Session) -> int:
+def follow_ups_so_far(session: Session) -> int:
     """Follow-ups already asked for the current question."""
     count = 0
     for turn in reversed(session.turns):

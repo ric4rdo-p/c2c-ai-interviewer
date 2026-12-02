@@ -1,16 +1,29 @@
-"""Rubric scoring. Plug-in point owned by the rubric task."""
+"""Build session feedback from verified, per-answer rubric evidence."""
 
+from answer_evaluation import AnswerEvaluation
 from app.storage.records import DimensionScore, Evidence, Feedback, Session
+
+_LEVELS = ("developing", "developing", "solid", "strong")
+
+
+def include_evaluation(session: Session, evaluation: AnswerEvaluation) -> Feedback:
+    previous = score(session)
+    dimensions = {dimension.dimension: dimension for dimension in previous.dimensions}
+    for name, grade in evaluation.rubric:
+        if grade.score is None or grade.evidence is None:
+            continue
+        level = _LEVELS[grade.score - 1]
+        best = dimensions.get(name)
+        evidence = Evidence(quote=grade.evidence, turn_index=len(session.turns) - 1)
+        if best is None or _LEVELS.index(level) > _LEVELS.index(best.level):
+            dimensions[name] = DimensionScore(dimension=name, level=level, evidence=[evidence])
+        elif best.level == level:
+            dimensions[name] = best.model_copy(update={"evidence": [*best.evidence, evidence]})
+    note = " ".join(filter(None, (evaluation.glow, evaluation.grow)))
+    return Feedback(dimensions=list(dimensions.values()), note=note)
 
 
 def score(session: Session) -> Feedback:
-    """STUB: fixed example feedback quoting the first answer."""
-    answered = [(i, t.answer) for i, t in enumerate(session.turns) if t.answer]
-    evidence = [Evidence(quote=answered[0][1][:80], turn_index=answered[0][0])] if answered else []
-    return Feedback(
-        dimensions=[
-            DimensionScore(dimension="answer_structure", level="solid", evidence=evidence),
-            DimensionScore(dimension="communication_clarity", level="solid", evidence=evidence),
-        ],
-        note="Placeholder feedback from the skeleton. Real rubric scoring is not plugged in yet.",
+    return session.feedback or Feedback(
+        dimensions=[], note="No scored answer evidence is available."
     )

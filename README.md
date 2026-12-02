@@ -31,7 +31,7 @@ Users are high school students, so privacy is built into the design:
 | Frontend | React, TypeScript, Vite |
 | Backend | Python, FastAPI |
 | Storage | SQLite (SQLAlchemy + Alembic) |
-| LLM | GPT-6 Luna |
+| LLM | Hosted Gemini and Hugging Face for answer-evaluation and follow-up testing |
 | Speech-to-text | faster-whisper (tiny) |
 | Text-to-speech | Google TTS |
 | PII redaction | Presidio + spaCy + custom rules |
@@ -55,6 +55,62 @@ Setup instructions will be added once the frontend and backend are scaffolded. Y
 - Node.js 22 and npm
 
 Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`, then fill in the values.
+
+### Test answer evaluation and follow-ups
+
+Use Python 3.12. Set `GEMINI_API_KEY` or `HF_TOKEN` in the shell environment before starting the demo.
+
+Run these commands from the repository root.
+
+```sh
+python -m pip install -r backend/requirements-demo.txt
+python -m streamlit run backend/answer_evaluation_demo.py --server.address 127.0.0.1
+```
+
+The demo locally redacts your inputs and shows the evaluation, follow-up decision,
+and API trace. Use fictional answers for testing.
+
+After an HTTP 429, each evaluation or follow-up tries the next configured model in order.
+
+| Order | Model | Environment variable |
+| --- | --- | --- |
+| 1 | Gemini 3.1 Flash-Lite (override with `GEMINI_MODEL`) | `GEMINI_API_KEY` |
+| 2 | Hugging Face Qwen3-32B (override with `HF_MODEL`) | `HF_TOKEN` with Inference Providers permission |
+
+Set optional keys before starting Streamlit. The app skips providers whose key is missing.
+For zero-cost testing, use a Gemini free-tier project and a Hugging Face account with
+available included credits and paid usage disabled. [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
+and [Hugging Face credits](https://huggingface.co/docs/inference-providers/pricing).
+
+#### Run the evaluator directly
+
+Use the same dependencies and environment variables as the demo.
+
+From `backend/`, run this Python example with synthetic data. The direct evaluator
+expects its caller to redact the text before passing it in.
+
+```python
+from answer_evaluation import (
+    create_hosted_client,
+    evaluate_answer,
+    generate_follow_up_question,
+    select_follow_up,
+)
+from app.privacy.redaction import redact
+
+safe_question = redact("Tell me about a time you solved a problem on a team.", kind="answer")
+safe_answer = redact("Our robot stopped moving during practice. We fixed it together.", kind="answer")
+if safe_question.status != "ok" or safe_answer.status != "ok":
+    raise RuntimeError("Local redaction failed.")
+question, answer = safe_question.text, safe_answer.text
+
+with create_hosted_client() as client:
+    evaluation = evaluate_answer(question, answer, "behavioral", client=client)
+    decision = select_follow_up(evaluation, follow_ups_asked=0, interviewer_turns=1)
+    follow_up = generate_follow_up_question(decision, question, answer, client=client)
+    print(evaluation.model_dump())
+    print(decision.action, follow_up)
+```
 
 ## Contributing
 

@@ -9,14 +9,16 @@ import uuid
 from collections.abc import Callable
 from datetime import datetime, timedelta
 
+from answer_evaluation import EvaluationError
 from app.core.settings import Settings
 from app.feedback.quote_check import verify_quotes
-from app.feedback.scoring import score
+from app.feedback.scoring import include_evaluation, score
 from app.interview.cost import Prices, check_priced, record_llm_call, session_cost
 from app.interview.questions import Bank, pick_question
-from app.interview.rules import analyze_answer, next_move
+from app.interview.rules import follow_ups_so_far, next_move
 from app.interview.state import transition
 from app.privacy.redaction import redact
+from app.providers.hosted import assess
 from app.providers.llm import LLMResult
 from app.storage.records import LLMCall, Session, State, Turn
 from app.storage.repository import AlreadyOpen, SessionRepository
@@ -50,6 +52,10 @@ class InterviewService:
         clock: Callable[[], datetime],
     ):
         check_priced(settings.llm_model, prices)  # fail at startup, not after a paid call
+        if settings.gemini_api_key:
+            check_priced(settings.gemini_model, prices)
+        if settings.hf_token:
+            check_priced(settings.hf_model, prices)
         self._repository = repository
         self._bank = bank
         self._prices = prices
@@ -112,7 +118,31 @@ class InterviewService:
         turn.answer, turn.answered_at = redacted.text, now
         session.turn_count += 1
 
-        move = next_move(session, analyze_answer(redacted, turn), self._bank, self._settings)
+        root = next(t for t in reversed(session.turns) if t.kind == "question")
+        category = next(
+            (
+                category
+                for category, questions in self._bank.items()
+                if any(q.id == root.question_id for q in questions)
+            ),
+            "behavioral",
+        )
+        count = follow_ups_so_far(session)
+        try:
+            evaluation, wording = assess(
+                redacted,
+                turn.text,
+                category,
+                root.text,
+                count,
+                session.turn_count,
+                self._settings,
+                lambda result, purpose: self.record_llm_call(session, result, purpose),
+            )
+        except EvaluationError as error:
+            raise AnswerNotProcessed("Evaluation unavailable. Please retry this answer.") from error
+        session.feedback = include_evaluation(session, evaluation)
+        move = next_move(session, wording, self._bank, self._settings)
         if move.kind == "end":
             self._move(session, State.AWAITING_FEEDBACK)
         else:
