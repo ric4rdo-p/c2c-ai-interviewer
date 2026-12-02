@@ -4,6 +4,8 @@ import { QuestionStage } from "../features/interview/QuestionStage";
 import { Dashboard } from "../features/dashboard/Dashboard";
 import { codyMood } from "../features/interview/cody";
 import { LoginForm } from "../features/login/LoginForm";
+import { FeedbackCelebration } from "../features/feedback/FeedbackCelebration";
+import { LoginLoading } from "../features/login/LoginLoading";
 import { Landing } from "../features/landing/Landing";
 import { ResumeCheck } from "../features/resume/ResumeCheck";
 import {
@@ -25,6 +27,7 @@ import type {
 type Phase =
   | "loading"
   | "welcome"
+  | "entering"
   | "dashboard"
   | "resume"
   | "interview"
@@ -37,6 +40,8 @@ const MAX_ANSWER_LENGTH = 5000;
 // The counter only appears near the limit, where it helps.
 const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
 const LOGIN_ENDED = "Your login has ended. Please log in again.";
+// How long Cody's hello shows after logging in, before the dashboard.
+const LOGIN_LOADING_MS = 1000;
 
 // This only changes the avatar; typing is available as soon as the question arrives.
 const ASK_MS = 1800;
@@ -97,6 +102,13 @@ function App() {
         setPhase("welcome");
       });
   }, []);
+
+  // Cody says hello for a moment after logging in, then the dashboard appears.
+  useEffect(() => {
+    if (phase !== "entering") return;
+    const timer = setTimeout(() => setPhase("dashboard"), LOGIN_LOADING_MS);
+    return () => clearTimeout(timer);
+  }, [phase]);
 
   // Each new question: Cody asks it for a moment, then it's the student's turn.
   useEffect(() => {
@@ -214,7 +226,7 @@ function App() {
   function loggedIn(id: string) {
     setUserId(id);
     setError("");
-    setPhase("dashboard");
+    setPhase("entering");
   }
 
   async function logOut() {
@@ -375,6 +387,7 @@ function App() {
           </Landing>
         )}
 
+        {phase === "entering" && <LoginLoading />}
         {phase === "resume" && (
           <div className="with-back with-back-wide">
             {backButton}
@@ -498,6 +511,7 @@ function App() {
               </div>
             ) : (
               <>
+                <FeedbackCelebration />
                 <div className="feedback-heading">
                   <h1 id="feedback-title">Your feedback</h1>
                 </div>

@@ -10,6 +10,7 @@ import {
   samplePracticeDays,
 } from "./sampleData";
 import { ScoreBar } from "./ScoreBar";
+import { ScoreTrend } from "./ScoreTrend";
 
 export function HomeView() {
   const [latest, previous] = sampleInterviews;
@@ -80,6 +81,11 @@ export function HomeView() {
           </div>
         </section>
       </div>
+
+      <section className="dash-card dash-panel" aria-labelledby="trend">
+        <h2 id="trend">Rubric scores over time</h2>
+        <ScoreTrend />
+      </section>
     </>
   );
 }
