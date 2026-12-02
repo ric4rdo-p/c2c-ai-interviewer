@@ -19,14 +19,17 @@ def assess(
     answer: RedactedText,
     question: str,
     category: str,
-    original_question: str,
+    prior_exchange: str,
     follow_ups: int,
     turns: int,
     settings: Settings,
     record: Callable[[LLMResult, str], object],
+    *,
+    story_question: bool,
+    preview: Callable[[str], None] | None = None,
 ) -> tuple[AnswerEvaluation, str | None]:
     safe_question = redact(question, kind="answer")
-    context = redact(original_question if follow_ups else "", kind="answer")
+    context = redact(prior_exchange, kind="answer")
     if not isinstance(answer, RedactedText) or any(
         value.status != "ok" for value in (answer, safe_question, context)
     ):
@@ -42,11 +45,13 @@ def assess(
             record(LLMResult("", model, inputs, outputs), purpose)
 
         client.on_usage = track
+        client.on_question_preview = preview
         evaluation = evaluate_answer(
             safe_question.text,
             answer.text,
             "technical" if category == "technical" else "behavioral",
             context=context.text,
+            star_applicable=story_question,
             client=client,
         )
         if turns >= settings.max_turns or follow_ups >= settings.max_follow_ups:
@@ -54,7 +59,15 @@ def assess(
         decision = select_follow_up(
             evaluation, follow_ups_asked=follow_ups, interviewer_turns=turns
         )
-        wording = generate_follow_up_question(
-            decision, safe_question.text, answer.text, client=client, context=context.text
-        )
+        # Keep behavioral questions focused. A complete story can suggest interesting
+        # details to explore without leaving any evidence missing.
+        if category == "behavioral" and decision.action == "probe":
+            return evaluation, None
+        try:
+            wording = generate_follow_up_question(
+                decision, safe_question.text, answer.text, client=client, context=context.text
+            )
+        except EvaluationError:
+            # The answer already has a valid evaluation. Advance with its evidence intact.
+            wording = None
         return evaluation, wording

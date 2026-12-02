@@ -20,7 +20,7 @@ from app.interview.state import transition
 from app.privacy.redaction import redact
 from app.providers.hosted import assess
 from app.providers.llm import LLMResult
-from app.storage.records import LLMCall, Session, State, Turn
+from app.storage.records import Feedback, LLMCall, Session, State, Turn
 from app.storage.repository import AlreadyOpen, SessionRepository
 
 log = logging.getLogger("ai_interviewer")
@@ -94,6 +94,18 @@ class InterviewService:
             return existing, True
         return session, False
 
+    def resume_opener(self, session_id: str, student_id: str, topic: str) -> Turn:
+        session = self.get(session_id, student_id)
+        turn = session.open_turn()
+        if session.state != State.IN_PROGRESS or session.turn_count or turn is None:
+            raise ActionNotAllowed("the opening question has already been answered")
+        for question in self._bank.get("behavioral", []):
+            if question.id == turn.question_id and topic in question.resume_prompts:
+                turn.text = question.resume_prompts[topic]
+                self._save(session)
+                break
+        return turn
+
     def get(self, session_id: str, student_id: str) -> Session:
         """Load one of the student's sessions. Sessions never time out."""
         session = self._repository.get(session_id)
@@ -101,8 +113,18 @@ class InterviewService:
             raise SessionNotFound("session not found")
         return session
 
-    def answer(self, session_id: str, student_id: str, text: str) -> Session:
+    def answer(
+        self,
+        session_id: str,
+        student_id: str,
+        text: str,
+        *,
+        expected_turn: int | None = None,
+        preview: Callable[[str], None] | None = None,
+    ) -> Session:
         session = self.get(session_id, student_id)
+        if expected_turn is not None and session.turn_count != expected_turn:
+            raise ActionNotAllowed("this interview already advanced")
         if session.state != State.IN_PROGRESS:
             raise ActionNotAllowed(f"session is {session.state.value}, not in_progress")
         turn = session.open_turn()
@@ -119,29 +141,48 @@ class InterviewService:
         session.turn_count += 1
 
         root = next(t for t in reversed(session.turns) if t.kind == "question")
-        category = next(
-            (
-                category
-                for category, questions in self._bank.items()
-                if any(q.id == root.question_id for q in questions)
-            ),
-            "behavioral",
+        question = next(
+            (q for questions in self._bank.values() for q in questions if q.id == root.question_id),
+            None,
         )
         count = follow_ups_so_far(session)
+        prior_turns = session.turns[-count - 1 : -1] if count else []
+        context = "\n".join(f"Question: {t.text}\nAnswer: {t.answer}" for t in prior_turns)
+        if preview and (
+            count >= self._settings.max_follow_ups or session.turn_count >= self._settings.max_turns
+        ):
+            planned = next_move(session, None, self._bank, self._settings)
+            preview(planned.text or "Thanks for your time. Let’s look at your interview feedback.")
         try:
             evaluation, wording = assess(
                 redacted,
                 turn.text,
-                category,
-                root.text,
+                question.category if question else "behavioral",
+                context,
                 count,
                 session.turn_count,
                 self._settings,
                 lambda result, purpose: self.record_llm_call(session, result, purpose),
+                preview=preview,
+                story_question=question is None
+                or question.story_question
+                or root.text in question.resume_prompts.values(),
             )
         except EvaluationError as error:
-            raise AnswerNotProcessed("Evaluation unavailable. Please retry this answer.") from error
-        session.feedback = include_evaluation(session, evaluation)
+            log.warning(
+                "session %s turn %d evaluation unavailable (%s)",
+                session.session_id,
+                session.turn_count,
+                error.kind,
+            )
+            wording = None
+            feedback = session.feedback or Feedback(dimensions=[])
+            note = f"Turn {session.turn_count}: Scoring was unavailable for this answer."
+            session.feedback = feedback.model_copy(
+                update={"note": "\n".join(filter(None, (feedback.note, note)))}
+            )
+        else:
+            session.feedback = include_evaluation(session, evaluation)
         move = next_move(session, wording, self._bank, self._settings)
         if move.kind == "end":
             self._move(session, State.AWAITING_FEEDBACK)

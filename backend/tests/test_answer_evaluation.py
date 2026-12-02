@@ -201,3 +201,39 @@ def test_rate_limit_fallback_chain(
         ("generativelanguage.googleapis.com", "gemini-3.1-flash-lite", "Bearer test-gemini"),
         ("router.huggingface.co", "Qwen/Qwen3-32B", "Bearer test-hf"),
     ]
+
+
+def test_streamed_question_recovers_from_empty_primary_stream():
+    attempts, previews = [], []
+
+    def respond(request):
+        assert json.loads(request.content)["stream"] is True
+        attempts.append(request.url.host)
+        chunks = []
+        if len(attempts) == 2:
+            for text, finish in [('{"question":"How', None), (' did you test it?"}', "stop")]:
+                chunk = {
+                    "id": "test",
+                    "model": "fixture",
+                    "object": "chat.completion.chunk",
+                    "created": 0,
+                    "choices": [{"index": 0, "delta": {"content": text}, "finish_reason": finish}],
+                }
+                chunks.append("data: " + json.dumps(chunk))
+        chunks.append("data: [DONE]")
+        return Response(
+            200,
+            headers={"Content-Type": "text/event-stream"},
+            text="\n\n".join(chunks) + "\n\n",
+        )
+
+    config = {"GEMINI_API_KEY": "test-key", "HF_TOKEN": "test-token"}
+    with create_hosted_client(
+        config=config, http_client=Client(transport=MockTransport(respond))
+    ) as client:
+        client.on_question_preview = previews.append
+        decision = FollowUpDecision(action="targeted", target="testing", reason="Missing detail.")
+        question = generate_follow_up_question(decision, QUESTION, ANSWER, client=client)
+    assert len(attempts) == 2
+    assert previews == ["How", "How did you test it?"]
+    assert question == previews[-1]

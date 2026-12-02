@@ -18,8 +18,16 @@ class LoginResponse(BaseModel):
     user_id: str
 
 
+class ResumeOpenerRequest(BaseModel):
+    topic: Literal["project", "service", "work"]
+
+
 class AnswerRequest(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
+
+
+class StreamAnswerRequest(AnswerRequest):
+    expected_turn: int = Field(ge=0, le=12)
 
 
 class NextItem(BaseModel):
@@ -55,10 +63,20 @@ class EndResponse(BaseModel):
     state: State
 
 
+class FeedbackQuestion(BaseModel):
+    number: int
+    kind: Literal["question", "follow_up"]
+    text: str
+
+
+class InterviewFeedback(Feedback):
+    questions: list[FeedbackQuestion]
+
+
 class FeedbackResponse(BaseModel):
     session_id: str
     state: State
-    feedback: Feedback
+    feedback: InterviewFeedback
 
 
 def current_item(session: Session) -> NextItem | None:

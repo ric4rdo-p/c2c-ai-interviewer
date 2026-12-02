@@ -7,12 +7,18 @@ import { ResumeCheck } from "../features/resume/ResumeCheck";
 import {
   ApiError,
   getFeedback,
+  getSession,
   getMe,
   logout,
   startInterview,
+  setResumeOpener,
   submitAnswer,
 } from "../lib/api";
-import type { FeedbackResponse, NextItem } from "../types/interview";
+import type {
+  FeedbackResponse,
+  NextItem,
+  ResumeTopic,
+} from "../types/interview";
 
 type Phase = "loading" | "welcome" | "resume" | "interview" | "feedback";
 type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
@@ -22,6 +28,7 @@ const MAX_ANSWER_LENGTH = 5000;
 // The counter only appears near the limit, where it helps.
 const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
 const LOGIN_ENDED = "Your login has ended. Please log in again.";
+
 // Transition timing: long enough to read Kiri's line. These pauses aren't motion, so they stay
 // for people who turn motion off; only the wipe animations stop (see styles.css).
 const ASK_MS = 1800; // Kiri "asks" a new question before showing "your turn"
@@ -29,6 +36,23 @@ const BETWEEN_MS = 1800; // the answered question wipes out and Kiri thanks the 
 const WRAP_MS = 2000; // Kiri's wrap-up before the feedback page
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+type FeedbackQuestion = FeedbackResponse["feedback"]["questions"][number];
+
+function QuestionCaption({ question }: { question?: FeedbackQuestion }) {
+  if (!question) return null;
+  return (
+    <>
+      <strong>
+        Question {question.number}
+        {question.kind === "follow_up" ? " follow-up" : ""}
+      </strong>
+      {" · "}
+      {question.text}
+      <br />
+    </>
+  );
+}
 
 function App() {
   const [phase, setPhase] = useState<Phase>("loading");
@@ -42,11 +66,18 @@ function App() {
   const [leaving, setLeaving] = useState(false);
   const [ending, setEnding] = useState(false);
   const [answer, setAnswer] = useState("");
+  const [turnCount, setTurnCount] = useState(0);
   const [feedback, setFeedback] = useState<FeedbackResponse["feedback"] | null>(
     null,
   );
+  const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const interruptedAnswer = useRef<{
+    sessionId: string;
+    turn: number;
+    text: string;
+  } | null>(null);
   const answerRef = useRef<HTMLTextAreaElement>(null);
 
   // A page refresh keeps the login: the browser still holds the cookie.
@@ -76,6 +107,13 @@ function App() {
    * removed): go back to the login form. Anything else is shown where it happened. */
   function handleError(reason: unknown, fallback: string) {
     if (reason instanceof ApiError && reason.status === 401) {
+      if (phase === "interview" && answer.trim()) {
+        interruptedAnswer.current = {
+          sessionId,
+          turn: turnCount,
+          text: answer,
+        };
+      }
       reset();
       setUserId(null);
       setError(LOGIN_ENDED);
@@ -88,8 +126,28 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      const result = await startInterview();
+      const pending = sessionStorage.getItem("pendingInterview");
+      let saved;
+      if (pending) {
+        try {
+          saved = await getSession(pending);
+        } catch (reason) {
+          if (!(reason instanceof ApiError && reason.status === 404))
+            throw reason;
+          sessionStorage.removeItem("pendingInterview");
+        }
+      }
+      const result = saved
+        ? { ...saved, next: saved.current }
+        : await startInterview();
+      const draft = interruptedAnswer.current;
+      const restoreDraft =
+        draft?.sessionId === result.session_id &&
+        draft.turn === result.turn_count;
+      if (restoreDraft) setAnswer(draft.text);
+      interruptedAnswer.current = null;
       setSessionId(result.session_id);
+      setTurnCount(result.turn_count);
       if (result.state === "complete") {
         await showFeedback(result.session_id);
       } else if (
@@ -102,10 +160,29 @@ function App() {
           showQuestion(result.next, result.turn_count === 0 ? 1 : null);
         }
         // A new interview starts with the resume check; a resumed one goes straight back in.
-        setPhase(result.turn_count === 0 ? "resume" : "interview");
+        setPhase(
+          result.turn_count === 0 && !restoreDraft ? "resume" : "interview",
+        );
       }
     } catch (reason) {
       handleError(reason, "Couldn’t start the interview. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function continueFromResume(topic: ResumeTopic | null) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      if (topic) {
+        const next = await setResumeOpener(sessionId, topic);
+        showQuestion(next, 1);
+      }
+      setPhase("interview");
+    } catch (reason) {
+      handleError(reason, "Couldn’t load the opening question. Try again.");
     } finally {
       setBusy(false);
     }
@@ -116,6 +193,7 @@ function App() {
     setFeedback(null);
     const result = await getFeedback(id);
     setFeedback(result.feedback);
+    sessionStorage.removeItem("pendingInterview");
   }
 
   function loggedIn(id: string) {
@@ -124,6 +202,8 @@ function App() {
   }
 
   async function logOut() {
+    interruptedAnswer.current = null;
+    sessionStorage.removeItem("pendingInterview");
     try {
       await logout();
     } catch {
@@ -152,8 +232,32 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      const result = await submitAnswer(sessionId, text);
+      sessionStorage.setItem("pendingInterview", sessionId);
+      let result;
+      let hasPreview = false;
+      try {
+        result = await submitAnswer(sessionId, text, turnCount, (text) => {
+          hasPreview = Boolean(text);
+          setPreview(text);
+        });
+      } catch (reason) {
+        if (reason instanceof ApiError && reason.status === 401) throw reason;
+        const saved = await getSession(sessionId);
+        if (saved.turn_count === turnCount && saved.state === "in_progress")
+          throw reason;
+        result = {
+          state: saved.state,
+          turn_count: saved.turn_count,
+          next: saved.current ?? {
+            type: "end" as const,
+            text: null,
+            question_id: null,
+          },
+        };
+      }
       setAnswer("");
+      setTurnCount(result.turn_count);
+      setPreview("");
       if (result.next.type === "end" || result.state === "awaiting_feedback") {
         setEnding(true);
         await pause(WRAP_MS);
@@ -161,18 +265,21 @@ function App() {
         await showFeedback(sessionId);
         return;
       }
-      setLeaving(true);
-      await pause(BETWEEN_MS);
+      if (!hasPreview) {
+        setLeaving(true);
+        await pause(BETWEEN_MS);
+      }
       showQuestion(
         result.next,
-        result.next.type === "question" && questionNumber !== null
-          ? questionNumber + 1
-          : questionNumber,
+        questionNumber === null || result.turn_count !== turnCount + 1
+          ? null
+          : questionNumber + Number(result.next.type === "question"),
       );
       setLeaving(false);
     } catch (reason) {
       handleError(reason, "Your answer didn’t go through. Try again.");
     } finally {
+      setPreview("");
       setBusy(false);
     }
   }
@@ -184,8 +291,10 @@ function App() {
     setQuestionNumber(null);
     setLeaving(false);
     setEnding(false);
+    setPreview("");
     setAnswer("");
     setFeedback(null);
+    setTurnCount(0);
     setError("");
   }
 
@@ -282,7 +391,10 @@ function App() {
         )}
 
         {phase === "resume" && (
-          <ResumeCheck onContinue={() => setPhase("interview")} />
+          <>
+            <ResumeCheck starting={busy} onContinue={continueFromResume} />
+            {error && <p role="alert">{error}</p>}
+          </>
         )}
 
         {phase === "interview" && question && (
@@ -305,13 +417,15 @@ function App() {
                 typing: Boolean(answer.trim()),
               })}
               label={
-                question.kind === "follow_up"
-                  ? "Follow-up"
-                  : questionNumber
-                    ? `Question ${questionNumber}`
-                    : "Question"
+                preview
+                  ? "Interviewer"
+                  : question.kind === "follow_up"
+                    ? "Follow-up"
+                    : questionNumber
+                      ? `Question ${questionNumber}`
+                      : "Question"
               }
-              text={question.text}
+              text={preview || question.text}
               questionKey={questionKey}
               leaving={leaving}
             />
@@ -326,6 +440,7 @@ function App() {
               <textarea
                 id="answer"
                 ref={answerRef}
+                disabled={busy}
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
                 maxLength={MAX_ANSWER_LENGTH}
@@ -381,12 +496,30 @@ function App() {
                 <div className="feedback-heading">
                   <h1 id="feedback-title">Your feedback</h1>
                   <p>
+                    Thanks for the conversation. That wraps up the interview.
+                  </p>
+                  <p>
                     Each rubric area shows a level and the parts of your answers
                     it’s based on.
                   </p>
                 </div>
                 {feedback.note && (
-                  <p className="feedback-note">{feedback.note}</p>
+                  <div className="feedback-note">
+                    {feedback.note
+                      .split(/\n(?=Turn \d+: )/)
+                      .map((note, index) => {
+                        const prefix = /^Turn (\d+): /.exec(note);
+                        const question = prefix
+                          ? feedback.questions?.[Number(prefix[1]) - 1]
+                          : undefined;
+                        return (
+                          <p key={index}>
+                            <QuestionCaption question={question} />
+                            {prefix ? note.slice(prefix[0].length) : note}
+                          </p>
+                        );
+                      })}
+                  </div>
                 )}
                 <div className="score-list">
                   {feedback.dimensions.map((item, index) => (
@@ -401,6 +534,9 @@ function App() {
                       </div>
                       {item.evidence.map((evidence, index) => (
                         <blockquote key={`${evidence.turn_index}-${index}`}>
+                          <QuestionCaption
+                            question={feedback.questions?.[evidence.turn_index]}
+                          />
                           “{evidence.quote}”
                         </blockquote>
                       ))}

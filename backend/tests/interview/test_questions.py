@@ -24,6 +24,8 @@ def test_empty_category_moves_on_instead_of_ending():
     ask(session, pick_question(session, BANK, settings))  # the only behavioral question
     second = pick_question(session, BANK, settings)
     assert second is not None and second.category == "technical"
+    ask(session, second)
+    assert pick_question(session, BANK, settings) is None
 
 
 def test_plan_done_returns_none():
@@ -33,10 +35,10 @@ def test_plan_done_returns_none():
     assert pick_question(session, BANK, settings) is None
 
 
-def test_students_get_different_questions_but_each_pick_is_repeatable():
+def test_students_get_the_same_ordered_demo_questions():
     settings = fake_settings(question_plan=("technical",))
     picks = {pick_question(make_session(f"s{i}"), BANK, settings).id for i in range(30)}
-    assert len(picks) > 1
+    assert picks == {"t1"}
     assert pick_question(make_session("s1"), BANK, settings) == pick_question(
         make_session("s1"), BANK, settings
     )

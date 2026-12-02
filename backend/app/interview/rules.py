@@ -23,7 +23,9 @@ def next_move(session: Session, wording: str | None, bank: Bank, settings: Setti
     question = pick_question(session, bank, settings)
     if question is None:
         return NextMove("end")
-    return NextMove("question", question.text, question.id)
+    return NextMove(
+        "question", " ".join(filter(None, (question.transition, question.text))), question.id
+    )
 
 
 def follow_ups_so_far(session: Session) -> int:

@@ -45,8 +45,8 @@ class Settings(BaseSettings):
     question_plan: tuple[str, ...] = (
         "behavioral",
         "behavioral",
-        "technical",
-        "technical",
+        "behavioral",
+        "behavioral",
         "technical",
         "technical",
     )

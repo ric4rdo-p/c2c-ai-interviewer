@@ -2,14 +2,14 @@
   "_note": "PLACEHOLDER bank for the skeleton. Replace with the question bank Zachary approves.",
   "categories": {
     "behavioral": [
-      {"id": "b1", "text": "Tell me a little about yourself.", "category": "behavioral", "difficulty": "E"},
-      {"id": "b2", "text": "Tell me about a time you were stuck on a bug or problem. What did you do?", "category": "behavioral", "difficulty": "E"},
-      {"id": "b3", "text": "Describe a disagreement with a teammate. How did you handle it?", "category": "behavioral", "difficulty": "M"},
-      {"id": "b4", "text": "Tell me about a time you had to learn something quickly. How did you approach it?", "category": "behavioral", "difficulty": "M"}
+      {"id": "b1", "story_question": false, "resume_prompts": {"project": "Choose a project from your resume. What problem were you trying to solve, and what part did you own?", "service": "Tell me about a time you helped someone through the volunteer work on your resume. What did you do?", "work": "Think about a responsibility from a job or internship on your resume. How did you handle it?"}, "text": "Tell me a little about yourself.", "category": "behavioral", "difficulty": "E"},
+      {"id": "b2", "transition": "Thanks for sharing. Let’s talk about solving a problem.", "text": "Tell me about a time you were stuck on a bug or problem. What did you do?", "category": "behavioral", "difficulty": "E"},
+      {"id": "b3", "transition": "Let’s switch to teamwork.", "text": "Describe a disagreement with a teammate. How did you handle it?", "category": "behavioral", "difficulty": "M"},
+      {"id": "b4", "transition": "Now I’d like to hear about learning something new.", "text": "Tell me about a time you had to learn something quickly. How did you approach it?", "category": "behavioral", "difficulty": "M"}
     ],
     "technical": [
-      {"id": "t1", "text": "What is a function, and why do we use them?", "category": "technical", "difficulty": "E"},
-      {"id": "t2", "text": "How would you find duplicate values in a list? Can you think of more than one approach?", "category": "technical", "difficulty": "M"},
+      {"id": "t1", "transition": "Let’s switch gears to a couple of technical questions.", "text": "What is a function, and why do we use them?", "category": "technical", "difficulty": "E"},
+      {"id": "t2", "transition": "Let’s try a practical example.", "text": "How would you find duplicate values in a list? Can you think of more than one approach?", "category": "technical", "difficulty": "M"},
       {"id": "t3", "text": "What's the difference between a stack and a queue? Give a real-world example of each.", "category": "technical", "difficulty": "M"},
       {"id": "t4", "text": "What does Big-O notation describe? Why does it matter?", "category": "technical", "difficulty": "M"}
     ]

@@ -8,7 +8,7 @@ from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
 
-from httpx2 import Client
+from httpx2 import Client, HTTPError
 from openai import OpenAI, OpenAIError, RateLimitError
 from openai.types.shared_params import ResponseFormatJSONSchema
 from pydantic import (
@@ -22,6 +22,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+from pydantic_core import from_json
 
 QuestionType = Literal["behavioral", "technical"]
 Score = Annotated[int, Field(ge=1, le=4)]
@@ -227,7 +228,11 @@ contribution, an important outcome, or the reasoning behind a technical solution
 specificity gap if an example is needed to assess what happened or how the student reasoned.
 Return a probe only for an exact answer detail that would reveal something valuable if explored.
 Use null for minor or implied omissions, points already covered or asked about, and project
-mentions with no meaningful angle.
+mentions with no meaningful angle. For a behavioral question, judge the behavior asked about.
+When the interviewer moves on, accept any unresolved gap without criticizing the student or
+mentioning internal limits. Leave suggestions for the feedback. Never promise another follow-up.
+A missing programming language, library, or algorithm is not a material gap in a complete story.
+For an introduction, look for interests or motivation rather than demanding a STAR story.
 """
 
 _WORDING_INSTRUCTIONS = """\
@@ -263,6 +268,7 @@ class HostedClient(OpenAI):
     """Client for the configured hosted interview models."""
 
     routes: tuple[tuple[str, str, str, str], ...]
+    on_question_preview: Callable[[str], None] | None = None
     on_usage: Callable[[str, int, int, str], None] | None = None
 
 
@@ -278,7 +284,9 @@ def create_hosted_client(
     if not routes:
         raise EvaluationError("api", "Set GEMINI_API_KEY or HF_TOKEN before starting the server.")
     _, _, key, url = routes[0]
-    client = HostedClient(api_key=key, base_url=url, http_client=http_client, max_retries=0)
+    client = HostedClient(
+        api_key=key, base_url=url, http_client=http_client, max_retries=0, timeout=30.0
+    )
     client.routes = routes
     return client
 
@@ -295,6 +303,7 @@ def _model_candidates(client: OpenAI, primary: str) -> Iterator[tuple[str, str, 
     if isinstance(client, HostedClient):
         for provider, model, key, url in client.routes:
             route = client.copy(api_key=key, base_url=url)
+            route.on_question_preview = client.on_question_preview
             route.on_usage = client.on_usage
             yield provider, model, route
         return
@@ -317,6 +326,7 @@ def _request[Output: _StructuredModel](
     max_completion_tokens: int,
     validate: Callable[[Output], Output] | None = None,
 ) -> Output:
+    last_failure = None
     primary = model or os.getenv("LLM_MODEL") or _DEFAULT_MODEL
     for provider, candidate, active_client in _model_candidates(client, primary):
         try:
@@ -332,6 +342,12 @@ def _request[Output: _StructuredModel](
             )
         except RateLimitError:
             continue
+        except EvaluationError as error:
+            if not isinstance(client, HostedClient) or error.kind == "refusal":
+                raise
+            last_failure = error
+    if last_failure is not None:
+        raise last_failure
     raise EvaluationError("api", "All configured models are rate-limited. Try again later.")
 
 
@@ -367,17 +383,44 @@ def _request_from_model[Output: _StructuredModel](
         options = {"max_tokens": max_completion_tokens, "response_format": {"type": "json_object"}}
     for _ in range(2):
         try:
-            response = client.chat.completions.create(
-                model=request_model,
-                messages=[
-                    {"role": "system", "content": instructions},
-                    {"role": "user", "content": request_input},
-                ],
-                **options,
-            )
+            messages = [
+                {"role": "system", "content": instructions},
+                {"role": "user", "content": request_input},
+            ]
+            preview = getattr(client, "on_question_preview", None)
+            if isinstance(client, HostedClient) and preview and output_type is _FollowUpQuestion:
+                with client.chat.completions.stream(
+                    model=request_model,
+                    messages=messages,
+                    **options,
+                    stream_options={"include_usage": True},
+                ) as stream:
+                    received_chunk = False
+                    for event in stream:
+                        received_chunk = True
+                        if event.type == "content.delta":
+                            try:
+                                data_so_far = from_json(
+                                    event.snapshot, allow_partial="trailing-strings"
+                                )
+                            except ValueError:
+                                continue
+                            if isinstance(data_so_far, dict):
+                                fragment = data_so_far.get("question")
+                                if isinstance(fragment, str) and 0 < len(fragment) <= 500:
+                                    preview(fragment)
+                    if not received_chunk:
+                        raise EvaluationError("incomplete", f"{provider} returned an empty stream.")
+                    response = stream.get_final_completion()
+            else:
+                response = client.chat.completions.create(
+                    model=request_model,
+                    messages=messages,
+                    **options,
+                )
         except RateLimitError:
             raise
-        except OpenAIError:
+        except (OpenAIError, HTTPError):
             raise EvaluationError("api", f"The {provider} request failed.") from None
 
         if isinstance(client, HostedClient) and client.on_usage and response.usage:

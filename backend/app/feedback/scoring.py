@@ -20,7 +20,10 @@ def include_evaluation(session: Session, evaluation: AnswerEvaluation) -> Feedba
         elif best.level == level:
             dimensions[name] = best.model_copy(update={"evidence": [*best.evidence, evidence]})
     note = " ".join(filter(None, (evaluation.glow, evaluation.grow)))
-    return Feedback(dimensions=list(dimensions.values()), note=note)
+    notes = [previous.note] if session.feedback and previous.note else []
+    if note:
+        notes.append(f"Turn {session.turn_count}: {note}")
+    return Feedback(dimensions=list(dimensions.values()), note="\n".join(notes))
 
 
 def score(session: Session) -> Feedback:

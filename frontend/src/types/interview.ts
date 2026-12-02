@@ -1,3 +1,4 @@
+export type ResumeTopic = "project" | "service" | "work";
 export type TurnType = "question" | "follow_up" | "end";
 export type SessionState =
   | "created"
@@ -30,6 +31,11 @@ export interface FeedbackResponse {
   session_id: string;
   state: SessionState;
   feedback: {
+    questions: Array<{
+      number: number;
+      kind: "question" | "follow_up";
+      text: string;
+    }>;
     dimensions: Array<{
       dimension: string;
       level: "developing" | "solid" | "strong";
