@@ -54,6 +54,7 @@ Tests use Vitest and React Testing Library. Mock the API client. Test what the u
 - Install: `npm ci`
 - Run: `npm run dev`
 - Build: `npm run build`
+- Landing page motion tests (Node 22.6+): `node --experimental-strip-types --test tests/storyMotion.test.mjs`
 - Lint: `npm run lint`
 - Format: `npm run format`
 - Format check: `npm run format:check`

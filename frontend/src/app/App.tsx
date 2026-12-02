@@ -4,6 +4,9 @@ import { QuestionStage } from "../features/interview/QuestionStage";
 import { Dashboard } from "../features/dashboard/Dashboard";
 import { codyMood } from "../features/interview/cody";
 import { LoginForm } from "../features/login/LoginForm";
+import { FeedbackCelebration } from "../features/feedback/FeedbackCelebration";
+import { LoginLoading } from "../features/login/LoginLoading";
+import { Landing } from "../features/landing/Landing";
 import { ResumeCheck } from "../features/resume/ResumeCheck";
 import {
   ApiError,
@@ -24,6 +27,7 @@ import type {
 type Phase =
   | "loading"
   | "welcome"
+  | "entering"
   | "dashboard"
   | "resume"
   | "interview"
@@ -36,6 +40,8 @@ const MAX_ANSWER_LENGTH = 5000;
 // The counter only appears near the limit, where it helps.
 const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
 const LOGIN_ENDED = "Your login has ended. Please log in again.";
+// How long Cody's hello shows after logging in, before the dashboard.
+const LOGIN_LOADING_MS = 1000;
 
 // This only changes the avatar; typing is available as soon as the question arrives.
 const ASK_MS = 1800;
@@ -96,6 +102,13 @@ function App() {
         setPhase("welcome");
       });
   }, []);
+
+  // Cody says hello for a moment after logging in, then the dashboard appears.
+  useEffect(() => {
+    if (phase !== "entering") return;
+    const timer = setTimeout(() => setPhase("dashboard"), LOGIN_LOADING_MS);
+    return () => clearTimeout(timer);
+  }, [phase]);
 
   // Each new question: Cody asks it for a moment, then it's the student's turn.
   useEffect(() => {
@@ -213,7 +226,7 @@ function App() {
   function loggedIn(id: string) {
     setUserId(id);
     setError("");
-    setPhase("dashboard");
+    setPhase("entering");
   }
 
   async function logOut() {
@@ -367,70 +380,14 @@ function App() {
     <div className="page-shell">
       {topbar}
 
-      <main>
+      <main className={phase === "welcome" ? "landing-main" : undefined}>
         {phase === "welcome" && (
-          <section className="welcome-layout" aria-labelledby="welcome-title">
-            <div className="welcome-copy">
-              <h1 id="welcome-title">
-                Practice your internship interview before the real one.
-              </h1>
-              <p className="intro">
-                There’s no timer, and your scores are never used for internship
-                placement.
-              </p>
-            </div>
-            <figure className="welcome-steps">
-              <figcaption>How it works, with an example</figcaption>
-              <ol className="steps">
-                <li className="reveal" style={{ "--i": 0 } as CSSProperties}>
-                  <span className="step-label">1. You get a question</span>
-                  <p>
-                    Tell me about a time you were stuck on a bug or problem.
-                    What did you do?
-                  </p>
-                </li>
-                <li className="reveal" style={{ "--i": 1 } as CSSProperties}>
-                  <span className="step-label">
-                    2. The interviewer may follow up
-                  </span>
-                  <p>What did you learn from that, for next time?</p>
-                </li>
-                <li className="reveal" style={{ "--i": 2 } as CSSProperties}>
-                  <span className="step-label">
-                    3. Feedback quotes your answers
-                  </span>
-                  <p>Answer structure: solid</p>
-                  <blockquote>
-                    “I printed the values at each step until I found where it
-                    broke.”
-                  </blockquote>
-                </li>
-              </ol>
-            </figure>
-            {userId ? (
-              <div className="start-card">
-                <h2>Ready when you are</h2>
-                <p className="field-hint">You’re logged in as {userId}.</p>
-                <button
-                  className="button button-wide"
-                  type="button"
-                  onClick={() => void begin()}
-                  disabled={busy}
-                >
-                  {busy ? "Starting…" : "Start interview"}
-                </button>
-                {error && (
-                  <p className="error-message" role="alert">
-                    {error}
-                  </p>
-                )}
-              </div>
-            ) : (
-              <LoginForm onLoggedIn={loggedIn} notice={error} />
-            )}
-          </section>
+          <Landing>
+            <LoginForm onLoggedIn={loggedIn} notice={error} />
+          </Landing>
         )}
 
+        {phase === "entering" && <LoginLoading />}
         {phase === "resume" && (
           <div className="with-back with-back-wide">
             {backButton}
@@ -554,6 +511,7 @@ function App() {
               </div>
             ) : (
               <>
+                <FeedbackCelebration />
                 <div className="feedback-heading">
                   <h1 id="feedback-title">Your feedback</h1>
                 </div>
