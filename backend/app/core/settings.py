@@ -27,8 +27,11 @@ class Settings(BaseSettings):
     questions_path: Path = BACKEND_DIR / "content" / "questions.json"
     prices_path: Path = BACKEND_DIR / "content" / "llm_prices.json"
     frontend_origin: str | None = None  # the only origin CORS allows; unset allows none
-    # Pilot access: a student sends one of these codes with every request. Empty lets no one in.
+    # Pilot access: a student enters one of these codes, with their user ID and password, to log
+    # in. Removing a code logs out everyone who used it. Empty lets no one in.
     access_codes: Annotated[frozenset[str], NoDecode] = frozenset()
+    login_ttl_hours: int = Field(default=8, ge=1, le=24 * 7)  # how long a login lasts
+    cookie_secure: bool = False  # true once the app is served over HTTPS
     llm_model: str = "gpt-6-luna"  # must have an entry in the price table
     max_turns: int = Field(default=12, ge=1, le=12)  # answers per session, follow-ups included
     max_follow_ups: int = Field(default=1, ge=0, le=2)  # per question

@@ -44,3 +44,7 @@ export interface ResumeRedactionResponse {
   pages: number;
   removed: Record<string, number>;
 }
+
+export interface LoginResponse {
+  user_id: string;
+}

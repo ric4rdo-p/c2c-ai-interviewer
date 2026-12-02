@@ -8,7 +8,7 @@ A runnable skeleton of the AI Interviewer backend. Every endpoint exists and ret
 
 The commands are in [AGENTS.md](AGENTS.md#commands). Set up the database before running the server.
 
-Copy `.env.example` to `.env` and set `ACCESS_CODES`. Settings are read from `backend/.env` and from environment variables with the same names (environment variables win); see `app/core/settings.py`. A relative SQLite path such as `sqlite:///./data/interviewer.db` is always relative to `backend/`, so the server and Alembic use the same file wherever they are started from.
+Copy `.env.example` to `.env` and set `ACCESS_CODES`, then create a demo account with `uv run python -m scripts.create_user`. Settings are read from `backend/.env` and from environment variables with the same names (environment variables win); see `app/core/settings.py`. A relative SQLite path such as `sqlite:///./data/interviewer.db` is always relative to `backend/`, so the server and Alembic use the same file wherever they are started from.
 
 ## Session states
 
@@ -16,10 +16,17 @@ Copy `.env.example` to `.env` and set `ACCESS_CODES`. Settings are read from `ba
 
 ## Endpoints
 
-Every request must send the student's access code in an `X-Access-Code` header (one code per student, listed in `ACCESS_CODES`). A missing or unknown code returns **401**. A student can only reach their own sessions: anyone else's return **404**, the same as a session that doesn't exist. The code is never stored or logged; sessions are filed under a hash of it.
+A student logs in once with an access code (from `ACCESS_CODES`), a user ID and a password (from `scripts.create_user`). All three must be right. Login sets an HttpOnly, `SameSite=Strict` cookie, and every other endpoint needs it; without a valid login they return **401**. A login lasts `LOGIN_TTL_HOURS` (8 by default), and removing a code from `ACCESS_CODES` ends every login made with it. Five wrong tries lock an account for 15 minutes. A POST whose `Origin` isn't `FRONTEND_ORIGIN` returns **403**.
+
+A student can only reach their own sessions: anyone else's return **404**, the same as a session that doesn't exist. Sessions are filed under a hash of the user ID. Passwords, login tokens and access codes are stored only as hashes and never logged.
+
+This login is for the demo only. HireWheel is the long-term login; it replaces `app/core/login.py`, and the rest of the app only sees the opaque student ID.
 
 | Method and path | Purpose |
 | --- | --- |
+| `POST /auth/login` | Body `{access_code, user_id, password}`. Sets the login cookie. One 401 message for any wrong part, so it never says which. |
+| `POST /auth/logout` | Ends the login and clears the cookie. |
+| `GET /auth/me` | `{user_id}` when logged in, else 401. Lets a page refresh stay logged in. |
 | `POST /sessions` | Start an interview. No body. Returns the session ID and first question. If the student has an unfinished interview, returns that one instead (`200`, `resumed: true`) with the question they were on. |
 | `GET /sessions/{id}` | Current state and progress. |
 | `POST /sessions/{id}/answers` | Submit a text answer. Returns the next question or follow-up, or `end`. |
@@ -27,7 +34,7 @@ Every request must send the student's access code in an `X-Access-Code` header (
 | `POST /sessions/{id}/feedback` | Generate feedback once the interview has ended, and move to `complete`. Calling it again returns the same feedback without rescoring. 409 if the interview has not ended or another request is already scoring it. |
 | `GET /sessions/{id}/feedback` | Read feedback that was already generated. Changes nothing. 409 until it exists. |
 
-Errors: 401 missing or invalid access code, 404 unknown session, 409 action not allowed in the current state or the session was changed by another request at the same moment (reload and retry), 422 invalid request, 503 the answer could not be processed (redaction failed; nothing was stored, so the student can send it again).
+Errors: 401 not logged in or wrong login details, 403 a POST from another origin, 404 unknown session, 409 action not allowed in the current state or the session was changed by another request at the same moment (reload and retry), 422 invalid request, 503 the answer could not be processed (redaction failed; nothing was stored, so the student can send it again).
 
 ## Replace a stub
 
@@ -63,11 +70,11 @@ Every LLM call is priced from `content/llm_prices.json` (USD per million tokens;
 
 - `redact()` runs on every answer before anything else sees it. The LLM provider accepts only `RedactedText` with status `ok`.
 - Feedback quotes that are not word for word in the transcript are removed before storing.
-- Logs contain session IDs and state changes only. Access codes are never stored or logged.
+- Logs contain session IDs, state changes and login event names only. Passwords, login tokens, access codes and typed user IDs are never logged; the database holds only their hashes.
 - Two requests at the same moment can't overwrite each other: each save checks the session's version number and is refused if another request saved first. The database also allows only one unfinished session per student. Both hold across several server processes.
 - Caps are enforced by settings validation: at most 12 answers per session and 2 follow-ups per question (default 1).
 - Only `app/storage/` touches the database. It has three tables: `sessions` (one row per interview, feedback as JSON, a version number), `turns` (one row per question and its redacted answer, keyed by session and turn number, indexed by `question_id`) and `llm_calls` (one row per LLM call with tokens and cost). Times are stored in UTC.
 
 ## Not built yet
 
-LLM calls, real follow-up rules and rubric scoring, voice, authentication through HireWheel (access codes are the pilot stand-in), and the one-interview-per-day limit.
+LLM calls, real follow-up rules and rubric scoring, voice, authentication through HireWheel (the demo login stands in for it), and the one-interview-per-day limit.
