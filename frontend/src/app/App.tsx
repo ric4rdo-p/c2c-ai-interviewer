@@ -158,7 +158,8 @@ function App() {
       setSessionId(result.session_id);
       setTurnCount(result.turn_count);
       if (result.state === "complete") {
-        await showFeedback(result.session_id);
+        // A saved report can still have answers missed during a provider outage.
+        await showFeedback(result.session_id, true);
       } else if (
         result.state === "awaiting_feedback" ||
         result.state === "scoring"

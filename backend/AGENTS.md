@@ -68,7 +68,7 @@ backend/
 Run these from `backend/`.
 
 - Install: `uv sync --locked`
-- Configure: copy `.env.example` to `.env` and set `ACCESS_CODES` (fake codes for local use)
+- Configure: copy `.env.example` to `.env` and set `ACCESS_CODES` and backend-only `OPENAI_API_KEY`
 - Set up or update the database: `uv run alembic upgrade head`
 - Create a demo account (C2C staff): `uv run python -m scripts.create_user`; reset a password with `--reset-password USER_ID`
 - Run the server: `uv run uvicorn app.main:create_app --factory --reload`

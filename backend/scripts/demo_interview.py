@@ -39,7 +39,7 @@ def main() -> int:
 
 
 def _in_process_client() -> tuple[TestClient, str]:
-    settings = Settings(_env_file=None, database_url="sqlite://", access_codes={DEMO_CODE})
+    settings = Settings(database_url="sqlite://", access_codes={DEMO_CODE})
     app = create_app(settings)
     app.state.repository.create_schema()
     return TestClient(app), app.state.logins.create_user(DEMO_PASSWORD)

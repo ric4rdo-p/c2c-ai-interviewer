@@ -220,7 +220,10 @@ def main() -> None:
                     client=client,
                 )
                 decision = select_follow_up(
-                    result, interviewer_turns=interviewer_turns, follow_ups_asked=follow_ups_asked
+                    result,
+                    interviewer_turns=interviewer_turns,
+                    follow_ups_asked=follow_ups_asked,
+                    question_type=question_type,
                 )
                 phase = "Follow-up wording"
                 wording = generate_follow_up_question(

@@ -14,6 +14,7 @@ from app.core.settings import Settings
 from app.feedback.quote_check import verify_quotes
 from app.feedback.scoring import include_evaluation, include_scores, score
 from app.interview.cost import Prices, check_priced, record_llm_call, session_cost
+from app.interview.plan import DEMO_PLAN, INTERVIEW_MODEL, InterviewPlan
 from app.interview.questions import Bank, pick_question, resume_question
 from app.interview.rules import can_follow_up, follow_ups_so_far, next_move
 from app.interview.state import transition
@@ -42,6 +43,10 @@ class AnswerNotProcessed(Exception):
     """Redaction failed, so the answer was not stored. The student can submit it again."""
 
 
+class InterviewUnavailable(Exception):
+    """The provider could not finish the requested interview operation."""
+
+
 class InterviewService:
     def __init__(
         self,
@@ -50,12 +55,14 @@ class InterviewService:
         prices: Prices,
         settings: Settings,
         clock: Callable[[], datetime],
+        plan: InterviewPlan = DEMO_PLAN,
     ):
-        check_priced(settings.llm_model, prices)  # fail at startup, not after a paid call
+        check_priced(INTERVIEW_MODEL, prices)  # fail at startup, not after a paid call
         self._repository = repository
         self._bank = bank
         self._prices = prices
         self._settings = settings
+        self._plan = plan
         self._now = clock
 
     def start(self, student_id: str) -> tuple[Session, bool]:
@@ -73,7 +80,7 @@ class InterviewService:
             started_at=now,
             updated_at=now,
         )
-        question = pick_question(session, self._bank, self._settings)
+        question = pick_question(session, self._bank, self._plan)
         if question is None:
             raise NoQuestions("no questions available")
         session.turns.append(
@@ -152,8 +159,8 @@ class InterviewService:
         count = follow_ups_so_far(session)
         prior_turns = session.turns[-count - 1 : -1] if count else []
         context = "\n".join(f"Question: {t.text}\nAnswer: {t.answer}" for t in prior_turns)
-        allow_follow_up = can_follow_up(session, self._settings)
-        planned = next_move(session, None, self._bank, self._settings)
+        allow_follow_up = can_follow_up(session, self._plan)
+        planned = next_move(session, None, self._bank, self._plan)
         next_prompt = planned.text or "Thanks for your time. Let’s look at your interview feedback."
         if preview and not allow_follow_up:
             preview(next_prompt)
@@ -182,6 +189,16 @@ class InterviewService:
                 session.turn_count,
                 error.kind,
             )
+            if error.kind == "configuration":
+                raise InterviewUnavailable(
+                    "The interview service cannot access Luna. Check the backend OPENAI_API_KEY, "
+                    "model access and quota, then retry this answer."
+                ) from error
+            if allow_follow_up and error.kind != "refusal":
+                raise InterviewUnavailable(
+                    "The interviewer could not finish this turn. Your question is still open. "
+                    "Try sending your answer again."
+                ) from error
             evaluation, wording = None, None
             recoverable = error.kind != "refusal"
         if evaluation is None:
@@ -191,7 +208,7 @@ class InterviewService:
             session.feedback = feedback
         else:
             session.feedback = include_evaluation(session, evaluation)
-        move = next_move(session, wording, self._bank, self._settings)
+        move = next_move(session, wording, self._bank, self._plan)
         if move.kind == "end":
             self._move(session, State.AWAITING_FEEDBACK)
         else:
@@ -241,6 +258,15 @@ class InterviewService:
                     log.warning(
                         "session %s feedback recovery failed (%s)", session.session_id, error.kind
                     )
+                    if (
+                        error.kind == "configuration"
+                        and not session.feedback.coaching
+                        and not session.feedback.dimensions
+                    ):
+                        raise InterviewUnavailable(
+                            "Your answers are saved. Check the backend OpenAI key, model access "
+                            "and quota, then load feedback again."
+                        ) from error
                 else:
                     for item in recovered:
                         session.feedback = include_scores(

@@ -52,6 +52,7 @@ from app.interview.service import (
     ActionNotAllowed,
     AnswerNotProcessed,
     InterviewService,
+    InterviewUnavailable,
     NoQuestions,
     SessionNotFound,
 )
@@ -72,6 +73,7 @@ ERROR_STATUS: dict[type[Exception], int] = {
     InvalidTransition: 409,
     StaleSession: 409,
     AnswerNotProcessed: 503,
+    InterviewUnavailable: 503,
     NoQuestions: 503,
     ResumeTooLarge: 413,
     ResumeNotReadable: 422,

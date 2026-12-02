@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 import app.interview.service as service
 from app.api.routes import add_error_handlers
 from app.interview.cost import UnknownModel
+from app.interview.plan import InterviewPlan
 from app.interview.service import SessionNotFound
 from app.main import create_app
 from app.privacy.redaction import WITHHELD, RedactedText
@@ -100,7 +101,7 @@ def test_full_interview_follows_plan_and_ends(client):
 
 @pytest.mark.parametrize("followup_limit", [0, 1, 2])
 def test_demo_sequence_and_caps(make_client, followup_limit):
-    client = make_client(max_follow_ups=followup_limit)
+    client = make_client(plan=InterviewPlan(max_follow_ups=followup_limit))
     first = start(client)
     sid = first["session_id"]
     item = first["next"]
@@ -125,7 +126,7 @@ def test_demo_sequence_and_caps(make_client, followup_limit):
     "category,expected", [("behavioral", "question"), ("technical", "follow_up")]
 )
 def test_optional_detail_alone_does_not_extend_a_behavioral_answer(make_client, category, expected):
-    client = make_client(question_plan=(category, category))
+    client = make_client(plan=InterviewPlan(question_plan=(category, category)))
     sid = start(client)["session_id"]
     result = client.post(f"/sessions/{sid}/answers", json={"text": "I tested the inputs."})
     result.raise_for_status()
@@ -153,7 +154,7 @@ def test_status_can_be_checked_before_login(make_client):
 
 
 def test_turn_cap_is_configurable(make_client):
-    client = make_client(max_turns=3)
+    client = make_client(plan=InterviewPlan(max_turns=3))
     sid = start(client)["session_id"]
     assert run_to_end(client, sid) == 3
 
@@ -254,7 +255,7 @@ def test_end_then_feedback_completes_session(client):
 
 
 def test_provider_outage_on_final_turn_still_delivers_feedback(make_client, monkeypatch):
-    client = make_client(max_turns=2)
+    client = make_client(plan=InterviewPlan(max_turns=2))
     sid = start(client)["session_id"]
     path = f"/sessions/{sid}/answers"
     client.post(path, json={"text": "I tested the change."}).raise_for_status()
@@ -277,7 +278,8 @@ def test_provider_outage_on_final_turn_still_delivers_feedback(make_client, monk
     assert feedback["dimensions"][0]["evidence"][0]["turn_index"] == 0
 
 
-def test_feedback_after_persistent_outage(client, monkeypatch):
+def test_feedback_after_persistent_outage(make_client, monkeypatch):
+    client = make_client(plan=InterviewPlan(max_follow_ups=0))
     sid = start(client)["session_id"]
 
     def offline(*args, **kwargs):
@@ -311,7 +313,7 @@ def test_resume_opener_uses_redacted_project_and_is_stable(client):
 
 
 def test_capped_turn_streams_next_question_before_result(make_client):
-    client = make_client(max_follow_ups=0)
+    client = make_client(plan=InterviewPlan(max_follow_ups=0))
     sid = start(client)["session_id"]
     response = client.post(
         f"/sessions/{sid}/answers/stream", json={"text": "I like coding.", "expected_turn": 0}
@@ -406,9 +408,11 @@ def test_cors_allows_only_configured_origin(make_client):
     assert "access-control-allow-origin" not in other.headers
 
 
-def test_app_refuses_to_start_without_a_price_for_its_model():
+def test_app_refuses_to_start_without_a_price_for_its_model(tmp_path):
+    prices = tmp_path / "prices.json"
+    prices.write_text(json.dumps({"per_million_tokens": {}}))
     with pytest.raises(UnknownModel):
-        create_app(fake_settings(llm_model="unpriced-model"))
+        create_app(fake_settings(prices_path=prices))
 
 
 def test_subclassed_errors_get_their_parents_status():
@@ -494,3 +498,69 @@ def test_report_saves_a_specific_glow_from_one_answer(client, monkeypatch):
     client.post(f"/sessions/{sid}/feedback").raise_for_status()
     report = client.get(f"/sessions/{sid}/feedback").json()["feedback"]
     assert report["glows"] == [{"text": praise, "turn_index": 0, "quote": example}]
+
+
+def test_web_factory_uses_the_shared_plan_despite_old_environment(monkeypatch, make_client):
+    # make_client installs the mock Luna transport; create the actual Uvicorn factory below.
+    monkeypatch.setenv("OPENAI_API_KEY", "fixture-key")
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("ACCESS_CODES", "code-1")
+    monkeypatch.setenv("LLM_MODEL", "retired-model")
+    monkeypatch.setenv("QUESTION_PLAN", "invalid old format")
+    monkeypatch.setenv("QUESTIONS_PATH", "retired-bank.json")
+    monkeypatch.setenv("MAX_TURNS", "12")
+    monkeypatch.setenv("MAX_FOLLOW_UPS", "0")
+    app = create_app()
+    app.state.repository.create_schema()
+    user_id = app.state.logins.create_user("fake-password-1")
+    client = TestClient(app)
+    log_in(client, user_id).raise_for_status()
+    sid = start(client)["session_id"]
+    assert run_to_end(client, sid) == 6
+    turns = app.state.repository.get(sid).turns
+    assert [turn.question_id for turn in turns if turn.kind == "question"] == ["b1", "b2", "t1"]
+    assert [turn.kind for turn in turns] == ["question", "follow_up"] * 3
+
+
+@pytest.mark.parametrize("key", [None, "  "])
+def test_missing_luna_key_is_reported_before_interview(key):
+    with pytest.raises(RuntimeError, match="Set OPENAI_API_KEY"):
+        create_app(fake_settings(openai_api_key=key))
+
+
+@pytest.mark.parametrize("kind", ["configuration", "api", "incomplete", "invalid_output"])
+def test_provider_failure_does_not_skip_a_follow_up_decision(client, monkeypatch, kind):
+    def unavailable(*args, **kwargs):
+        raise service.EvaluationError(kind, "private details")
+
+    monkeypatch.setattr(service, "assess", unavailable)
+    sid = start(client)["session_id"]
+    body = {"text": "I tried an empty list.", "expected_turn": 0}
+    response = client.post(f"/sessions/{sid}/answers/stream", json=body)
+    events = [json.loads(line) for line in response.text.splitlines()]
+    assert events[-1]["type"] == "error" and events[-1]["status"] == 503
+    assert "private details" not in response.text
+    assert client.get(f"/sessions/{sid}").json()["turn_count"] == 0
+
+
+def test_recovery_configuration_error_preserves_saved_answers_for_retry(make_client, monkeypatch):
+    client = make_client(plan=InterviewPlan(max_follow_ups=0))
+    sid = start(client)["session_id"]
+
+    def offline(*args, **kwargs):
+        raise service.EvaluationError("api", "test outage")
+
+    def denied(*args, **kwargs):
+        raise service.EvaluationError("configuration", "private provider detail")
+
+    monkeypatch.setattr(service, "assess", offline)
+    client.post(
+        f"/sessions/{sid}/answers", json={"text": "I tested the result."}
+    ).raise_for_status()
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    with monkeypatch.context() as patch:
+        patch.setattr(service, "recover_missed", denied)
+        failure = client.post(f"/sessions/{sid}/feedback")
+    assert failure.status_code == 503 and "answers are saved" in failure.json()["detail"]
+    report = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
+    assert report["grows"] and report["dimensions"] and not report["can_retry"]

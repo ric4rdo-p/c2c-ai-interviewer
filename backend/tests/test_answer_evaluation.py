@@ -93,7 +93,7 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
     assert json.loads(first["messages"][1]["content"])["answer"] == ANSWER
     assert "Previous attempt failed validation" in retry["messages"][0]["content"]
 
-    capped = select_follow_up(evaluation, follow_ups_asked=2, interviewer_turns=1)
+    capped = select_follow_up(evaluation, follow_ups_asked=1, interviewer_turns=1)
     assert generate_follow_up_question(capped, QUESTION, ANSWER, client=client) is None
     assert create.call_count == 3
 
@@ -256,3 +256,28 @@ def test_luna_uses_openai_key_and_luna_model(monkeypatch):
     monkeypatch.delenv("OPENAI_API_KEY")
     with pytest.raises(EvaluationError, match="OPENAI_API_KEY"):
         create_luna_client()
+
+
+@pytest.mark.parametrize(
+    "status,code",
+    [
+        (401, "invalid_api_key"),
+        (403, "permission_denied"),
+        (404, "model_not_found"),
+        (429, "insufficient_quota"),
+    ],
+)
+def test_luna_reports_configuration_failures_without_provider_details(status, code):
+    def reject(_request):
+        return Response(
+            status, json={"error": {"code": code, "message": "private provider message"}}
+        )
+
+    with create_luna_client(
+        config={"OPENAI_API_KEY": "fixture-key"},
+        http_client=Client(transport=MockTransport(reject)),
+    ) as client:
+        with pytest.raises(EvaluationError) as failure:
+            evaluate_answer(QUESTION, ANSWER, "technical", client=client)
+    assert failure.value.kind == "configuration"
+    assert "private provider message" not in str(failure.value)
