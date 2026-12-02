@@ -1,8 +1,11 @@
+import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
+from httpx2 import Client, MockTransport, Response
 
+from answer_evaluation import RubricAssessment, create_hosted_client
 from app.core.settings import Settings
 from app.main import create_app
 
@@ -43,8 +46,69 @@ def log_in(client: TestClient, user_id: str = STUDENT, code: str = "code-1", pas
 
 
 @pytest.fixture
-def make_client(clock):
-    """A client on a fresh app with two fake users. Logged in as STUDENT unless told not to."""
+def make_client(clock, monkeypatch):
+    def respond(request):
+        body = json.loads(request.content)
+        payload = json.loads(body["messages"][1]["content"])
+        if "action" in payload:
+            output = {"question": "How did you check your result?"}
+        else:
+            quote = payload["answer"].split()[0]
+            rubric = {
+                n: {"assessment": None, "rationale": "Insufficient detail."}
+                for n in RubricAssessment.model_fields
+            }
+            rubric["communication"] = {
+                "assessment": {"score": 3, "evidence": quote},
+                "rationale": "Clear response.",
+            }
+            star = None
+            if payload["star_applicable"]:
+                star = {
+                    n: {"text": None, "weak": True, "feedback": "Missing detail."}
+                    for n in ("situation", "task", "action", "result")
+                }
+                star.update(
+                    personal_action=False,
+                    outcome_or_learning=False,
+                    score=1,
+                    feedback="Describe a specific example.",
+                )
+            output = dict(
+                star=star,
+                rubric=rubric,
+                expected_elements_addressed=[],
+                expected_elements_missing=[],
+                off_topic=False,
+                vague=False,
+                answer_quality_reason="Needs detail.",
+                quotes=[quote],
+                glow=None,
+                grow="Add a result.",
+                material_gap={"target": "result", "reason": "Missing."},
+                specificity_gap=None,
+                probe=None,
+            )
+        return Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "finish_reason": "stop",
+                        "message": {"role": "assistant", "content": json.dumps(output)},
+                    }
+                ],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 30, "total_tokens": 130},
+            },
+        )
+
+    def fake_client(*, config):
+        return create_hosted_client(
+            config={"GEMINI_API_KEY": "fixture-key"},
+            http_client=Client(transport=MockTransport(respond)),
+        )
+
+    monkeypatch.setattr("app.providers.hosted.create_hosted_client", fake_client)
 
     def _make(logged_in: bool = True, **overrides) -> TestClient:
         app = create_app(fake_settings(**overrides), clock=clock)
