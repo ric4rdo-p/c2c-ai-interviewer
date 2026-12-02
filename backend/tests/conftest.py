@@ -29,7 +29,6 @@ def clock() -> FakeClock:
     return FakeClock()
 
 
-CODES = frozenset({"code-1", "code-2"})  # fake pilot access codes
 PASSWORD = "fake-password-1"  # every fake test user has this password
 STUDENT, OTHER_STUDENT = "c2c-0001", "c2c-0002"  # created in this order by make_client
 
@@ -38,16 +37,13 @@ def fake_settings(**overrides) -> Settings:
     """Settings for tests. Ignores any local backend/.env so tests behave the same everywhere."""
     values = {
         "database_url": "sqlite://",
-        "access_codes": CODES,
         "openai_api_key": "fixture-key",
     } | overrides
     return Settings(_env_file=None, **values)
 
 
-def log_in(client: TestClient, user_id: str = STUDENT, code: str = "code-1", password=PASSWORD):
-    return client.post(
-        "/auth/login", json={"access_code": code, "user_id": user_id, "password": password}
-    )
+def log_in(client: TestClient, user_id: str = STUDENT, password=PASSWORD):
+    return client.post("/auth/login", json={"user_id": user_id, "password": password})
 
 
 @pytest.fixture
@@ -203,5 +199,5 @@ def client(make_client) -> TestClient:
 def other_client(client) -> TestClient:
     """A second student, logged in on the same app as `client`."""
     other = TestClient(client.app)
-    assert log_in(other, OTHER_STUDENT, "code-2").status_code == 200
+    assert log_in(other, OTHER_STUDENT).status_code == 200
     return other

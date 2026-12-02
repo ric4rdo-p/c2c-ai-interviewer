@@ -1,7 +1,7 @@
 """Run a complete fake interview through the API, start to finish.
 
 uv run python -m scripts.demo_interview     # in-process, throwaway database
-uv run python -m scripts.demo_interview --url URL --code CODE --user USER_ID
+uv run python -m scripts.demo_interview --url URL --user USER_ID
                                             # against a running server; asks for the password
 """
 
@@ -15,40 +15,36 @@ from app.core.settings import Settings
 from app.main import create_app
 
 CANNED = "This is a placeholder answer for the demo."
-DEMO_CODE = "demo-code"  # fake access code for the in-process demo
 DEMO_PASSWORD = "demo-password"  # fake password for the in-process demo's throwaway account
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", help="base URL of a running server; default runs in-process")
-    parser.add_argument("--code", help="an access code from ACCESS_CODES; needed with --url")
     parser.add_argument("--user", help="a user ID from scripts.create_user; needed with --url")
     args = parser.parse_args()
-    if args.url and not (args.code and args.user):
-        parser.error("--code and --user are required with --url")
+    if args.url and not args.user:
+        parser.error("--user is required with --url")
 
     if args.url:
         client = httpx.Client(base_url=args.url)
-        _log_in(client, args.code, args.user, getpass.getpass("Password: "))
+        _log_in(client, args.user, getpass.getpass("Password: "))
     else:
         client, user_id = _in_process_client()
-        _log_in(client, DEMO_CODE, user_id, DEMO_PASSWORD)
+        _log_in(client, user_id, DEMO_PASSWORD)
     _run_interview(client)
     return 0
 
 
 def _in_process_client() -> tuple[TestClient, str]:
-    settings = Settings(database_url="sqlite://", access_codes={DEMO_CODE})
+    settings = Settings(database_url="sqlite://")
     app = create_app(settings)
     app.state.repository.create_schema()
     return TestClient(app), app.state.logins.create_user(DEMO_PASSWORD)
 
 
-def _log_in(client: httpx.Client, code: str, user_id: str, password: str) -> None:
-    response = client.post(
-        "/auth/login", json={"access_code": code, "user_id": user_id, "password": password}
-    )
+def _log_in(client: httpx.Client, user_id: str, password: str) -> None:
+    response = client.post("/auth/login", json={"user_id": user_id, "password": password})
     response.raise_for_status()  # the login cookie stays in the client for later requests
     print(f"logged in as {user_id}")
 

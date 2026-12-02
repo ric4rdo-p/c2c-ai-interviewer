@@ -75,7 +75,6 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 
 Open `backend/.env` and set:
 
-- `ACCESS_CODES`: one or more fake codes, comma-separated, e.g. `ACCESS_CODES=demo-code-1`. Students need one of these to log in.
 - Set `OPENAI_API_KEY` in your backend environment or local `backend/.env`. The key must have access to `gpt-6-luna` and available API quota. Each developer supplies their own credentials.
 
 Then install, set up the database and create a login account:
@@ -120,7 +119,6 @@ Go to **`http://localhost:5173`**. Use exactly this address, not `127.0.0.1` or 
 
 Log in with:
 
-- **Access code:** one from `ACCESS_CODES` in `backend/.env`
 - **User ID:** the one `create_user` printed, e.g. `c2c-0001`
 - **Password:** the one you chose
 
@@ -149,7 +147,7 @@ On Windows, `npm run format:check` can flag files only because git checked them 
 ### Troubleshooting
 
 - **"Can't reach the interview server":** the backend isn't running, or the page isn't open at exactly `http://localhost:5173`. If Vite started on another port, set `FRONTEND_ORIGIN` in `backend/.env` to match and restart the backend.
-- **"Access code, user ID or password is wrong":** check all three. Five wrong tries lock the account for 15 minutes; `create_user --reset-password` unlocks it.
+- **"User ID or password is wrong":** check both. Five wrong tries lock the account for 15 minutes; `create_user --reset-password` unlocks it.
 - **Only a feedback retry button or missing scores.** This can happen when the model could not score saved answers. Check that the backend terminal loaded a valid key with access to Luna, restart the API, and retry the saved report. Both answer endpoints use the same adaptive rules. A failed follow-up decision keeps the current question open.
 - **"Not logged in" after a while:** a login lasts 8 hours (`LOGIN_TTL_HOURS`). Log in again; an unfinished interview picks up where it left off.
 - **Start with an empty database:** stop the backend, delete `backend/data/interviewer.db`, then run `uv run alembic upgrade head` and `create_user` again.

@@ -1,14 +1,14 @@
 """Settings, read from environment variables and from backend/.env.
 
-Names match .env.example (DATABASE_URL, FRONTEND_ORIGIN, ACCESS_CODES, OPENAI_API_KEY...).
+Names match .env.example (DATABASE_URL, FRONTEND_ORIGIN, OPENAI_API_KEY...).
 Real environment variables win over the .env file. Empty values fall back to the defaults.
 """
 
 from pathlib import Path
-from typing import Annotated, Any, ClassVar
+from typing import ClassVar
 
 from pydantic import Field, SecretStr, field_validator
-from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -27,22 +27,11 @@ class Settings(BaseSettings):
     questions_path: ClassVar[Path] = BACKEND_DIR / "content" / "questions.json"
     prices_path: Path = BACKEND_DIR / "content" / "llm_prices.json"
     frontend_origin: str | None = None  # the only origin CORS allows; unset allows none
-    # Pilot access: a student enters one of these codes, with their user ID and password, to log
-    # in. Removing a code logs out everyone who used it. Empty lets no one in.
-    access_codes: Annotated[frozenset[str], NoDecode] = frozenset()
     openai_api_key: SecretStr | None = None
     login_ttl_hours: int = Field(default=8, ge=1, le=24 * 7)  # how long a login lasts
     cookie_secure: bool = False  # true once the app is served over HTTPS
     # A scoring claim older than this is treated as abandoned (the server stopped mid-scoring).
     scoring_timeout_s: int = Field(default=300, ge=1)
-
-    @field_validator("access_codes", mode="before")
-    @classmethod
-    def _split_codes(cls, value: Any) -> Any:
-        """ACCESS_CODES is comma-separated in .env."""
-        if isinstance(value, str):
-            return frozenset(code.strip() for code in value.split(",") if code.strip())
-        return value
 
     @field_validator("database_url")
     @classmethod

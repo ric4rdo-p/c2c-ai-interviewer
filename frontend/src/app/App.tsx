@@ -125,8 +125,7 @@ function App() {
     setQuestionKey((key) => key + 1);
   }
 
-  /** A 401 means the login ended (expired, logged out elsewhere, or its access code was
-   * removed): go back to the login form. Anything else is shown where it happened. */
+  /** A 401 means the login ended (expired or logged out elsewhere): go back to the login form. Anything else is shown where it happened. */
   function handleError(reason: unknown, fallback: string) {
     if (reason instanceof ApiError && reason.status === 401) {
       if (phase === "interview" && answer.trim()) {

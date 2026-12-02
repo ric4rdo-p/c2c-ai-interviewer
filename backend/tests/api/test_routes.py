@@ -504,7 +504,6 @@ def test_web_factory_uses_the_shared_plan_despite_old_environment(monkeypatch, m
     # make_client installs the mock Luna transport; create the actual Uvicorn factory below.
     monkeypatch.setenv("OPENAI_API_KEY", "fixture-key")
     monkeypatch.setenv("DATABASE_URL", "sqlite://")
-    monkeypatch.setenv("ACCESS_CODES", "code-1")
     monkeypatch.setenv("LLM_MODEL", "retired-model")
     monkeypatch.setenv("QUESTION_PLAN", "invalid old format")
     monkeypatch.setenv("QUESTIONS_PATH", "retired-bank.json")

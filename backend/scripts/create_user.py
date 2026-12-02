@@ -3,9 +3,8 @@
 uv run python -m scripts.create_user                            # new account, ID is generated
 uv run python -m scripts.create_user --reset-password c2c-0001  # new password, ends its logins
 
-The password is typed twice and never shown, stored or logged; only its hash is saved. Students
-also need an access code from ACCESS_CODES to log in. Uses DATABASE_URL from backend/.env, so
-run `uv run alembic upgrade head` first.
+The password is typed twice and never shown, stored or logged; only its hash is saved.
+Uses DATABASE_URL from backend/.env, so run `uv run alembic upgrade head` first.
 """
 
 import argparse

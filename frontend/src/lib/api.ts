@@ -63,14 +63,10 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export const login = (accessCode: string, userId: string, password: string) =>
+export const login = (userId: string, password: string) =>
   request<LoginResponse>("/auth/login", {
     method: "POST",
-    body: JSON.stringify({
-      access_code: accessCode,
-      user_id: userId,
-      password,
-    }),
+    body: JSON.stringify({ user_id: userId, password }),
   });
 
 export const logout = () => request<void>("/auth/logout", { method: "POST" });

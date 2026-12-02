@@ -1,6 +1,6 @@
 """HTTP endpoints. No business logic: each one checks the login and calls a service.
 
-A student logs in with an access code, user ID and password (POST /auth/login), which sets an
+A student logs in with a user ID and password (POST /auth/login), which sets an
 HttpOnly cookie. Every other endpoint needs that cookie. A student can only reach their own
 sessions; anyone else's return 404, the same as a session that doesn't exist. Every POST from a
 browser must come from the configured frontend origin.
@@ -83,7 +83,7 @@ ERROR_STATUS: dict[type[Exception], int] = {
 }
 SAFE_MESSAGES: dict[type[Exception], str] = {
     StaleSession: "this session was changed by another request; reload it and try again",
-    LoginFailed: "access code, user ID or password is wrong",
+    LoginFailed: "user ID or password is wrong",
     NotLoggedIn: "not logged in",
 }
 LOGIN_COOKIE = "c2c_login"
@@ -110,7 +110,7 @@ def build_router(service: InterviewService, logins: LoginService, settings: Sett
 
     @router.post("/auth/login", response_model=LoginResponse)
     def log_in(request: LoginRequest, response: Response) -> LoginResponse:
-        token = logins.log_in(request.access_code, request.user_id, request.password)
+        token = logins.log_in(request.user_id, request.password)
         response.set_cookie(
             LOGIN_COOKIE,
             token,

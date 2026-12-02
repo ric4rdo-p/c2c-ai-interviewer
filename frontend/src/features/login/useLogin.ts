@@ -1,24 +1,22 @@
 import { useState } from "react";
 import { login } from "../../lib/api";
 
-/** The login form's fields. The access code and password stay in memory and are cleared
+/** The login form's fields. The password stays in memory and is cleared
  * as soon as the login succeeds; after that the backend's HttpOnly cookie does the work. */
 export function useLogin(onLoggedIn: (userId: string) => void) {
-  const [accessCode, setAccessCode] = useState("");
   const [userId, setUserId] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const ready = Boolean(accessCode.trim() && userId.trim() && password);
+  const ready = Boolean(userId.trim() && password);
 
   async function submit() {
     if (!ready || busy) return;
     setBusy(true);
     setError("");
     try {
-      const result = await login(accessCode.trim(), userId.trim(), password);
-      setAccessCode("");
+      const result = await login(userId.trim(), password);
       setPassword("");
       onLoggedIn(result.user_id);
     } catch (reason) {
@@ -34,8 +32,6 @@ export function useLogin(onLoggedIn: (userId: string) => void) {
   }
 
   return {
-    accessCode,
-    setAccessCode,
     userId,
     setUserId,
     password,

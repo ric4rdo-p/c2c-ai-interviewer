@@ -79,11 +79,10 @@ class User(BaseModel):
 
 
 class LoginToken(BaseModel):
-    """One login. Only hashes are kept: of the cookie's token and of the access code used."""
+    """One login. Only a hash of the cookie's token is kept."""
 
     token_hash: str
     user_id: str
-    code_hash: str
     created_at: datetime
     expires_at: datetime
 

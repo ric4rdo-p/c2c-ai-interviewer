@@ -21,18 +21,8 @@ export function LoginForm({ onLoggedIn, notice }: Props) {
     >
       <h2 id="login-title">Log in</h2>
       <p id="login-hint" className="field-hint">
-        Code2College gives you your access code, user ID and password.
+        Code2College gives you your user ID and password.
       </p>
-      <label htmlFor="access-code">Access code</label>
-      <input
-        id="access-code"
-        aria-describedby="login-hint"
-        type="password"
-        autoComplete="off"
-        value={form.accessCode}
-        onChange={(event) => form.setAccessCode(event.target.value)}
-        required
-      />
       <label htmlFor="user-id">User ID</label>
       <input
         id="user-id"

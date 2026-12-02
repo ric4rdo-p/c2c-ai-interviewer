@@ -126,6 +126,5 @@ class LoginTokenRow(Base):
 
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.user_id"))
-    code_hash: Mapped[str] = mapped_column(String(64))  # the access code used to log in
     created_at: Mapped[datetime] = mapped_column(UtcDateTime)
     expires_at: Mapped[datetime] = mapped_column(UtcDateTime)

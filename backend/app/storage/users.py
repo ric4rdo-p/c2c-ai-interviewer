@@ -75,7 +75,6 @@ class UserRepository:
             return LoginToken(
                 token_hash=row.token_hash,
                 user_id=row.user_id,
-                code_hash=row.code_hash,
                 created_at=row.created_at,
                 expires_at=row.expires_at,
             )

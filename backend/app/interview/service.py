@@ -1,6 +1,6 @@
 """Runs an interview: starting or resuming, answering, ending and producing feedback.
 
-Every method takes the student ID from the caller's access code. A student can only see or
+Every method takes the student ID from the caller's login. A student can only see or
 change their own sessions; anyone else's look like they don't exist.
 """
 

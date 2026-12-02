@@ -8,7 +8,7 @@ FastAPI runs the shared student interview with GPT-6 Luna through the OpenAI Res
 
 Follow the [shared local setup](../README.md#getting-started) to start the API and React frontend from the same commit on main.
 
-Copy `.env.example` to `.env` and set `ACCESS_CODES` and configure `OPENAI_API_KEY`, then create a demo account with `uv run python -m scripts.create_user`. Settings are read from `backend/.env` and from environment variables with the same names (environment variables win); see `app/core/settings.py`. A relative SQLite path such as `sqlite:///./data/interviewer.db` is always relative to `backend/`, so the server and Alembic use the same file wherever they are started from.
+Copy `.env.example` to `.env` and configure `OPENAI_API_KEY`, then create a demo account with `uv run python -m scripts.create_user`. Settings are read from `backend/.env` and from environment variables with the same names (environment variables win); see `app/core/settings.py`. A relative SQLite path such as `sqlite:///./data/interviewer.db` is always relative to `backend/`, so the server and Alembic use the same file wherever they are started from.
 
 ## Session states
 
@@ -16,15 +16,15 @@ Copy `.env.example` to `.env` and set `ACCESS_CODES` and configure `OPENAI_API_K
 
 ## Endpoints
 
-A student logs in once with an access code (from `ACCESS_CODES`), a user ID and a password (from `scripts.create_user`). All three must be right. Login sets an HttpOnly, `SameSite=Strict` cookie, and every other endpoint needs it; without a valid login they return **401**. A login lasts `LOGIN_TTL_HOURS` (8 by default), and removing a code from `ACCESS_CODES` ends every login made with it. Five wrong tries lock an account for 15 minutes. A POST whose `Origin` isn't `FRONTEND_ORIGIN` returns **403**.
+A student logs in once with a user ID and a password (from `scripts.create_user`). Both must be right. Login sets an HttpOnly, `SameSite=Strict` cookie, and every other endpoint needs it; without a valid login they return **401**. A login lasts `LOGIN_TTL_HOURS` (8 by default). Five wrong tries lock an account for 15 minutes. A POST whose `Origin` isn't `FRONTEND_ORIGIN` returns **403**.
 
-A student can only reach their own sessions: anyone else's return **404**, the same as a session that doesn't exist. Sessions are filed under a hash of the user ID. Passwords, login tokens and access codes are stored only as hashes and never logged.
+A student can only reach their own sessions: anyone else's return **404**, the same as a session that doesn't exist. Sessions are filed under a hash of the user ID. Passwords and login tokens are stored only as hashes and never logged.
 
 This login is for the demo only. HireWheel is the long-term login; it replaces `app/core/login.py`, and the rest of the app only sees the opaque student ID.
 
 | Method and path | Purpose |
 | --- | --- |
-| `POST /auth/login` | Body `{access_code, user_id, password}`. Sets the login cookie. One 401 message for any wrong part, so it never says which. |
+| `POST /auth/login` | Body `{user_id, password}`. Sets the login cookie. One 401 message for any wrong part, so it never says which. |
 | `POST /auth/logout` | Ends the login and clears the cookie. |
 | `GET /auth/me` | `{user_id}` when logged in, else 401. Lets a page refresh stay logged in. |
 | `POST /sessions` | Start an interview. No body. Returns the session ID and first question. If the student has an unfinished interview, returns that one instead (`200`, `resumed: true`) with the question they were on. |
@@ -67,7 +67,7 @@ Every LLM call is priced from `content/llm_prices.json` (USD per million tokens;
 
 - `redact()` runs on every answer before anything else sees it. The LLM provider accepts only `RedactedText` with status `ok`.
 - Feedback quotes that are not word for word in the transcript are removed before storing.
-- Logs contain session IDs, state changes and login event names only. Passwords, login tokens, access codes and typed user IDs are never logged; the database holds only their hashes.
+- Logs contain session IDs, state changes and login event names only. Passwords, login tokens and typed user IDs are never logged; the database holds only their hashes.
 - Two requests at the same moment can't overwrite each other: each save checks the session's version number and is refused if another request saved first. The database also allows only one unfinished session per student. Both hold across several server processes.
 - The demo has three main questions and one optional follow-up per question, for up to six answers.
 - Only `app/storage/` touches the database. It has three tables: `sessions` (one row per interview, feedback as JSON, a version number), `turns` (one row per question and its redacted answer, keyed by session and turn number, indexed by `question_id`) and `llm_calls` (one row per LLM call with tokens and cost). Times are stored in UTC.

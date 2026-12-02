@@ -1,7 +1,7 @@
 """Password hashing and login-token helpers for the demo login. Standard library only.
 
-Passwords are hashed with scrypt and a random salt per password. Login tokens and access codes
-are stored only as SHA-256 hashes, so a copy of the database can't be used to log in.
+Passwords are hashed with scrypt and a random salt per password. Login tokens are stored
+only as SHA-256 hashes, so a copy of the database can't be used to log in.
 """
 
 import base64
@@ -52,7 +52,7 @@ def new_token() -> str:
 
 
 def sha256_hex(value: str) -> str:
-    """How tokens and access codes are stored."""
+    """How login tokens are stored."""
     return hashlib.sha256(value.encode()).hexdigest()
 
 
