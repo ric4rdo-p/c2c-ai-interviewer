@@ -65,7 +65,11 @@ backend/
 
 ## Commands
 
-None are set up yet. The plan is uv for dependencies, plus Ruff and pytest. Add the exact commands here once they're set up.
+Run these from `backend/` with Python 3.12.
+
+- Install demo dependencies with `python -m pip install -r requirements-demo.txt`.
+- Start the local demo with `python -m streamlit run answer_evaluation_demo.py --server.address 127.0.0.1`.
+- Run backend tests with `python -m pytest -q` after installing pytest.
 
 ## What CI expects
 

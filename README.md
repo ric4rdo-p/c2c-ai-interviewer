@@ -58,14 +58,26 @@ Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `fr
 
 ### Test answer evaluation and follow-ups with Groq
 
-Install `openai` and Pydantic 2 in your Python environment. Set `GROQ_API_KEY` in the
-shell environment using a [Groq API key](https://console.groq.com/keys). The standalone
+Run these commands from the repository root with Python 3.12.
+
+```sh
+python -m pip install -r backend/requirements-demo.txt
+python -m streamlit run backend/answer_evaluation_demo.py --server.address 127.0.0.1
+```
+
+Set `GROQ_API_KEY` in the shell or enter a [Groq API key](https://console.groq.com/keys)
+in the sidebar. The demo locally redacts your inputs and shows the evaluation,
+follow-up decision, and API trace. Use fictional answers for testing.
+
+#### Run the evaluator directly
+
+Use the same dependencies and set `GROQ_API_KEY` in the shell environment. The standalone
 evaluator reads process environment variables. It defaults to `openai/gpt-oss-20b` on
 [Groq's Free Plan](https://console.groq.com/docs/rate-limits). To try another
 Groq model that supports strict structured output and low reasoning effort, set `LLM_MODEL`.
 
-From `backend/`, run this Python example with synthetic data. The branch has no PII
-redaction module yet, so keep real student data out of this test.
+From `backend/`, run this Python example with synthetic data. The direct evaluator
+expects its caller to redact the text before passing it in.
 
 ```python
 from answer_evaluation import (
@@ -74,9 +86,13 @@ from answer_evaluation import (
     generate_follow_up_question,
     select_follow_up,
 )
+from app.privacy.redaction import redact
 
-question = "Tell me about a time you solved a problem on a team."
-answer = "Our robot stopped moving during practice. We fixed it together."
+safe_question = redact("Tell me about a time you solved a problem on a team.", kind="answer")
+safe_answer = redact("Our robot stopped moving during practice. We fixed it together.", kind="answer")
+if safe_question.status != "ok" or safe_answer.status != "ok":
+    raise RuntimeError("Local redaction failed.")
+question, answer = safe_question.text, safe_answer.text
 
 with create_groq_client() as client:
     evaluation = evaluate_answer(question, answer, "behavioral", client=client)
