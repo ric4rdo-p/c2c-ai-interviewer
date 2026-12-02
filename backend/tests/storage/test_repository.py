@@ -6,6 +6,7 @@ import pytest
 import sqlalchemy as sa
 from alembic import command
 from alembic.config import Config
+from sqlalchemy.engine import make_url
 
 from app.core.settings import BACKEND_DIR, Settings
 from app.storage.records import DimensionScore, Evidence, Feedback, LLMCall, State, Turn
@@ -115,7 +116,8 @@ def test_one_open_session_per_student():
 def test_relative_sqlite_path_is_inside_backend(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # start the app from some other folder
     url = Settings(_env_file=None, database_url="sqlite:///data/x.db").database_url
-    assert url == f"sqlite:///{BACKEND_DIR / 'data' / 'x.db'}"
+    # Compare the decoded path: on Windows the URL string percent-encodes "C:" and backslashes.
+    assert make_url(url).database == str(BACKEND_DIR / "data" / "x.db")
 
 
 def test_turns_and_calls_are_rows_you_can_query(tmp_path, monkeypatch):
