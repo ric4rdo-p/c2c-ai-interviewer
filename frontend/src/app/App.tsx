@@ -1,9 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import logo from "../assets/c2c-logo.svg";
 import { getFeedback, startInterview, submitAnswer } from "../lib/api";
 import type { FeedbackResponse } from "../types/interview";
 
 type Phase = "welcome" | "interview" | "feedback";
+type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
 type ChatMessage = { speaker: "interviewer" | "student"; text: string };
+
+const MAX_ANSWER_LENGTH = 5000;
+// The counter only appears near the limit, where it helps.
+const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
 
 function App() {
   const [phase, setPhase] = useState<Phase>("welcome");
@@ -21,7 +27,9 @@ function App() {
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
       block: "end",
     });
   }, [messages]);
@@ -130,65 +138,56 @@ function App() {
         <a
           className="brand"
           href="#home"
-          aria-label="Code2College Interview Practice home"
           onClick={(event) => {
             event.preventDefault();
             reset();
           }}
         >
-          <span className="brand-mark" aria-hidden="true">
-            C2C
-          </span>
-          <span className="brand-name">
-            Code<span>2</span>College
-          </span>
+          <img src={logo} alt="Code2College" width={169} height={30} />
+          <span>Interview practice</span>
         </a>
-        <span className="topbar-note">Your practice space</span>
       </header>
 
       <main>
         {phase === "welcome" && (
           <section className="welcome-layout" aria-labelledby="welcome-title">
             <div className="welcome-copy">
-              <span className="eyebrow">
-                <span className="sparkle" aria-hidden="true">
-                  ✦
-                </span>{" "}
-                YOUR NEXT CHAPTER STARTS HERE
-              </span>
               <h1 id="welcome-title">
-                Big interview energy.
-                <br />
-                <span>Zero pressure.</span>
+                Practice your internship interview before the real one.
               </h1>
               <p className="intro">
-                Practice the questions that help you show what you can do. Take
-                your time, think it through, and learn as you go.
+                There’s no timer, and your scores are never used for internship
+                placement.
               </p>
-              <div className="promise-list">
-                <div>
-                  <span className="promise-icon">01</span>
-                  <span>
-                    <strong>Real-world practice</strong>
-                    <small>Behavioral and technical questions</small>
-                  </span>
-                </div>
-                <div>
-                  <span className="promise-icon">02</span>
-                  <span>
-                    <strong>Your pace, your space</strong>
-                    <small>Type it out. No timer, no pressure.</small>
-                  </span>
-                </div>
-                <div>
-                  <span className="promise-icon">03</span>
-                  <span>
-                    <strong>Feedback that helps</strong>
-                    <small>Get useful tips at the end</small>
-                  </span>
-                </div>
-              </div>
             </div>
+            <figure className="welcome-steps">
+              <figcaption>How it works, with an example</figcaption>
+              <ol className="steps">
+                <li className="reveal" style={{ "--i": 0 } as CSSProperties}>
+                  <span className="step-label">1. You get a question</span>
+                  <p>
+                    Tell me about a time you were stuck on a bug or problem.
+                    What did you do?
+                  </p>
+                </li>
+                <li className="reveal" style={{ "--i": 1 } as CSSProperties}>
+                  <span className="step-label">
+                    2. The interviewer may follow up
+                  </span>
+                  <p>What did you learn from that, for next time?</p>
+                </li>
+                <li className="reveal" style={{ "--i": 2 } as CSSProperties}>
+                  <span className="step-label">
+                    3. Feedback quotes your answers
+                  </span>
+                  <p>Answer structure: solid</p>
+                  <blockquote>
+                    “I printed the values at each step until I found where it
+                    broke.”
+                  </blockquote>
+                </li>
+              </ol>
+            </figure>
             <form
               className="start-card"
               onSubmit={(event) => {
@@ -196,32 +195,29 @@ function App() {
                 void begin();
               }}
             >
-              <div className="card-topline">
-                <span className="status-dot" /> READY WHEN YOU ARE
-              </div>
-              <h2>Let’s get you started</h2>
-              <p>Enter your practice code to jump into your interview.</p>
               <label htmlFor="access-code">Practice code</label>
+              <p id="access-code-hint" className="field-hint">
+                Code2College gives you this code.
+              </p>
               <input
                 id="access-code"
+                aria-describedby="access-code-hint"
                 type="password"
                 autoComplete="off"
                 value={accessCode}
                 onChange={(event) => setAccessCode(event.target.value)}
-                placeholder="Enter your code"
                 required
               />
               <button
-                className="button button-primary button-wide"
+                className="button button-wide"
                 type="submit"
                 disabled={busy || !accessCode.trim()}
               >
-                {busy ? "Getting things ready…" : "Start practicing"}
-                <span aria-hidden="true">→</span>
+                {busy ? "Starting…" : "Start interview"}
               </button>
               <p className="privacy-note">
-                <span aria-hidden="true">✦</span> Your answers are private to
-                your practice session.
+                Names, emails and other personal details are removed from your
+                answers before they’re saved.
               </p>
               {error && (
                 <p className="error-message" role="alert">
@@ -229,8 +225,6 @@ function App() {
                 </p>
               )}
             </form>
-            <div className="orbit orbit-one" aria-hidden="true" />
-            <div className="orbit orbit-two" aria-hidden="true" />
           </section>
         )}
 
@@ -240,45 +234,28 @@ function App() {
             aria-labelledby="interview-title"
           >
             <div className="interview-heading">
-              <div>
-                <span className="eyebrow">PRACTICE IN PROGRESS</span>
-                <h1 id="interview-title">You’ve got this.</h1>
-                <p>
-                  Take a breath and answer in your own words. There’s no perfect
-                  answer.
-                </p>
-              </div>
-              <div className="progress-pill">
-                <span className="progress-dot" /> Question {turnCount + 1}
-              </div>
+              <h1 id="interview-title">Practice interview</h1>
+              <span className="progress">Question {turnCount + 1}</span>
             </div>
             <section className="chat-card" aria-label="Interview chat">
               <div className="chat-thread" aria-live="polite">
                 {messages.map((message, index) => (
                   <article
-                    className={`chat-message chat-${message.speaker}`}
+                    className={`chat-message chat-${message.speaker} reveal`}
                     key={`${message.speaker}-${index}`}
                   >
-                    <span className="chat-avatar" aria-hidden="true">
-                      {message.speaker === "interviewer" ? "✳" : "Y"}
+                    <span className="chat-name">
+                      {message.speaker === "interviewer"
+                        ? "Interviewer"
+                        : "You"}
                     </span>
-                    <div className="chat-content">
-                      <span className="chat-name">
-                        {message.speaker === "interviewer"
-                          ? "Your interviewer"
-                          : "You"}
-                      </span>
-                      <p>{message.text}</p>
-                    </div>
+                    <p>{message.text}</p>
                   </article>
                 ))}
                 {busy && (
-                  <div className="chat-typing" role="status">
-                    <span className="chat-avatar" aria-hidden="true">
-                      ✳
-                    </span>
-                    Your interviewer is thinking…
-                  </div>
+                  <p className="chat-waiting" role="status">
+                    Waiting for the interviewer…
+                  </p>
                 )}
                 <div ref={messagesEndRef} />
               </div>
@@ -289,25 +266,27 @@ function App() {
                   void sendAnswer();
                 }}
               >
-                <label htmlFor="answer">Type your answer</label>
+                <label htmlFor="answer">Your answer</label>
                 <textarea
                   id="answer"
                   value={answer}
                   onChange={(event) => setAnswer(event.target.value)}
-                  maxLength={5000}
-                  placeholder="Write your answer here…"
-                  rows={3}
+                  maxLength={MAX_ANSWER_LENGTH}
+                  placeholder="For a story question, say what happened, what you did, and how it turned out."
+                  rows={4}
                   required
                 />
                 <div className="answer-footer">
-                  <span>{answer.length.toLocaleString()} / 5,000</span>
+                  <span>
+                    {answer.length >= SHOW_COUNTER_FROM &&
+                      `${answer.length.toLocaleString()} / ${MAX_ANSWER_LENGTH.toLocaleString()}`}
+                  </span>
                   <button
-                    className="button button-primary"
+                    className="button"
                     type="submit"
                     disabled={busy || !answer.trim()}
                   >
                     {busy ? "Sending…" : "Send answer"}
-                    <span aria-hidden="true">→</span>
                   </button>
                 </div>
                 {error && (
@@ -317,59 +296,52 @@ function App() {
                 )}
               </form>
             </section>
-            <p className="gentle-reminder">
-              <span aria-hidden="true">☀</span> It’s practice, not a test.
-              You’re here to grow.
-            </p>
           </section>
         )}
 
         {phase === "feedback" && (
           <section className="feedback-layout" aria-labelledby="feedback-title">
             {!feedback ? (
-              <div className="feedback-hero">
-                <span className="eyebrow">INTERVIEW COMPLETE</span>
-                <h1 id="feedback-title">Putting your feedback together…</h1>
-                <p>Hang tight—we’re getting your takeaways ready.</p>
+              <div className="feedback-heading">
+                <h1 id="feedback-title">Getting your feedback</h1>
+                <p>This can take a few seconds.</p>
                 {error && (
-                  <p className="error-message" role="alert">
-                    {error}
-                  </p>
+                  <>
+                    <p className="error-message" role="alert">
+                      {error}
+                    </p>
+                    <button
+                      className="button"
+                      onClick={() => void retryFeedback()}
+                      disabled={busy}
+                    >
+                      {busy ? "Loading…" : "Load feedback again"}
+                    </button>
+                  </>
                 )}
-                <button
-                  className="button button-primary"
-                  onClick={() => void retryFeedback()}
-                  disabled={busy}
-                >
-                  {busy ? "Loading feedback…" : "Try loading feedback again"}
-                </button>
               </div>
             ) : (
               <>
-                <div className="feedback-hero">
-                  <span className="eyebrow">YOU SHOWED UP. THAT COUNTS.</span>
-                  <h1 id="feedback-title">
-                    Look at you, leveling up.<span aria-hidden="true"> ✨</span>
-                  </h1>
+                <div className="feedback-heading">
+                  <h1 id="feedback-title">Your feedback</h1>
                   <p>
-                    You finished your practice interview. Here are a few
-                    takeaways to help with the next one.
+                    Each rubric area shows a level and the parts of your answers
+                    it’s based on.
                   </p>
                 </div>
                 {feedback.note && (
-                  <div className="feedback-note">
-                    <span aria-hidden="true">💡</span>
-                    <p>{feedback.note}</p>
-                  </div>
+                  <p className="feedback-note">{feedback.note}</p>
                 )}
-                <div className="score-grid">
-                  {feedback.dimensions.map((item) => (
-                    <article className="score-card" key={item.dimension}>
+                <div className="score-list">
+                  {feedback.dimensions.map((item, index) => (
+                    <article
+                      className="score-card reveal"
+                      key={item.dimension}
+                      style={{ "--i": index } as CSSProperties}
+                    >
                       <div className="score-heading">
-                        <h2>{item.dimension}</h2>
-                        <span className={`level level-${item.level}`}>
-                          {item.level}
-                        </span>
+                        <h2>{dimensionLabel(item.dimension)}</h2>
+                        <LevelMeter level={item.level} />
                       </div>
                       {item.evidence.map((evidence, index) => (
                         <blockquote key={`${evidence.turn_index}-${index}`}>
@@ -379,41 +351,42 @@ function App() {
                     </article>
                   ))}
                   {feedback.dimensions.length === 0 && (
-                    <article className="score-card">
-                      <h2>Your next step</h2>
-                      <p>
-                        Keep practicing out loud or on paper. Each try makes the
-                        real thing feel more familiar.
-                      </p>
-                    </article>
+                    <p className="score-empty">
+                      There are no rubric scores for this interview.
+                    </p>
                   )}
                 </div>
-                <div className="next-step">
-                  <span className="next-step-icon" aria-hidden="true">
-                    ✦
-                  </span>
-                  <div>
-                    <strong>Every interview is a chance to grow.</strong>
-                    <p>
-                      Keep the momentum going—you’re building a skill that gets
-                      stronger with practice.
-                    </p>
-                  </div>
-                </div>
-                <button className="button button-primary" onClick={reset}>
-                  Back to start <span aria-hidden="true">→</span>
+                <button className="button" onClick={reset}>
+                  Back to start
                 </button>
               </>
             )}
           </section>
         )}
       </main>
-      <footer>
-        <span>Code2College</span>
-        <span>Practice makes progress.</span>
-      </footer>
     </div>
   );
+}
+
+const LEVELS: Level[] = ["developing", "solid", "strong"];
+
+function LevelMeter({ level }: { level: Level }) {
+  const filled = LEVELS.indexOf(level) + 1;
+  return (
+    <span className={`level level-${level}`}>
+      <span className="meter" aria-hidden="true">
+        {LEVELS.map((name, index) => (
+          <span key={name} className={index < filled ? "meter-on" : ""} />
+        ))}
+      </span>
+      {level}
+    </span>
+  );
+}
+
+function dimensionLabel(dimension: string): string {
+  const words = dimension.replace(/_/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 export default App;
