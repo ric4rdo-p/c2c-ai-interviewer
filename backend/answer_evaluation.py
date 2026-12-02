@@ -457,7 +457,14 @@ def _validate_evaluation(
                 star[part]["text"] = verified_excerpt(text, f"star.{part}.text")
     for name, grade in data["rubric"].items():
         if (evidence := grade["evidence"]) is not None:
-            grade["evidence"] = verified_excerpt(evidence, f"rubric.{name}.evidence")
+            try:
+                grade["evidence"] = verified_excerpt(evidence, f"rubric.{name}.evidence")
+            except ValueError:
+                grade.update(
+                    score=None,
+                    evidence=None,
+                    rationale="Unscored because the cited excerpt could not be verified.",
+                )
     if probe := data["probe"]:
         probe["evidence"] = verified_excerpt(probe["evidence"], "probe.evidence")
     return AnswerEvaluation.model_validate(data)

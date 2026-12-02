@@ -57,6 +57,10 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
         "assessment": {"score": 3, "evidence": "I logged the inputs"},
         "rationale": "Describes a specific debugging step.",
     }
+    evaluation_payload["rubric"]["learning_ability"] = {
+        "assessment": {"score": 4, "evidence": "I learned to write regression tests"},
+        "rationale": "Demonstrates learning.",
+    }
     create.side_effect = [
         completion({**evaluation_payload, "quotes": ["I added a test"]}),
         completion(evaluation_payload),
@@ -72,6 +76,9 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
     assert evaluation.quotes == ["I logged the inputs"]
     assert evaluation.rubric.problem_solving.score == 3
     assert evaluation.rubric.problem_solving.evidence == "I logged the inputs"
+    assert evaluation.rubric.learning_ability.score is None
+    assert evaluation.rubric.learning_ability.evidence is None
+    assert "could not be verified" in evaluation.rubric.learning_ability.rationale
     assert evaluation.rubric.collaboration.score is None
     assert evaluation.rubric.collaboration.evidence is None
     assert decision.action == "targeted"
