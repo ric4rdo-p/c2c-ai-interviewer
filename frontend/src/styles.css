@@ -439,6 +439,22 @@ textarea::placeholder {
   border-radius: var(--radius);
   padding: 20px 24px;
 }
+.feedback-points {
+  padding-left: 1.25rem;
+}
+.feedback-points li + li {
+  margin-top: 1rem;
+}
+.feedback-points details {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+.feedback-points summary {
+  cursor: pointer;
+}
+.score-card h2 {
+  font-size: 20px;
+}
 .score-heading {
   display: flex;
   align-items: center;
@@ -446,7 +462,7 @@ textarea::placeholder {
   gap: 12px;
   flex-wrap: wrap;
 }
-.score-heading h2 {
+.score-heading h3 {
   font-size: 20px;
 }
 .level {

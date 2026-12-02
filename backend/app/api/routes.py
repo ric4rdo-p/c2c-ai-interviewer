@@ -46,6 +46,7 @@ from app.api.schemas import (
 from app.core.auth import student_id_for
 from app.core.login import LoginFailed, LoginService, NotLoggedIn
 from app.core.settings import Settings
+from app.feedback.highlights import highlights
 from app.interview.service import (
     ActionNotAllowed,
     AnswerNotProcessed,
@@ -276,10 +277,17 @@ def _feedback_response(session: Session) -> FeedbackResponse:
         if turn.kind == "question":
             number += 1
         questions.append(FeedbackQuestion(number=number, kind=turn.kind, text=turn.text))
+    glows, grows = highlights(session)
     return FeedbackResponse(
         session_id=session.session_id,
         state=session.state,
-        feedback=InterviewFeedback(**session.feedback.model_dump(), questions=questions),
+        feedback=InterviewFeedback(
+            dimensions=session.feedback.dimensions,
+            note=session.feedback.note,
+            questions=questions,
+            glows=glows,
+            grows=grows,
+        ),
     )
 
 

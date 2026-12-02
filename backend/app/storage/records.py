@@ -48,9 +48,20 @@ class DimensionScore(BaseModel):
     evidence: list[Evidence] = Field(default_factory=list)
 
 
-class Feedback(BaseModel):
+class AnswerCoaching(BaseModel):
+    turn_index: int
+    strengths: dict[str, str]
+    grow: str
+    has_gap: bool
+
+
+class FeedbackBase(BaseModel):
     dimensions: list[DimensionScore]
     note: str = ""
+
+
+class Feedback(FeedbackBase):
+    coaching: list[AnswerCoaching] = Field(default_factory=list)
 
 
 class User(BaseModel):

@@ -21,8 +21,9 @@ import type {
 } from "../types/interview";
 
 type Phase = "loading" | "welcome" | "resume" | "interview" | "feedback";
-type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
 type Question = { text: string; kind: NextItem["type"] };
+
+type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
 
 const MAX_ANSWER_LENGTH = 5000;
 // The counter only appears near the limit, where it helps.
@@ -498,30 +499,50 @@ function App() {
                   <p>
                     Thanks for the conversation. That wraps up the interview.
                   </p>
-                  <p>
-                    Each rubric area shows a level and the parts of your answers
-                    it’s based on.
-                  </p>
                 </div>
-                {feedback.note && (
-                  <div className="feedback-note">
-                    {feedback.note
-                      .split(/\n(?=Turn \d+: )/)
-                      .map((note, index) => {
-                        const prefix = /^Turn (\d+): /.exec(note);
-                        const question = prefix
-                          ? feedback.questions?.[Number(prefix[1]) - 1]
-                          : undefined;
-                        return (
-                          <p key={index}>
-                            <QuestionCaption question={question} />
-                            {prefix ? note.slice(prefix[0].length) : note}
-                          </p>
-                        );
-                      })}
-                  </div>
-                )}
                 <div className="score-list">
+                  {(["glows", "grows"] as const).map((kind) => (
+                    <section key={kind} className="score-card">
+                      <h2>{kind === "glows" ? "Glows" : "Grows"}</h2>
+                      {feedback[kind]?.length ? (
+                        <ul className="feedback-points">
+                          {feedback[kind].map((item) => (
+                            <li key={item.text}>
+                              {item.text}
+                              <details>
+                                <summary>
+                                  Question{" "}
+                                  {feedback.questions[item.turn_index].number}
+                                  {feedback.questions[item.turn_index].kind ===
+                                  "follow_up"
+                                    ? " follow-up"
+                                    : ""}
+                                </summary>
+                                <p>
+                                  {feedback.questions[item.turn_index].text}
+                                </p>
+                                {item.quote && (
+                                  <blockquote>“{item.quote}”</blockquote>
+                                )}
+                              </details>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>
+                          {kind === "glows"
+                            ? "There isn’t enough repeated evidence to highlight a consistent strength yet."
+                            : "No specific next step was recorded for this interview."}
+                        </p>
+                      )}
+                    </section>
+                  ))}
+                </div>
+                <section
+                  className="score-list"
+                  aria-labelledby="rubric-heading"
+                >
+                  <h2 id="rubric-heading">Skill breakdown</h2>
                   {feedback.dimensions.map((item, index) => (
                     <article
                       className="score-card reveal"
@@ -529,7 +550,7 @@ function App() {
                       style={{ "--i": index } as CSSProperties}
                     >
                       <div className="score-heading">
-                        <h2>{dimensionLabel(item.dimension)}</h2>
+                        <h3>{dimensionLabel(item.dimension)}</h3>
                         <LevelMeter level={item.level} />
                       </div>
                       {item.evidence.map((evidence, index) => (
@@ -547,7 +568,29 @@ function App() {
                       There are no rubric scores for this interview.
                     </p>
                   )}
-                </div>
+                </section>
+                {feedback.note && (
+                  <details className="feedback-note">
+                    <summary>Coaching by question</summary>
+                    {feedback.note
+                      .split(/\n(?=Turn \d+: )/)
+                      .map((note, index) => {
+                        const prefix = /^Turn (\d+): /.exec(note);
+                        return (
+                          <p key={index}>
+                            <QuestionCaption
+                              question={
+                                prefix
+                                  ? feedback.questions[Number(prefix[1]) - 1]
+                                  : undefined
+                              }
+                            />
+                            {prefix ? note.slice(prefix[0].length) : note}
+                          </p>
+                        );
+                      })}
+                  </details>
+                )}
                 <button className="button" onClick={reset}>
                   Back to start
                 </button>

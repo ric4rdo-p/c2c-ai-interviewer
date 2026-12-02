@@ -5,7 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from app.storage.records import Feedback, Session, State
+from app.feedback.highlights import Highlight
+from app.storage.records import FeedbackBase, Session, State
 
 
 class LoginRequest(BaseModel):
@@ -69,7 +70,9 @@ class FeedbackQuestion(BaseModel):
     text: str
 
 
-class InterviewFeedback(Feedback):
+class InterviewFeedback(FeedbackBase):
+    glows: list[Highlight]
+    grows: list[Highlight]
     questions: list[FeedbackQuestion]
 
 

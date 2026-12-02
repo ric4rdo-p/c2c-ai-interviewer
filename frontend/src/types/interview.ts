@@ -27,10 +27,18 @@ export interface AnswerResponse {
   next: NextItem;
 }
 
+export interface FeedbackHighlight {
+  text: string;
+  turn_index: number;
+  quote: string | null;
+}
+
 export interface FeedbackResponse {
   session_id: string;
   state: SessionState;
   feedback: {
+    glows: FeedbackHighlight[];
+    grows: FeedbackHighlight[];
     questions: Array<{
       number: number;
       kind: "question" | "follow_up";
