@@ -7,7 +7,7 @@ Real environment variables win over the .env file. Empty values fall back to the
 from pathlib import Path
 from typing import Annotated, Any
 
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from sqlalchemy.engine import make_url
 
@@ -30,6 +30,10 @@ class Settings(BaseSettings):
     # Pilot access: a student enters one of these codes, with their user ID and password, to log
     # in. Removing a code logs out everyone who used it. Empty lets no one in.
     access_codes: Annotated[frozenset[str], NoDecode] = frozenset()
+    gemini_api_key: SecretStr | None = None
+    hf_token: SecretStr | None = None
+    gemini_model: str = "gemini-3.1-flash-lite"
+    hf_model: str = "Qwen/Qwen3-32B"
     login_ttl_hours: int = Field(default=8, ge=1, le=24 * 7)  # how long a login lasts
     cookie_secure: bool = False  # true once the app is served over HTTPS
     llm_model: str = "gpt-6-luna"  # must have an entry in the price table

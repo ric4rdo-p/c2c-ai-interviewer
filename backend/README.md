@@ -1,6 +1,6 @@
-# AI Interviewer: backend skeleton
+# AI Interviewer backend
 
-A runnable skeleton of the AI Interviewer backend. Every endpoint exists and returns **placeholder** answers, and session state is tracked for real. PII redaction is real. The rest of the logic (LLM analysis, follow-up rules, rubric scoring) plugs in later through fixed stub functions.
+FastAPI runs the interview with hosted Gemini or Hugging Face. Each answer is redacted locally before evaluation. On a provider failure the answer may be retried.
 
 > Status: DRAFT. The question bank in `content/questions.json` is a placeholder. Use fake data only.
 
@@ -36,17 +36,16 @@ This login is for the demo only. HireWheel is the long-term login; it replaces `
 
 Errors: 401 not logged in or wrong login details, 403 a POST from another origin, 404 unknown session, 409 action not allowed in the current state or the session was changed by another request at the same moment (reload and retry), 422 invalid request, 503 the answer could not be processed (redaction failed; nothing was stored, so the student can send it again).
 
-## Replace a stub
+## Hosted evaluation
 
-Each plug-in point has a fixed signature. Replace the body and the API keeps working.
+Configure `GEMINI_API_KEY` or `HF_TOKEN` in the server environment or `backend/.env`.
+When both are present, Gemini runs first and Hugging Face handles rate-limit fallback.
+Use free-tier accounts for the bundled zero-cost price entries. Configure actual model
+prices in `content/llm_prices.json` when enabling billing or changing models.
 
-| Plug-in | File | Owner |
-| --- | --- | --- |
-| `pick_question(session, bank, settings)` | `app/interview/questions.py` | Question bank |
-| `analyze_answer(answer, turn)` | `app/interview/rules.py` | Answer analysis |
-| `next_move(session, analysis, bank, settings)` | `app/interview/rules.py` | Follow-up rules and turn caps |
-| `score(session)` | `app/feedback/scoring.py` | Rubric scoring |
-| `LLMProvider` (replaces `StubLLM`) | `app/providers/llm.py` | LLM and cost-per-session logging |
+Each accepted answer and its verified feedback are saved together. Session feedback shows
+the highest demonstrated level per dimension, evidence from turns at that level, and coaching
+from the latest answer. Unscored dimensions are omitted. Existing completed sessions retain their feedback.
 
 ## PII redaction
 

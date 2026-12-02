@@ -31,7 +31,7 @@ def create_app(
     )
     logins = LoginService(UserRepository(repository.engine, repository.lock), settings, clock)
 
-    app = FastAPI(title="AI Interviewer API (skeleton)", version="0.1.0")
+    app = FastAPI(title="AI Interviewer API", version="0.1.0")
     app.state.repository = repository
     app.state.logins = logins
     if settings.frontend_origin:
