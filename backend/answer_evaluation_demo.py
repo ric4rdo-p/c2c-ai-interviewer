@@ -15,7 +15,7 @@ from answer_evaluation import (
     EvaluationError,
     FollowUpDecision,
     QuestionType,
-    create_groq_client,
+    create_hosted_client,
     evaluate_answer,
     generate_follow_up_question,
     select_follow_up,
@@ -131,7 +131,7 @@ def show_trace(calls: list[ApiCall]) -> None:
 def main() -> None:
     st.set_page_config(page_title="HireWheel Evaluation", layout="wide")
     st.title("HireWheel Evaluation")
-    st.caption("Live answer evaluation and follow-up selection.")
+    st.caption("Hosted evaluation with Gemini and Hugging Face.")
 
     with st.sidebar:
         st.caption(
@@ -172,8 +172,8 @@ def main() -> None:
 
     if not submitted:
         return
-    if not os.getenv("GROQ_API_KEY", "").strip():
-        st.error("Set GROQ_API_KEY in the environment before starting Streamlit.")
+    if not any(os.getenv(key, "").strip() for key in ("GEMINI_API_KEY", "HF_TOKEN")):
+        st.error("Set GEMINI_API_KEY or HF_TOKEN before starting Streamlit.")
         return
     if not question.strip():
         st.error("Enter an interview question.")
@@ -205,7 +205,7 @@ def main() -> None:
     result = decision = wording = wording_error = None
     try:
         with st.spinner("Evaluating answer…"):
-            with create_groq_client(
+            with create_hosted_client(
                 http_client=DefaultHttpxClient(
                     event_hooks={"request": [record_request], "response": [record_response]},
                     follow_redirects=False,

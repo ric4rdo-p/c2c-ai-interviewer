@@ -31,7 +31,7 @@ Users are high school students, so privacy is built into the design:
 | Frontend | React, TypeScript, Vite |
 | Backend | Python, FastAPI |
 | Storage | SQLite (SQLAlchemy + Alembic) |
-| LLM | Groq GPT-OSS 20B for local answer-evaluation and follow-up testing |
+| LLM | Hosted Gemini and Hugging Face for answer-evaluation and follow-up testing |
 | Speech-to-text | faster-whisper (tiny) |
 | Text-to-speech | Google TTS |
 | PII redaction | Presidio + spaCy + custom rules |
@@ -56,10 +56,9 @@ Setup instructions will be added once the frontend and backend are scaffolded. Y
 
 Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`, then fill in the values.
 
-### Test answer evaluation and follow-ups with Groq
+### Test answer evaluation and follow-ups
 
-Use Python 3.12. Set `GROQ_API_KEY` in the shell environment before starting the demo.
-[Get a Groq API key](https://console.groq.com/keys).
+Use Python 3.12. Set `GEMINI_API_KEY` or `HF_TOKEN` in the shell environment before starting the demo.
 
 Run these commands from the repository root.
 
@@ -75,10 +74,8 @@ After an HTTP 429, each evaluation or follow-up tries the next configured model 
 
 | Order | Model | Environment variable |
 | --- | --- | --- |
-| 1 | Groq GPT-OSS 20B (override with `LLM_MODEL`) | `GROQ_API_KEY` |
-| 2 | Groq GPT-OSS 120B | Same Groq key |
-| 3 | Gemini 3.1 Flash-Lite (override with `GEMINI_MODEL`) | `GEMINI_API_KEY` |
-| 4 | Hugging Face Qwen3-32B (override with `HF_MODEL`) | `HF_TOKEN` with Inference Providers permission |
+| 1 | Gemini 3.1 Flash-Lite (override with `GEMINI_MODEL`) | `GEMINI_API_KEY` |
+| 2 | Hugging Face Qwen3-32B (override with `HF_MODEL`) | `HF_TOKEN` with Inference Providers permission |
 
 Set optional keys before starting Streamlit. The app skips providers whose key is missing.
 For zero-cost testing, use a Gemini free-tier project and a Hugging Face account with
@@ -87,17 +84,14 @@ and [Hugging Face credits](https://huggingface.co/docs/inference-providers/prici
 
 #### Run the evaluator directly
 
-Use the same dependencies and set `GROQ_API_KEY` in the shell environment. The standalone
-evaluator reads process environment variables. It defaults to `openai/gpt-oss-20b` on
-[Groq's Free Plan](https://console.groq.com/docs/rate-limits). To try another
-Groq model that supports strict structured output and low reasoning effort, set `LLM_MODEL`.
+Use the same dependencies and environment variables as the demo.
 
 From `backend/`, run this Python example with synthetic data. The direct evaluator
 expects its caller to redact the text before passing it in.
 
 ```python
 from answer_evaluation import (
-    create_groq_client,
+    create_hosted_client,
     evaluate_answer,
     generate_follow_up_question,
     select_follow_up,
@@ -110,7 +104,7 @@ if safe_question.status != "ok" or safe_answer.status != "ok":
     raise RuntimeError("Local redaction failed.")
 question, answer = safe_question.text, safe_answer.text
 
-with create_groq_client() as client:
+with create_hosted_client() as client:
     evaluation = evaluate_answer(question, answer, "behavioral", client=client)
     decision = select_follow_up(evaluation, follow_ups_asked=0, interviewer_turns=1)
     follow_up = generate_follow_up_question(decision, question, answer, client=client)

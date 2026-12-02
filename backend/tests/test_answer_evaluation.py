@@ -11,6 +11,7 @@ from answer_evaluation import (
     FollowUpDecision,
     RubricAssessment,
     create_groq_client,
+    create_hosted_client,
     evaluate_answer,
     generate_follow_up_question,
     select_follow_up,
@@ -149,7 +150,10 @@ def test_groq_client_uses_groq_credentials(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 @pytest.mark.parametrize("success", [True, False])
-def test_rate_limit_fallback_chain(monkeypatch: pytest.MonkeyPatch, success: bool) -> None:
+@pytest.mark.parametrize("hosted", [True, False])
+def test_rate_limit_fallback_chain(
+    monkeypatch: pytest.MonkeyPatch, success: bool, hosted: bool
+) -> None:
     monkeypatch.setenv("GROQ_API_KEY", "test-groq")
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini")
     monkeypatch.setenv("HF_TOKEN", "test-hf")
@@ -178,7 +182,8 @@ def test_rate_limit_fallback_chain(monkeypatch: pytest.MonkeyPatch, success: boo
             )
         return Response(429, json={"error": {"message": "Rate limited"}})
 
-    with create_groq_client(http_client=Client(transport=MockTransport(respond))) as client:
+    factory = create_hosted_client if hosted else create_groq_client
+    with factory(http_client=Client(transport=MockTransport(respond))) as client:
         decision = FollowUpDecision(action="targeted", target="testing", reason="Missing detail.")
         if success:
             assert (
@@ -188,9 +193,11 @@ def test_rate_limit_fallback_chain(monkeypatch: pytest.MonkeyPatch, success: boo
         else:
             with pytest.raises(EvaluationError, match="All configured models are rate-limited"):
                 generate_follow_up_question(decision, QUESTION, ANSWER, client=client)
-    assert attempts == [
+    groq_attempts = [
         ("api.groq.com", "openai/gpt-oss-20b", "Bearer test-groq"),
         ("api.groq.com", "openai/gpt-oss-120b", "Bearer test-groq"),
+    ]
+    assert attempts == ([] if hosted else groq_attempts) + [
         ("generativelanguage.googleapis.com", "gemini-3.1-flash-lite", "Bearer test-gemini"),
         ("router.huggingface.co", "Qwen/Qwen3-32B", "Bearer test-hf"),
     ]
