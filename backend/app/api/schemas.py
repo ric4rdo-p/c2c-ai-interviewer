@@ -8,6 +8,16 @@ from pydantic import BaseModel, Field
 from app.storage.records import Feedback, Session, State
 
 
+class LoginRequest(BaseModel):
+    access_code: str = Field(min_length=1, max_length=128)
+    user_id: str = Field(min_length=1, max_length=32)
+    password: str = Field(min_length=1, max_length=128)  # capped: hashing cost grows with length
+
+
+class LoginResponse(BaseModel):
+    user_id: str
+
+
 class AnswerRequest(BaseModel):
     text: str = Field(min_length=1, max_length=5000)
 

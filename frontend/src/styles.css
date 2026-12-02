@@ -85,9 +85,33 @@ p {
   flex-direction: column;
 }
 .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
   padding: 16px max(6vw, 24px);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+/* The one secondary action style: a text link that still works as a button. */
+.link-button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 .brand {
   display: inline-flex;
@@ -131,6 +155,7 @@ textarea {
 input:focus-visible,
 textarea:focus-visible,
 .button:focus-visible,
+.link-button:focus-visible,
 .brand:focus-visible {
   outline: 3px solid var(--navy);
   outline-offset: 2px;
@@ -271,8 +296,15 @@ textarea::placeholder {
   font-size: 14px;
   color: var(--text-on-navy);
 }
+.start-card h2 {
+  margin-bottom: 12px;
+}
 .start-card input {
   border-color: transparent;
+}
+/* Each field is a label and its input; the gap between fields is twice the one inside. */
+.start-card input + label {
+  margin-top: 16px;
 }
 .start-card .button {
   border-color: var(--orange);

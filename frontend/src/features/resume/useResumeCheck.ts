@@ -5,7 +5,7 @@ import type { ResumeRedactionResponse } from "../../types/interview";
 const MAX_BYTES = 2_000_000;
 
 /** Upload a PDF resume and get back only its redacted text. Everything stays in memory. */
-export function useResumeCheck(accessCode: string) {
+export function useResumeCheck() {
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
   const [result, setResult] = useState<ResumeRedactionResponse | null>(null);
@@ -39,7 +39,7 @@ export function useResumeCheck(accessCode: string) {
     setBusy(true);
     setError("");
     try {
-      setResult(await redactResume(accessCode, file));
+      setResult(await redactResume(file));
     } catch (reason) {
       setError(
         reason instanceof Error

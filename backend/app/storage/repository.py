@@ -39,6 +39,16 @@ class SessionRepository:
         self._engine = make_engine(database_url)
         self._lock = threading.Lock()
 
+    @property
+    def engine(self) -> Engine:
+        """Shared with UserRepository, so an in-memory test database is one database."""
+        return self._engine
+
+    @property
+    def lock(self) -> threading.Lock:
+        """Shared with UserRepository: one lock for every use of the engine."""
+        return self._lock
+
     def create_schema(self) -> None:
         """For throwaway databases (tests, demo). Real databases are set up by Alembic."""
         Base.metadata.create_all(self._engine)

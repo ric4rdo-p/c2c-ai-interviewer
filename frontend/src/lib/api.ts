@@ -1,27 +1,35 @@
 import type {
   AnswerResponse,
   FeedbackResponse,
+  LoginResponse,
   ResumeRedactionResponse,
   StartResponse,
 } from "../types/interview";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-async function request<T>(
-  path: string,
-  accessCode: string,
-  init?: RequestInit,
-): Promise<T> {
+/** An error response from the backend. `status` 401 means the login is missing or ended. */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
       ...init,
+      // Sends the HttpOnly login cookie the backend set. The page never reads it.
+      credentials: "include",
       headers: {
         // A file upload sets its own multipart Content-Type.
         ...(init?.body instanceof FormData
           ? {}
           : { "Content-Type": "application/json" }),
-        "X-Access-Code": accessCode,
         ...init?.headers,
       },
     });
@@ -39,39 +47,59 @@ async function request<T>(
       typeof body.detail === "string"
         ? body.detail
         : "Something went wrong. Please try again.";
-    throw new Error(detail);
+    throw new ApiError(
+      detail.charAt(0).toUpperCase() + detail.slice(1),
+      response.status,
+    );
   }
+  if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
 }
 
-export const startInterview = (accessCode: string) =>
-  request<StartResponse>("/sessions", accessCode, { method: "POST" });
+export const login = (accessCode: string, userId: string, password: string) =>
+  request<LoginResponse>("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({
+      access_code: accessCode,
+      user_id: userId,
+      password,
+    }),
+  });
 
-export const submitAnswer = (
-  sessionId: string,
-  accessCode: string,
-  text: string,
-) =>
+export const logout = () => request<void>("/auth/logout", { method: "POST" });
+
+/** The logged-in user, or null when there is no login (or it has ended). */
+export async function getMe(): Promise<LoginResponse | null> {
+  try {
+    return await request<LoginResponse>("/auth/me");
+  } catch (reason) {
+    if (reason instanceof ApiError && reason.status === 401) return null;
+    throw reason;
+  }
+}
+
+export const startInterview = () =>
+  request<StartResponse>("/sessions", { method: "POST" });
+
+export const submitAnswer = (sessionId: string, text: string) =>
   request<AnswerResponse>(
     `/sessions/${encodeURIComponent(sessionId)}/answers`,
-    accessCode,
     {
       method: "POST",
       body: JSON.stringify({ text }),
     },
   );
 
-export const getFeedback = (sessionId: string, accessCode: string) =>
+export const getFeedback = (sessionId: string) =>
   request<FeedbackResponse>(
     `/sessions/${encodeURIComponent(sessionId)}/feedback`,
-    accessCode,
     { method: "POST" },
   );
 
-export function redactResume(accessCode: string, file: File) {
+export function redactResume(file: File) {
   const body = new FormData();
   body.append("file", file);
-  return request<ResumeRedactionResponse>("/resumes/redact", accessCode, {
+  return request<ResumeRedactionResponse>("/resumes/redact", {
     method: "POST",
     body,
   });

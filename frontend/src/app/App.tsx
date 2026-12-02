@@ -1,20 +1,29 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import logo from "../assets/c2c-logo.svg";
+import { LoginForm } from "../features/login/LoginForm";
 import { ResumeCheck } from "../features/resume/ResumeCheck";
-import { getFeedback, startInterview, submitAnswer } from "../lib/api";
+import {
+  ApiError,
+  getFeedback,
+  getMe,
+  logout,
+  startInterview,
+  submitAnswer,
+} from "../lib/api";
 import type { FeedbackResponse } from "../types/interview";
 
-type Phase = "welcome" | "resume" | "interview" | "feedback";
+type Phase = "loading" | "welcome" | "resume" | "interview" | "feedback";
 type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
 type ChatMessage = { speaker: "interviewer" | "student"; text: string };
 
 const MAX_ANSWER_LENGTH = 5000;
 // The counter only appears near the limit, where it helps.
 const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
+const LOGIN_ENDED = "Your login has ended. Please log in again.";
 
 function App() {
-  const [phase, setPhase] = useState<Phase>("welcome");
-  const [accessCode, setAccessCode] = useState("");
+  const [phase, setPhase] = useState<Phase>("loading");
+  const [userId, setUserId] = useState<string | null>(null);
   const [sessionId, setSessionId] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [answer, setAnswer] = useState("");
@@ -26,6 +35,14 @@ function App() {
   const [error, setError] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
+  // A page refresh keeps the login: the browser still holds the cookie.
+  useEffect(() => {
+    getMe()
+      .then((me) => setUserId(me?.user_id ?? null))
+      .catch(() => setUserId(null))
+      .finally(() => setPhase("welcome"));
+  }, []);
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -35,21 +52,32 @@ function App() {
     });
   }, [messages]);
 
+  /** A 401 means the login ended (expired, logged out elsewhere, or its access code was
+   * removed): go back to the login form. Anything else is shown where it happened. */
+  function handleError(reason: unknown, fallback: string) {
+    if (reason instanceof ApiError && reason.status === 401) {
+      reset();
+      setUserId(null);
+      setError(LOGIN_ENDED);
+      return;
+    }
+    setError(reason instanceof Error ? reason.message : fallback);
+  }
+
   async function begin() {
-    if (!accessCode.trim()) return;
     setBusy(true);
     setError("");
     try {
-      const result = await startInterview(accessCode.trim());
+      const result = await startInterview();
       setSessionId(result.session_id);
       setTurnCount(result.turn_count);
       if (result.state === "complete") {
-        await showFeedback(result.session_id, accessCode.trim());
+        await showFeedback(result.session_id);
       } else if (
         result.state === "awaiting_feedback" ||
         result.state === "scoring"
       ) {
-        await showFeedback(result.session_id, accessCode.trim());
+        await showFeedback(result.session_id);
       } else {
         setMessages(
           result.next?.text
@@ -60,21 +88,32 @@ function App() {
         setPhase(result.turn_count === 0 ? "resume" : "interview");
       }
     } catch (reason) {
-      setError(
-        reason instanceof Error
-          ? reason.message
-          : "Couldn’t start the interview. Try again.",
-      );
+      handleError(reason, "Couldn’t start the interview. Try again.");
     } finally {
       setBusy(false);
     }
   }
 
-  async function showFeedback(id: string, code: string) {
+  async function showFeedback(id: string) {
     setPhase("feedback");
     setFeedback(null);
-    const result = await getFeedback(id, code);
+    const result = await getFeedback(id);
     setFeedback(result.feedback);
+  }
+
+  function loggedIn(id: string) {
+    setUserId(id);
+    void begin();
+  }
+
+  async function logOut() {
+    try {
+      await logout();
+    } catch {
+      // The login is ended on this page either way; the cookie expires on its own.
+    }
+    reset();
+    setUserId(null);
   }
 
   async function retryFeedback() {
@@ -82,13 +121,9 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      await showFeedback(sessionId, accessCode.trim());
+      await showFeedback(sessionId);
     } catch (reason) {
-      setError(
-        reason instanceof Error
-          ? reason.message
-          : "Feedback couldn’t load. Try again.",
-      );
+      handleError(reason, "Feedback couldn’t load. Try again.");
     } finally {
       setBusy(false);
     }
@@ -100,7 +135,7 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      const result = await submitAnswer(sessionId, accessCode.trim(), text);
+      const result = await submitAnswer(sessionId, text);
       setAnswer("");
       setTurnCount(result.turn_count);
       setMessages((current) => [
@@ -111,14 +146,10 @@ function App() {
           : []),
       ]);
       if (result.next.type === "end" || result.state === "awaiting_feedback") {
-        await showFeedback(sessionId, accessCode.trim());
+        await showFeedback(sessionId);
       }
     } catch (reason) {
-      setError(
-        reason instanceof Error
-          ? reason.message
-          : "Your answer didn’t go through. Try again.",
-      );
+      handleError(reason, "Your answer didn’t go through. Try again.");
     } finally {
       setBusy(false);
     }
@@ -148,6 +179,18 @@ function App() {
           <img src={logo} alt="Code2College" width={169} height={30} />
           <span>Interview practice</span>
         </a>
+        {userId && (
+          <div className="account">
+            <span>Logged in as {userId}</span>
+            <button
+              className="link-button"
+              type="button"
+              onClick={() => void logOut()}
+            >
+              Log out
+            </button>
+          </div>
+        )}
       </header>
 
       <main>
@@ -190,51 +233,32 @@ function App() {
                 </li>
               </ol>
             </figure>
-            <form
-              className="start-card"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void begin();
-              }}
-            >
-              <label htmlFor="access-code">Practice code</label>
-              <p id="access-code-hint" className="field-hint">
-                Code2College gives you this code.
-              </p>
-              <input
-                id="access-code"
-                aria-describedby="access-code-hint"
-                type="password"
-                autoComplete="off"
-                value={accessCode}
-                onChange={(event) => setAccessCode(event.target.value)}
-                required
-              />
-              <button
-                className="button button-wide"
-                type="submit"
-                disabled={busy || !accessCode.trim()}
-              >
-                {busy ? "Starting…" : "Start interview"}
-              </button>
-              <p className="privacy-note">
-                Names, emails and other personal details are removed from your
-                answers before they’re saved.
-              </p>
-              {error && (
-                <p className="error-message" role="alert">
-                  {error}
-                </p>
-              )}
-            </form>
+            {userId ? (
+              <div className="start-card">
+                <h2>Ready when you are</h2>
+                <p className="field-hint">You’re logged in as {userId}.</p>
+                <button
+                  className="button button-wide"
+                  type="button"
+                  onClick={() => void begin()}
+                  disabled={busy}
+                >
+                  {busy ? "Starting…" : "Start interview"}
+                </button>
+                {error && (
+                  <p className="error-message" role="alert">
+                    {error}
+                  </p>
+                )}
+              </div>
+            ) : (
+              <LoginForm onLoggedIn={loggedIn} notice={error} />
+            )}
           </section>
         )}
 
         {phase === "resume" && (
-          <ResumeCheck
-            accessCode={accessCode.trim()}
-            onContinue={() => setPhase("interview")}
-          />
+          <ResumeCheck onContinue={() => setPhase("interview")} />
         )}
 
         {phase === "interview" && (

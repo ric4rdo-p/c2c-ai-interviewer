@@ -32,6 +32,7 @@ frontend/src/
 - Never put API keys in frontend code or in `VITE_` variables. Everything in those is public.
 - Never put audio, transcripts, resume text, feedback, or access codes in localStorage, sessionStorage, IndexedDB, or cookies. Keep them in memory.
 - The one exception: a non-sensitive session ID may go in sessionStorage so a page refresh can resume the interview.
+- The login cookie is the other exception. The backend sets it as HttpOnly and `SameSite=Strict`. The frontend never reads, writes or stores it; it only sends requests with `credentials: "include"`. The access code and password stay in the login form's memory and are cleared once login succeeds.
 - Stream microphone audio to the backend. Don't record it into files or blobs that outlive the request.
 - Release the microphone when the interview ends or the component unmounts.
 - Render user text as plain text. Model output may be rendered as Markdown with `react-markdown`, with raw HTML turned off. Never use `dangerouslySetInnerHTML`.
