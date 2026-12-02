@@ -53,13 +53,11 @@ p {
   margin: 0;
 }
 
-/* The one motion idea: content wipes in from the left with clip-path. */
+/* The one motion idea: content wipes in from the left with clip-path, and an answered
+   question wipes out to the right before the next one wipes in. */
 .reveal {
   animation: reveal 450ms var(--ease) both;
   animation-delay: calc(var(--i, 0) * 120ms);
-}
-.chat-student.reveal {
-  animation-name: reveal-from-right;
 }
 @keyframes reveal {
   from {
@@ -69,12 +67,15 @@ p {
     clip-path: inset(0 0 0 0);
   }
 }
-@keyframes reveal-from-right {
+.question-leave {
+  animation: wipe-out 350ms var(--ease) both;
+}
+@keyframes wipe-out {
   from {
-    clip-path: inset(0 0 0 100%);
+    clip-path: inset(0 0 0 0);
   }
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 0 0 100%);
   }
 }
 
@@ -330,14 +331,14 @@ textarea::placeholder {
 .feedback-layout {
   width: min(760px, 100%);
 }
-.interview-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.interview-heading h1,
 .feedback-heading h1 {
   font-size: 28px;
 }
@@ -347,60 +348,55 @@ textarea::placeholder {
   font-weight: 700;
   white-space: nowrap;
 }
-.chat-card {
+.question-stage {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 32px;
+  align-items: center;
+  min-height: 220px;
+  padding: 32px;
   background: var(--surface);
   border: 2px solid var(--navy);
   border-radius: var(--radius);
-  overflow: hidden;
 }
-.chat-thread {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-height: 260px;
-  max-height: min(55vh, 520px);
-  overflow-y: auto;
-  padding: 24px;
+.kiri {
+  margin: 0;
+  text-align: center;
 }
-.chat-message {
-  max-width: 85%;
-}
-.chat-student {
-  align-self: flex-end;
-}
-.chat-name {
+.kiri img {
   display: block;
-  margin-bottom: 4px;
+  width: 168px;
+  height: 168px;
+}
+.kiri figcaption {
+  /* Always three lines tall (the longest line needs that), so a shorter line from Kiri never
+     resizes the card. */
+  min-height: calc(3 * 1.6em);
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.question-slot {
+  min-width: 0;
+}
+.question-label {
+  display: block;
+  margin-bottom: 12px;
   font-size: 14px;
   font-weight: 700;
   color: var(--text-muted);
 }
-.chat-student .chat-name {
-  text-align: right;
-}
-.chat-message p {
-  padding: 12px 16px;
-  border-radius: var(--radius);
+.question-text {
+  font-size: 28px;
+  line-height: 1.3;
   overflow-wrap: anywhere;
-  white-space: pre-wrap;
 }
-.chat-interviewer p {
-  background: var(--light-blue);
-  border-left: 4px solid var(--cyan);
-  font-size: 18px;
+.answer-panel {
+  margin-top: 20px;
 }
-.chat-student p {
-  background: var(--navy);
-  color: #fff;
-}
-.chat-waiting {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-.chat-composer {
-  padding: 20px 24px;
-  border-top: 2px solid var(--navy);
-  background: var(--page);
+.answer-panel textarea {
+  min-height: 112px;
+  max-height: 240px;
 }
 .answer-footer {
   display: flex;
@@ -506,12 +502,32 @@ textarea::placeholder {
   .start-card {
     padding: 24px;
   }
-  .chat-thread,
-  .chat-composer {
-    padding: 16px;
+  /* Phones: Kiri and her line sit in a row above the question, so the line has room. */
+  .question-stage {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    min-height: 0;
+    padding: 20px;
   }
-  .chat-message {
-    max-width: 95%;
+  .kiri {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+  .kiri img {
+    flex: none;
+    width: 72px;
+    height: 72px;
+  }
+  .kiri figcaption {
+    min-height: calc(2 * 1.6em);
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+  }
+  .question-text {
+    font-size: 22px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
