@@ -30,22 +30,20 @@ This login is for the demo only. HireWheel is the long-term login; it replaces `
 | `POST /sessions` | Start an interview. No body. Returns the session ID and first question. If the student has an unfinished interview, returns that one instead (`200`, `resumed: true`) with the question they were on. |
 | `GET /sessions/{id}` | Current state and progress. |
 | `POST /sessions/{id}/answers` | Submit a text answer. Returns the next question or follow-up, or `end`. |
+| `POST /sessions/{id}/answers/stream` | Submit text and the expected turn count. Streams interviewer previews followed by the saved result. |
 | `POST /sessions/{id}/end` | Finish early. Moves to `awaiting_feedback`. |
-| `POST /sessions/{id}/feedback` | Generate feedback once the interview has ended, and move to `complete`. Calling it again returns the same feedback without rescoring. 409 if the interview has not ended or another request is already scoring it. |
+| `POST /sessions/{id}/feedback` | Generate feedback once the interview has ended, and move to `complete`. Repeated requests return the saved report. Pass `?retry_missing=true` to retry only missing scores when `feedback.can_retry` is true. 409 if the interview has not ended or another request is already scoring it. |
 | `GET /sessions/{id}/feedback` | Read feedback that was already generated. Changes nothing. 409 until it exists. |
 
 Errors: 401 not logged in or wrong login details, 403 a POST from another origin, 404 unknown session, 409 action not allowed in the current state or the session was changed by another request at the same moment (reload and retry), 422 invalid request, 503 the answer could not be processed (redaction failed; nothing was stored, so the student can send it again).
 
 ## Hosted evaluation
 
-Configure `GEMINI_API_KEY` or `HF_TOKEN` in the server environment or `backend/.env`.
-When both are present, Gemini runs first and Hugging Face handles rate-limit fallback.
-Use free-tier accounts for the bundled zero-cost price entries. Configure actual model
-prices in `content/llm_prices.json` when enabling billing or changing models.
+The interview uses the OpenAI Responses API with `gpt-6-luna`. Set `OPENAI_API_KEY` in the backend environment or `backend/.env` before starting the server.
 
 Each accepted answer and its verified feedback are saved together. Session feedback shows
 the highest demonstrated level per dimension, evidence from turns at that level, and coaching
-from the latest answer. Unscored dimensions are omitted. Existing completed sessions retain their feedback.
+from the latest answer for each question. For eligible follow-ups, one streamed response supplies both the interviewer’s question and the rubric. The browser can display the question and accept a draft as scoring finishes. If a score is missed, the report retries it at wrap-up and offers a manual retry if needed.
 
 ## PII redaction
 
@@ -71,9 +69,9 @@ Every LLM call is priced from `content/llm_prices.json` (USD per million tokens;
 - Feedback quotes that are not word for word in the transcript are removed before storing.
 - Logs contain session IDs, state changes and login event names only. Passwords, login tokens, access codes and typed user IDs are never logged; the database holds only their hashes.
 - Two requests at the same moment can't overwrite each other: each save checks the session's version number and is refused if another request saved first. The database also allows only one unfinished session per student. Both hold across several server processes.
-- Caps are enforced by settings validation: at most 12 answers per session and 2 follow-ups per question (default 1).
+- The demo has three main questions and one optional follow-up per question, for up to six answers.
 - Only `app/storage/` touches the database. It has three tables: `sessions` (one row per interview, feedback as JSON, a version number), `turns` (one row per question and its redacted answer, keyed by session and turn number, indexed by `question_id`) and `llm_calls` (one row per LLM call with tokens and cost). Times are stored in UTC.
 
 ## Not built yet
 
-LLM calls, real follow-up rules and rubric scoring, voice, authentication through HireWheel (the demo login stands in for it), and the one-interview-per-day limit.
+Voice, authentication through HireWheel (the demo login stands in for it), and the one-interview-per-day limit.

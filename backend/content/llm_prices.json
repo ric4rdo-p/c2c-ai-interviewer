@@ -3,6 +3,7 @@
   "per_million_tokens": {
     "gpt-6-luna": {"input": 0.10, "output": 0.50},
     "gemini-3.1-flash-lite": {"input": 0.0, "output": 0.0},
+    "gemini-3.5-flash-lite": {"input": 0.0, "output": 0.0},
     "Qwen/Qwen3-32B": {"input": 0.0, "output": 0.0},
     "stub-model": {"input": 0.0, "output": 0.0}
   }

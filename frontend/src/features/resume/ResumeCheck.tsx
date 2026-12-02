@@ -35,7 +35,7 @@ function resumeTopic(text: string): ResumeTopic | null {
 }
 
 type Props = {
-  onContinue: (topic: ResumeTopic | null) => void;
+  onContinue: (topic: ResumeTopic | null, resumeText?: string) => void;
   starting: boolean;
 };
 
@@ -130,7 +130,10 @@ export function ResumeCheck({ onContinue, starting }: Props) {
           className="button"
           type="button"
           onClick={() =>
-            onContinue(result ? resumeTopic(result.redacted_text) : null)
+            onContinue(
+              result ? resumeTopic(result.redacted_text) : null,
+              result?.redacted_text.slice(0, 12000),
+            )
           }
           disabled={!result || starting || busy}
         >

@@ -5,7 +5,6 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 import app.interview.service as service
-from answer_evaluation import FollowUpDecision
 from app.api.routes import add_error_handlers
 from app.interview.cost import UnknownModel
 from app.interview.service import SessionNotFound
@@ -93,10 +92,10 @@ def test_answer_validation(client):
 def test_full_interview_follows_plan_and_ends(client):
     sid = start(client)["session_id"]
     answers = run_to_end(client, sid)
-    # 6 planned questions, each with one follow-up
-    assert answers == 12
+    # Each of the three main questions can have its own follow-up.
+    assert answers == 6
     view = client.get(f"/sessions/{sid}").json()
-    assert view["state"] == "awaiting_feedback" and view["turn_count"] == 12
+    assert view["state"] == "awaiting_feedback" and view["turn_count"] == 6
 
 
 @pytest.mark.parametrize("followup_limit", [0, 1, 2])
@@ -112,14 +111,12 @@ def test_demo_sequence_and_caps(make_client, followup_limit):
             counts.append(0)
         else:
             counts[-1] += 1
-        assert len(ids) + sum(counts) <= 12
+        assert len(ids) + sum(counts) <= 6
         result = client.post(f"/sessions/{sid}/answers", json={"text": "I checked the inputs."})
         result.raise_for_status()
         item = result.json()["next"]
-    planned = ["b1", "b2", "b3", "b4", "t1", "t2"]
-    assert ids == planned[: len(ids)]
-    assert all(count == followup_limit for count in counts)
-    assert len(ids) + sum(counts) == min(12, 6 * (1 + followup_limit))
+    assert ids == ["b1", "b2", "t1"]
+    assert counts == [int(followup_limit > 0)] * 3
     feedback = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
     assert len(feedback["note"].splitlines()) == len(ids) + sum(counts)
 
@@ -127,15 +124,7 @@ def test_demo_sequence_and_caps(make_client, followup_limit):
 @pytest.mark.parametrize(
     "category,expected", [("behavioral", "question"), ("technical", "follow_up")]
 )
-def test_optional_detail_alone_does_not_extend_a_behavioral_answer(
-    make_client, monkeypatch, category, expected
-):
-    monkeypatch.setattr(
-        "app.providers.hosted.select_follow_up",
-        lambda *_args, **_kwargs: FollowUpDecision(
-            action="probe", target="test design", reason="Interesting detail."
-        ),
-    )
+def test_optional_detail_alone_does_not_extend_a_behavioral_answer(make_client, category, expected):
     client = make_client(question_plan=(category, category))
     sid = start(client)["session_id"]
     result = client.post(f"/sessions/{sid}/answers", json={"text": "I tested the inputs."})
@@ -281,9 +270,43 @@ def test_provider_outage_on_final_turn_still_delivers_feedback(make_client, monk
     assert events[-1]["answer"]["next"]["type"] == "end"
     assert client.post(path + "/stream", json=data).status_code == 409
     feedback = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
-    assert "Turn 2: Scoring was unavailable" in feedback["note"]
+    assert "Scoring was unavailable" not in feedback["note"]
+    assert "Turn 2: Explain what changed" in feedback["note"]
+    assert feedback["dimensions"][0]["evidence"][1]["turn_index"] == 1
     assert "private provider" not in str(feedback)
     assert feedback["dimensions"][0]["evidence"][0]["turn_index"] == 0
+
+
+def test_feedback_after_persistent_outage(client, monkeypatch):
+    sid = start(client)["session_id"]
+
+    def offline(*args, **kwargs):
+        raise service.EvaluationError("api", "transport error")
+
+    monkeypatch.setattr(service, "assess", offline)
+    real_recovery = service.recover_missed
+    monkeypatch.setattr(service, "recover_missed", offline)
+    client.post(f"/sessions/{sid}/answers", json={"text": "An example."}).raise_for_status()
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    result = client.post(f"/sessions/{sid}/feedback")
+    result.raise_for_status()
+    feedback = result.json()["feedback"]
+    assert not feedback["note"] and not feedback["dimensions"] and not feedback["grows"]
+    assert feedback["can_retry"] and "decision" in feedback["practice_tips"][0]
+    assert client.get(f"/sessions/{sid}/feedback").json()["feedback"] == feedback
+    monkeypatch.setattr(service, "recover_missed", real_recovery)
+    retried = client.post(f"/sessions/{sid}/feedback?retry_missing=true").json()["feedback"]
+    assert retried["dimensions"][0]["evidence"][0]["rationale"]
+    assert retried["grows"] and not retried["can_retry"] and not retried["practice_tips"]
+
+
+def test_resume_opener_uses_redacted_project_and_is_stable(client):
+    sid = start(client)["session_id"]
+    path = f"/sessions/{sid}/opener"
+    data = {"resume_text": "PROJECTS\nRecipe Scaler | Python"}
+    first = client.post(path, json=data).json()
+    assert "Recipe Scaler" in first["text"]
+    assert client.post(path, json=data).json() == first
 
 
 def test_capped_turn_streams_next_question_before_result(make_client):
@@ -417,3 +440,38 @@ def _set_state(client, sid, state):
     session = repository.get(sid)
     session.state = state
     repository.save(session)
+
+
+def test_luna_streams_follow_up_and_records_model(client):
+    sid = start(client)["session_id"]
+    response = client.post(
+        f"/sessions/{sid}/answers/stream", json={"text": "I worked on it.", "expected_turn": 0}
+    )
+    response.raise_for_status()
+    events = [json.loads(line) for line in response.text.splitlines()]
+    assert events[-1]["answer"]["next"]["type"] == "follow_up"
+    assert any(event["type"] == "preview" and event["text"] for event in events)
+    calls = client.app.state.repository.get(sid).llm_calls
+    previews = [e["text"] for e in events if e["type"] == "preview"]
+    assert len(previews) > 1 and previews[-1] == events[-1]["answer"]["next"]["text"]
+    assert [c.model for c in calls] == ["gpt-6-luna"]
+
+
+def test_streamed_follow_up_survives_a_later_scoring_failure(client, monkeypatch):
+    def invalid_score(*args, **kwargs):
+        raise ValueError("Invalid scoring evidence.")
+
+    monkeypatch.setattr("answer_evaluation._validate_evaluation", invalid_score)
+    sid = start(client)["session_id"]
+    response = client.post(
+        f"/sessions/{sid}/answers/stream", json={"text": "Unsure.", "expected_turn": 0}
+    )
+    response.raise_for_status()
+    events = [json.loads(line) for line in response.text.splitlines()]
+    result = events[-1]["answer"]["next"]
+    assert result["type"] == "follow_up"
+    assert [e["text"] for e in events if e["type"] == "preview"][-1] == result["text"]
+    assert client.app.state.repository.get(sid).feedback.pending_scores == [0]
+    client.post(f"/sessions/{sid}/end").raise_for_status()
+    report = client.post(f"/sessions/{sid}/feedback").json()["feedback"]
+    assert report["grows"] and not report["can_retry"]

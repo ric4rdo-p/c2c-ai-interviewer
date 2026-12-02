@@ -12,6 +12,7 @@ from answer_evaluation import (
     RubricAssessment,
     create_groq_client,
     create_hosted_client,
+    create_luna_client,
     evaluate_answer,
     generate_follow_up_question,
     select_follow_up,
@@ -199,6 +200,11 @@ def test_rate_limit_fallback_chain(
     ]
     assert attempts == ([] if hosted else groq_attempts) + [
         ("generativelanguage.googleapis.com", "gemini-3.1-flash-lite", "Bearer test-gemini"),
+        *(
+            [("generativelanguage.googleapis.com", "gemini-3.5-flash-lite", "Bearer test-gemini")]
+            if hosted
+            else []
+        ),
         ("router.huggingface.co", "Qwen/Qwen3-32B", "Bearer test-hf"),
     ]
 
@@ -237,3 +243,16 @@ def test_streamed_question_recovers_from_empty_primary_stream():
     assert len(attempts) == 2
     assert previews == ["How", "How did you test it?"]
     assert question == previews[-1]
+
+
+def test_luna_uses_openai_key_and_luna_model(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai")
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    with create_luna_client() as client:
+        assert client.api_key == "test-openai"
+        assert str(client.base_url) == "https://api.openai.com/v1/"
+        assert client.interview_model == "gpt-6-luna"
+    monkeypatch.delenv("OPENAI_API_KEY")
+    with pytest.raises(EvaluationError, match="OPENAI_API_KEY"):
+        create_luna_client()

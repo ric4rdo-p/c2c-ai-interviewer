@@ -1,4 +1,4 @@
-from app.interview.questions import Question, pick_question
+from app.interview.questions import Question, pick_question, resume_question
 from app.storage.records import Turn
 from tests.conftest import fake_settings
 from tests.factories import NOW, make_session
@@ -51,3 +51,19 @@ def test_never_repeats_a_question():
         ask(session, pick_question(session, BANK, settings))
     ids = [t.question_id for t in session.turns]
     assert sorted(ids) == ["t1", "t2", "t3", "t4", "t5"]
+
+
+def test_resume_project_name_excludes_wrapped_bullet_and_subtitle():
+    text = """Projects
+Orchard - Soil Monitoring Drone | Demo Video
+• Connected sensors to a map and cloud
+infrastructure, and a dashboard for tracking readings
+with automated tests
+Community Challenge Winner: Orchard Notes - Best Prototype | Source
+Independent Research | Report
+"""
+    prompts = {"named_project": "What did you decide while working on {detail}?"}
+    assert {resume_question(text, str(seed), prompts) for seed in range(30)} == {
+        "What did you decide while working on Orchard?",
+        "What did you decide while working on Orchard Notes?",
+    }

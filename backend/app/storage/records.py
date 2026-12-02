@@ -38,6 +38,7 @@ class LLMCall(BaseModel):
 
 
 class Evidence(BaseModel):
+    rationale: str | None = None
     quote: str
     turn_index: int
 
@@ -61,6 +62,7 @@ class FeedbackBase(BaseModel):
 
 
 class Feedback(FeedbackBase):
+    pending_scores: list[int] = Field(default_factory=list)
     coaching: list[AnswerCoaching] = Field(default_factory=list)
 
 

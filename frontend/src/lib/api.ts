@@ -78,10 +78,14 @@ export const logout = () => request<void>("/auth/logout", { method: "POST" });
 /** The logged-in user, or null when there is no login (or it has ended). */
 export const getMe = () => request<LoginResponse | null>("/auth/status");
 
-export const setResumeOpener = (sessionId: string, topic: ResumeTopic) =>
+export const setResumeOpener = (
+  sessionId: string,
+  topic: ResumeTopic | null,
+  resumeText?: string,
+) =>
   request<NextItem>(`/sessions/${encodeURIComponent(sessionId)}/opener`, {
     method: "POST",
-    body: JSON.stringify({ topic }),
+    body: JSON.stringify({ topic, resume_text: resumeText }),
   });
 
 export const startInterview = () =>
@@ -137,9 +141,9 @@ export async function submitAnswer(
   }
 }
 
-export const getFeedback = (sessionId: string) =>
+export const getFeedback = (sessionId: string, retryMissing = false) =>
   request<FeedbackResponse>(
-    `/sessions/${encodeURIComponent(sessionId)}/feedback`,
+    `/sessions/${encodeURIComponent(sessionId)}/feedback${retryMissing ? "?retry_missing=true" : ""}`,
     { method: "POST" },
   );
 

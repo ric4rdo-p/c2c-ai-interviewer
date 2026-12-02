@@ -30,13 +30,8 @@ const MAX_ANSWER_LENGTH = 5000;
 const SHOW_COUNTER_FROM = MAX_ANSWER_LENGTH - 1000;
 const LOGIN_ENDED = "Your login has ended. Please log in again.";
 
-// Transition timing: long enough to read Kiri's line. These pauses aren't motion, so they stay
-// for people who turn motion off; only the wipe animations stop (see styles.css).
-const ASK_MS = 1800; // Kiri "asks" a new question before showing "your turn"
-const BETWEEN_MS = 1800; // the answered question wipes out and Kiri thanks the student
-const WRAP_MS = 2000; // Kiri's wrap-up before the feedback page
-
-const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+// This only changes the avatar; typing is available as soon as the question arrives.
+const ASK_MS = 1800;
 
 type FeedbackQuestion = FeedbackResponse["feedback"]["questions"][number];
 
@@ -64,8 +59,8 @@ function App() {
   const [questionNumber, setQuestionNumber] = useState<number | null>(null);
   const [questionKey, setQuestionKey] = useState(0);
   const [asking, setAsking] = useState(false);
-  const [leaving, setLeaving] = useState(false);
-  const [ending, setEnding] = useState(false);
+  const [nextDraft, setNextDraft] = useState("");
+  const nextDraftRef = useRef("");
   const [answer, setAnswer] = useState("");
   const [turnCount, setTurnCount] = useState(0);
   const [feedback, setFeedback] = useState<FeedbackResponse["feedback"] | null>(
@@ -74,6 +69,7 @@ function App() {
   const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const draftingNext = busy && preview.endsWith("?");
   const interruptedAnswer = useRef<{
     sessionId: string;
     turn: number;
@@ -172,13 +168,16 @@ function App() {
     }
   }
 
-  async function continueFromResume(topic: ResumeTopic | null) {
+  async function continueFromResume(
+    topic: ResumeTopic | null,
+    resumeText?: string,
+  ) {
     if (busy) return;
     setBusy(true);
     setError("");
     try {
-      if (topic) {
-        const next = await setResumeOpener(sessionId, topic);
+      if (topic || resumeText) {
+        const next = await setResumeOpener(sessionId, topic, resumeText);
         showQuestion(next, 1);
       }
       setPhase("interview");
@@ -189,12 +188,13 @@ function App() {
     }
   }
 
-  async function showFeedback(id: string) {
+  async function showFeedback(id: string, retryMissing = false) {
     setPhase("feedback");
-    setFeedback(null);
-    const result = await getFeedback(id);
+    if (!retryMissing) setFeedback(null);
+    const result = await getFeedback(id, retryMissing);
     setFeedback(result.feedback);
-    sessionStorage.removeItem("pendingInterview");
+    if (!result.feedback.can_retry)
+      sessionStorage.removeItem("pendingInterview");
   }
 
   function loggedIn(id: string) {
@@ -219,7 +219,7 @@ function App() {
     setBusy(true);
     setError("");
     try {
-      await showFeedback(sessionId);
+      await showFeedback(sessionId, Boolean(feedback?.can_retry));
     } catch (reason) {
       handleError(reason, "Feedback couldn’t load. Try again.");
     } finally {
@@ -235,10 +235,10 @@ function App() {
     try {
       sessionStorage.setItem("pendingInterview", sessionId);
       let result;
-      let hasPreview = false;
+      nextDraftRef.current = "";
+      setNextDraft("");
       try {
         result = await submitAnswer(sessionId, text, turnCount, (text) => {
-          hasPreview = Boolean(text);
           setPreview(text);
         });
       } catch (reason) {
@@ -256,19 +256,12 @@ function App() {
           },
         };
       }
-      setAnswer("");
+      setAnswer(nextDraftRef.current);
       setTurnCount(result.turn_count);
       setPreview("");
       if (result.next.type === "end" || result.state === "awaiting_feedback") {
-        setEnding(true);
-        await pause(WRAP_MS);
-        setEnding(false);
         await showFeedback(sessionId);
         return;
-      }
-      if (!hasPreview) {
-        setLeaving(true);
-        await pause(BETWEEN_MS);
       }
       showQuestion(
         result.next,
@@ -276,7 +269,6 @@ function App() {
           ? null
           : questionNumber + Number(result.next.type === "question"),
       );
-      setLeaving(false);
     } catch (reason) {
       handleError(reason, "Your answer didn’t go through. Try again.");
     } finally {
@@ -290,8 +282,8 @@ function App() {
     setSessionId("");
     setQuestion(null);
     setQuestionNumber(null);
-    setLeaving(false);
-    setEnding(false);
+    nextDraftRef.current = "";
+    setNextDraft("");
     setPreview("");
     setAnswer("");
     setFeedback(null);
@@ -407,16 +399,20 @@ function App() {
               Practice interview
             </h1>
             <QuestionStage
-              mood={kiriMood({
-                error: Boolean(error),
-                ending,
-                leaving,
-                busy,
-                asking,
-                firstQuestion: questionNumber === 1,
-                followUp: question.kind === "follow_up",
-                typing: Boolean(answer.trim()),
-              })}
+              mood={
+                preview
+                  ? "speaking"
+                  : kiriMood({
+                      error: Boolean(error),
+                      ending: false,
+                      leaving: false,
+                      busy,
+                      asking,
+                      firstQuestion: questionNumber === 1,
+                      followUp: question.kind === "follow_up",
+                      typing: Boolean(answer.trim()),
+                    })
+              }
               label={
                 preview
                   ? "Interviewer"
@@ -428,7 +424,7 @@ function App() {
               }
               text={preview || question.text}
               questionKey={questionKey}
-              leaving={leaving}
+              leaving={false}
             />
             <form
               className="answer-panel"
@@ -437,13 +433,22 @@ function App() {
                 void sendAnswer();
               }}
             >
-              <label htmlFor="answer">Your answer</label>
+              <label htmlFor="answer">
+                {draftingNext ? "Your next answer" : "Your answer"}
+              </label>
               <textarea
                 id="answer"
                 ref={answerRef}
-                disabled={busy}
-                value={answer}
-                onChange={(event) => setAnswer(event.target.value)}
+                disabled={busy && !draftingNext}
+                value={draftingNext ? nextDraft : answer}
+                onChange={(event) => {
+                  if (draftingNext) {
+                    nextDraftRef.current = event.target.value;
+                    setNextDraft(event.target.value);
+                  } else {
+                    setAnswer(event.target.value);
+                  }
+                }}
                 maxLength={MAX_ANSWER_LENGTH}
                 placeholder="For a story question, say what happened, what you did, and how it turned out."
                 rows={4}
@@ -451,15 +456,20 @@ function App() {
               />
               <div className="answer-footer">
                 <span>
-                  {answer.length >= SHOW_COUNTER_FROM &&
-                    `${answer.length.toLocaleString()} / ${MAX_ANSWER_LENGTH.toLocaleString()}`}
+                  {(draftingNext ? nextDraft : answer).length >=
+                    SHOW_COUNTER_FROM &&
+                    `${(draftingNext ? nextDraft : answer).length.toLocaleString()} / ${MAX_ANSWER_LENGTH.toLocaleString()}`}
                 </span>
                 <button
                   className="button"
                   type="submit"
                   disabled={busy || !answer.trim()}
                 >
-                  {busy ? "Sending…" : "Send answer"}
+                  {draftingNext
+                    ? "Saving previous answer…"
+                    : busy
+                      ? "Sending…"
+                      : "Send answer"}
                 </button>
               </div>
               {error && (
@@ -496,79 +506,125 @@ function App() {
               <>
                 <div className="feedback-heading">
                   <h1 id="feedback-title">Your feedback</h1>
-                  <p>
-                    Thanks for the conversation. That wraps up the interview.
-                  </p>
                 </div>
-                <div className="score-list">
-                  {(["glows", "grows"] as const).map((kind) => (
-                    <section key={kind} className="score-card">
-                      <h2>{kind === "glows" ? "Glows" : "Grows"}</h2>
-                      {feedback[kind]?.length ? (
+                {!feedback.grows?.length &&
+                  !feedback.dimensions.length &&
+                  !feedback.note && (
+                    <section className="score-card">
+                      <h2>Practice for your next interview</h2>
+                      {feedback.practice_tips?.length ? (
                         <ul className="feedback-points">
-                          {feedback[kind].map((item) => (
-                            <li key={item.text}>
-                              {item.text}
-                              <details>
-                                <summary>
-                                  Question{" "}
-                                  {feedback.questions[item.turn_index].number}
-                                  {feedback.questions[item.turn_index].kind ===
-                                  "follow_up"
-                                    ? " follow-up"
-                                    : ""}
-                                </summary>
-                                <p>
-                                  {feedback.questions[item.turn_index].text}
-                                </p>
-                                {item.quote && (
-                                  <blockquote>“{item.quote}”</blockquote>
-                                )}
-                              </details>
-                            </li>
+                          {feedback.practice_tips.map((tip) => (
+                            <li key={tip}>{tip}</li>
                           ))}
                         </ul>
                       ) : (
                         <p>
-                          {kind === "glows"
-                            ? "There isn’t enough repeated evidence to highlight a consistent strength yet."
-                            : "No specific next step was recorded for this interview."}
+                          Try answering one question with a specific example:
+                          describe your decision, explain your reason, and say
+                          how it turned out.
                         </p>
                       )}
                     </section>
-                  ))}
-                </div>
-                <section
-                  className="score-list"
-                  aria-labelledby="rubric-heading"
-                >
-                  <h2 id="rubric-heading">Skill breakdown</h2>
-                  {feedback.dimensions.map((item, index) => (
-                    <article
-                      className="score-card reveal"
-                      key={item.dimension}
-                      style={{ "--i": index } as CSSProperties}
-                    >
-                      <div className="score-heading">
-                        <h3>{dimensionLabel(item.dimension)}</h3>
-                        <LevelMeter level={item.level} />
-                      </div>
-                      {item.evidence.map((evidence, index) => (
-                        <blockquote key={`${evidence.turn_index}-${index}`}>
-                          <QuestionCaption
-                            question={feedback.questions?.[evidence.turn_index]}
-                          />
-                          “{evidence.quote}”
-                        </blockquote>
-                      ))}
-                    </article>
-                  ))}
-                  {feedback.dimensions.length === 0 && (
-                    <p className="score-empty">
-                      There are no rubric scores for this interview.
-                    </p>
                   )}
-                </section>
+                {feedback.can_retry && (
+                  <div className="feedback-note">
+                    <p>
+                      {feedback.dimensions.length || feedback.grows.length
+                        ? "Some answers still need feedback."
+                        : "Your answers are saved. You can try generating your personal feedback again."}
+                    </p>
+                    <button
+                      type="button"
+                      className="button"
+                      disabled={busy}
+                      onClick={() => void retryFeedback()}
+                    >
+                      {busy ? "Getting feedback…" : "Generate missing feedback"}
+                    </button>
+                    {error && <p role="alert">{error}</p>}
+                  </div>
+                )}
+                {(feedback.dimensions.length > 0 ||
+                  feedback.grows?.length > 0) && (
+                  <div className="score-list">
+                    {(["glows", "grows"] as const).map((kind) => (
+                      <section key={kind} className="score-card">
+                        <h2>{kind === "glows" ? "Glows" : "Grows"}</h2>
+                        {feedback[kind]?.length ? (
+                          <ul className="feedback-points">
+                            {feedback[kind].map((item) => (
+                              <li key={item.text}>
+                                {item.text}
+                                <details>
+                                  <summary>
+                                    See question{" "}
+                                    {feedback.questions[item.turn_index].number}
+                                    {feedback.questions[item.turn_index]
+                                      .kind === "follow_up"
+                                      ? " follow-up"
+                                      : ""}
+                                  </summary>
+                                  <p>
+                                    {feedback.questions[item.turn_index].text}
+                                  </p>
+                                  {item.quote && (
+                                    <blockquote>“{item.quote}”</blockquote>
+                                  )}
+                                </details>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p>
+                            {kind === "glows"
+                              ? "There isn’t enough repeated evidence to highlight a consistent strength yet."
+                              : "No specific next step was recorded for this interview."}
+                          </p>
+                        )}
+                      </section>
+                    ))}
+                  </div>
+                )}
+                {feedback.dimensions.length > 0 && (
+                  <section
+                    className="score-list"
+                    aria-labelledby="rubric-heading"
+                  >
+                    <h2 id="rubric-heading">Skill breakdown</h2>
+                    {feedback.dimensions.map((item, index) => (
+                      <article
+                        className="score-card reveal"
+                        key={item.dimension}
+                        style={{ "--i": index } as CSSProperties}
+                      >
+                        <div className="score-heading">
+                          <h3>{dimensionLabel(item.dimension)}</h3>
+                          <LevelMeter level={item.level} />
+                        </div>
+                        <p>
+                          {item.evidence.find((e) => e.rationale)?.rationale ||
+                            skillPractice[item.dimension]}
+                        </p>
+                        {item.evidence.length > 0 && (
+                          <details>
+                            <summary>See the question and your words</summary>
+                            {item.evidence.map((evidence, index) => (
+                              <blockquote key={index}>
+                                <QuestionCaption
+                                  question={
+                                    feedback.questions?.[evidence.turn_index]
+                                  }
+                                />
+                                “{evidence.quote}”
+                              </blockquote>
+                            ))}
+                          </details>
+                        )}
+                      </article>
+                    ))}
+                  </section>
+                )}
                 {feedback.note && (
                   <details className="feedback-note">
                     <summary>Coaching by question</summary>
@@ -591,7 +647,13 @@ function App() {
                       })}
                   </details>
                 )}
-                <button className="button" onClick={reset}>
+                <button
+                  className="button"
+                  onClick={() => {
+                    sessionStorage.removeItem("pendingInterview");
+                    reset();
+                  }}
+                >
                   Back to start
                 </button>
               </>
@@ -602,6 +664,24 @@ function App() {
     </div>
   );
 }
+
+// Older reports retained the evidence but did not save the model's skill explanation.
+const skillPractice: Record<string, string> = {
+  communication:
+    "Next time, lead with your main point, then illustrate it with one detail.",
+  problem_solving:
+    "Talk through an example and explain how you checked that your approach worked.",
+  learning_ability:
+    "Name one thing you learned and describe where you used it again.",
+  ownership_and_initiative:
+    "Identify a choice you personally made and what happened because of it.",
+  collaboration:
+    "Describe what a teammate contributed and how you worked together on a decision.",
+  motivation_and_self_awareness:
+    "Explain why the work mattered to you and what you would do differently now.",
+  professionalism:
+    "Give an example of how you handled a commitment or communicated a setback.",
+};
 
 const LEVELS: Level[] = ["developing", "solid", "strong"];
 
