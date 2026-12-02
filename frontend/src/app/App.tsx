@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import logo from "../assets/c2c-logo.svg";
 import { QuestionStage } from "../features/interview/QuestionStage";
-import { kiriMood } from "../features/interview/kiri";
+import { Dashboard } from "../features/dashboard/Dashboard";
+import { codyMood } from "../features/interview/cody";
 import { LoginForm } from "../features/login/LoginForm";
 import { ResumeCheck } from "../features/resume/ResumeCheck";
 import {
@@ -20,7 +21,13 @@ import type {
   ResumeTopic,
 } from "../types/interview";
 
-type Phase = "loading" | "welcome" | "resume" | "interview" | "feedback";
+type Phase =
+  | "loading"
+  | "welcome"
+  | "dashboard"
+  | "resume"
+  | "interview"
+  | "feedback";
 type Question = { text: string; kind: NextItem["type"] };
 
 type Level = FeedbackResponse["feedback"]["dimensions"][number]["level"];
@@ -80,12 +87,17 @@ function App() {
   // A page refresh keeps the login: the browser still holds the cookie.
   useEffect(() => {
     getMe()
-      .then((me) => setUserId(me?.user_id ?? null))
-      .catch(() => setUserId(null))
-      .finally(() => setPhase("welcome"));
+      .then((me) => {
+        setUserId(me?.user_id ?? null);
+        setPhase(me ? "dashboard" : "welcome");
+      })
+      .catch(() => {
+        setUserId(null);
+        setPhase("welcome");
+      });
   }, []);
 
-  // Each new question: Kiri asks it for a moment, then it's the student's turn.
+  // Each new question: Cody asks it for a moment, then it's the student's turn.
   useEffect(() => {
     if (phase !== "interview" || !questionKey) return;
     answerRef.current?.focus();
@@ -199,7 +211,8 @@ function App() {
 
   function loggedIn(id: string) {
     setUserId(id);
-    void begin();
+    setError("");
+    setPhase("dashboard");
   }
 
   async function logOut() {
@@ -277,8 +290,8 @@ function App() {
     }
   }
 
-  function reset() {
-    setPhase("welcome");
+  function reset(next: Phase = "welcome") {
+    setPhase(next);
     setSessionId("");
     setQuestion(null);
     setQuestionNumber(null);
@@ -291,33 +304,67 @@ function App() {
     setError("");
   }
 
+  /** Leave the interview without ending it: Start picks it up again, with any unsent draft. */
+  function backToDashboard() {
+    if (busy) return;
+    if (phase === "interview" && answer.trim()) {
+      interruptedAnswer.current = { sessionId, turn: turnCount, text: answer };
+    }
+    reset("dashboard");
+  }
+
+  const topbar = (
+    <header className="topbar">
+      <a
+        className="brand"
+        href="#home"
+        onClick={(event) => {
+          event.preventDefault();
+          reset(userId ? "dashboard" : "welcome");
+        }}
+      >
+        <img src={logo} alt="Code2College" width={169} height={30} />
+        <span>Interview practice</span>
+      </a>
+      {userId && (
+        <div className="account">
+          <span>Logged in as {userId}</span>
+          <button
+            className="link-button"
+            type="button"
+            onClick={() => void logOut()}
+          >
+            Log out
+          </button>
+        </div>
+      )}
+    </header>
+  );
+
+  // The dashboard brings its own sidebar layout, so it sits under the top bar instead of in <main>.
+  if (phase === "dashboard" && userId) {
+    return (
+      <div className="page-shell">
+        {topbar}
+        <Dashboard starting={busy} error={error} onStart={() => void begin()} />
+      </div>
+    );
+  }
+
+  const backButton = (
+    <button
+      className="link-button back-link"
+      type="button"
+      onClick={backToDashboard}
+      disabled={busy}
+    >
+      ← Back to dashboard
+    </button>
+  );
+
   return (
     <div className="page-shell">
-      <header className="topbar">
-        <a
-          className="brand"
-          href="#home"
-          onClick={(event) => {
-            event.preventDefault();
-            reset();
-          }}
-        >
-          <img src={logo} alt="Code2College" width={169} height={30} />
-          <span>Interview practice</span>
-        </a>
-        {userId && (
-          <div className="account">
-            <span>Logged in as {userId}</span>
-            <button
-              className="link-button"
-              type="button"
-              onClick={() => void logOut()}
-            >
-              Log out
-            </button>
-          </div>
-        )}
-      </header>
+      {topbar}
 
       <main>
         {phase === "welcome" && (
@@ -384,10 +431,11 @@ function App() {
         )}
 
         {phase === "resume" && (
-          <>
+          <div className="with-back with-back-wide">
+            {backButton}
             <ResumeCheck starting={busy} onContinue={continueFromResume} />
             {error && <p role="alert">{error}</p>}
-          </>
+          </div>
         )}
 
         {phase === "interview" && question && (
@@ -395,6 +443,7 @@ function App() {
             className="interview-layout"
             aria-labelledby="interview-title"
           >
+            {backButton}
             <h1 id="interview-title" className="visually-hidden">
               Practice interview
             </h1>
@@ -402,7 +451,7 @@ function App() {
               mood={
                 preview
                   ? "speaking"
-                  : kiriMood({
+                  : codyMood({
                       error: Boolean(error),
                       ending: false,
                       leaving: false,
@@ -651,10 +700,10 @@ function App() {
                   className="button"
                   onClick={() => {
                     sessionStorage.removeItem("pendingInterview");
-                    reset();
+                    reset(userId ? "dashboard" : "welcome");
                   }}
                 >
-                  Back to start
+                  Back to dashboard
                 </button>
               </>
             )}

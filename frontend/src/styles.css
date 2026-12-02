@@ -359,17 +359,17 @@ textarea::placeholder {
   border: 2px solid var(--navy);
   border-radius: var(--radius);
 }
-.kiri {
+.cody {
   margin: 0;
   text-align: center;
 }
-.kiri img {
+.cody img {
   display: block;
   width: 168px;
   height: 168px;
 }
-.kiri figcaption {
-  /* Always three lines tall (the longest line needs that), so a shorter line from Kiri never
+.cody figcaption {
+  /* Always three lines tall (the longest line needs that), so a shorter line from Cody never
      resizes the card. */
   min-height: calc(3 * 1.6em);
   margin-top: 8px;
@@ -518,25 +518,25 @@ textarea::placeholder {
   .start-card {
     padding: 24px;
   }
-  /* Phones: Kiri and her line sit in a row above the question, so the line has room. */
+  /* Phones: Cody and the line sit in a row above the question, so the line has room. */
   .question-stage {
     grid-template-columns: 1fr;
     gap: 16px;
     min-height: 0;
     padding: 20px;
   }
-  .kiri {
+  .cody {
     display: flex;
     align-items: center;
     gap: 12px;
     text-align: left;
   }
-  .kiri img {
+  .cody img {
     flex: none;
     width: 72px;
     height: 72px;
   }
-  .kiri figcaption {
+  .cody figcaption {
     min-height: calc(2 * 1.6em);
     margin-top: 0;
     display: flex;
@@ -727,5 +727,334 @@ textarea::placeholder {
   }
   .resume-page {
     padding: 16px;
+  }
+}
+
+/* Back to the dashboard from the resume check or the interview. */
+.back-link {
+  align-self: flex-start;
+  margin-bottom: 16px;
+}
+.back-link:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+.with-back-wide {
+  width: min(1120px, 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Dashboard: the page students land on after logging in. It sits under the same top bar and
+  uses the same tokens as the interview: navy and white cards, light-blue page, the orange
+  button for the one main action, cyan for highlights, the 14 / 16 / 20 / 28 / 48 type ramp.
+*/
+.dash {
+  flex: 1;
+  display: flex;
+}
+.dash-nav {
+  width: 240px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 32px 16px;
+  background: var(--navy);
+}
+.dash-nav button {
+  padding: 12px 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-on-navy);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.dash-nav button:hover:not(:disabled),
+.dash-nav button[aria-current="page"] {
+  background: #1d5274;
+  color: #fff;
+}
+.dash-nav button[aria-current="page"] {
+  box-shadow: inset 4px 0 0 var(--orange);
+}
+.dash-nav button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.dash-nav button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+.dash-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+  padding: 48px max(4vw, 24px) 72px;
+}
+.dash-main > * {
+  width: min(1040px, 100%);
+}
+.dash-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dash-heading h1 {
+  font-size: 28px;
+  letter-spacing: 0;
+}
+.dash-main .error-message {
+  margin-top: 0;
+}
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.dash-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.dash-card {
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+}
+.dash-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.dash-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.dash-muted,
+.dash-note {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.dash-note {
+  margin-top: 4px;
+}
+.dash-up {
+  color: #2b7a4b;
+  font-weight: 700;
+}
+.dash-stat {
+  margin-top: 4px;
+  font-family: Montserrat, "Segoe UI", sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.dash-stat span {
+  font-family: "Open Sans", "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.dash-stat-text {
+  font-size: 28px;
+  line-height: 1.3;
+}
+.dash-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dash-rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.dash-rows li:last-child {
+  border-bottom: 0;
+}
+.dash-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+}
+.dash-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dash-bar > span:last-child {
+  font-weight: 700;
+}
+.dash-bar-label {
+  width: 120px;
+  flex: none;
+}
+/* Same look as the skill meter on the feedback page: light-blue track, navy fill. */
+.dash-bar-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--border);
+}
+.dash-bar-fill {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--navy);
+}
+.dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.dash-row-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.dash-glow-grow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+.dash-glow-grow dt {
+  font-weight: 700;
+}
+.dash-glow-grow dd {
+  margin: 0;
+}
+.dash details {
+  font-size: 14px;
+}
+.dash summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.dash blockquote {
+  margin: 8px 0 0;
+  padding: 4px 0 4px 16px;
+  border-left: 4px solid var(--cyan);
+  font-size: 16px;
+}
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.dash-table th,
+.dash-table td {
+  padding: 10px 8px 10px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.dash-table thead th {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.dash-table th[scope="row"] {
+  font-weight: 400;
+}
+.dash-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.dash-settings {
+  max-width: 720px;
+  gap: 0;
+}
+.dash-settings > .dash-muted {
+  margin: 4px 0 8px;
+}
+.dash-setting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 700;
+}
+.dash-setting legend {
+  float: left;
+  padding: 0;
+}
+.dash-toggle {
+  cursor: pointer;
+}
+.dash-toggle input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--navy);
+}
+.dash-segmented {
+  display: inline-flex;
+  border: 2px solid var(--navy);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.dash-segmented label {
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+.dash-segmented label + label {
+  border-left: 2px solid var(--navy);
+}
+.dash-segmented input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.dash-segmented span {
+  display: block;
+  padding: 6px 16px;
+}
+.dash-segmented input:checked + span {
+  background: var(--navy);
+  color: #fff;
+}
+.dash-segmented input:focus-visible + span {
+  outline: 3px solid var(--cyan);
+  outline-offset: -3px;
+}
+@media (max-width: 900px) {
+  .dash {
+    flex-direction: column;
+  }
+  .dash-nav {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+  .dash-main {
+    padding: 32px 20px 48px;
+  }
+  .dash-stats,
+  .dash-panels {
+    grid-template-columns: 1fr;
   }
 }
