@@ -16,7 +16,7 @@ DEMO = Path(__file__).resolve().parents[1] / "answer_evaluation_demo.py"
 def test_demo_redacts_input_and_displays_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
     pytest.importorskip("en_core_web_lg")
     monkeypatch.delenv("LLM_MODEL", raising=False)
-    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "fake-groq-key")
     calls: list[str] = []
     email = "demo-student@example.test"
     evaluation = {
@@ -72,7 +72,7 @@ def test_demo_redacts_input_and_displays_follow_up(monkeypatch: pytest.MonkeyPat
 
     monkeypatch.setattr("openai.DefaultHttpxClient", mock_client)
     app = AppTest.from_file(str(DEMO), default_timeout=60).run()
-    app.text_input(key="groq_api_key").set_value("fake-groq-key")
+    assert [widget.label for widget in app.text_input] == ["Interview question"]
     app.selectbox[0].set_value("technical")
     app.text_area[0].set_value(f"I found the failing case and emailed {email}.")
     app.text_area[1].set_value("")
@@ -85,6 +85,20 @@ def test_demo_redacts_input_and_displays_follow_up(monkeypatch: pytest.MonkeyPat
     assert any("Follow-up wording" in element.label for element in app.expander)
     assert all(email not in element.value for element in app.json)
     assert all("fake-groq-key" not in element.value for element in app.json)
+
+
+def test_demo_requires_key_in_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("GROQ_API_KEY", "  ")
+
+    def unexpected_redaction(*_args: object, **_kwargs: object) -> None:
+        pytest.fail("The demo began processing without a Groq key.")
+
+    monkeypatch.setattr(redaction, "redact", unexpected_redaction)
+    app = AppTest.from_file(str(DEMO)).run()
+    app.button[0].click().run()
+
+    assert not app.exception
+    assert "Set GROQ_API_KEY in the environment" in app.error[0].value
 
 
 def test_demo_blocks_requests_when_redaction_fails(monkeypatch: pytest.MonkeyPatch) -> None:

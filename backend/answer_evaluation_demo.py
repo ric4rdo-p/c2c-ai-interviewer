@@ -134,16 +134,6 @@ def main() -> None:
     st.caption("Live answer evaluation and follow-up selection with Groq.")
 
     with st.sidebar:
-        st.header("Groq connection")
-        api_key = (
-            st.text_input(
-                "Groq API key",
-                type="password",
-                key="groq_api_key",
-                help="Uses GROQ_API_KEY when left blank.",
-            ).strip()
-            or os.getenv("GROQ_API_KEY", "").strip()
-        )
         st.caption("Use fictional answers. Text is redacted locally before it is sent to Groq.")
         st.header("Already sent")
         interviewer_turns = st.number_input(
@@ -180,8 +170,11 @@ def main() -> None:
 
     if not submitted:
         return
-    if not api_key or not question.strip():
-        st.error("Enter a Groq API key and an interview question.")
+    if not os.getenv("GROQ_API_KEY", "").strip():
+        st.error("Set GROQ_API_KEY in the environment before starting Streamlit.")
+        return
+    if not question.strip():
+        st.error("Enter an interview question.")
         return
 
     safe_inputs = [
@@ -212,7 +205,6 @@ def main() -> None:
     try:
         with st.spinner("Evaluating with Groq…"):
             with create_groq_client(
-                api_key=api_key,
                 http_client=DefaultHttpxClient(
                     event_hooks={"request": [record_request], "response": [record_response]},
                     follow_redirects=False,

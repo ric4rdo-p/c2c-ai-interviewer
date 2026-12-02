@@ -58,16 +58,18 @@ Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `fr
 
 ### Test answer evaluation and follow-ups with Groq
 
-Run these commands from the repository root with Python 3.12.
+Use Python 3.12. Set `GROQ_API_KEY` in the shell environment before starting the demo.
+[Get a Groq API key](https://console.groq.com/keys).
+
+Run these commands from the repository root.
 
 ```sh
 python -m pip install -r backend/requirements-demo.txt
 python -m streamlit run backend/answer_evaluation_demo.py --server.address 127.0.0.1
 ```
 
-Set `GROQ_API_KEY` in the shell or enter a [Groq API key](https://console.groq.com/keys)
-in the sidebar. The demo locally redacts your inputs and shows the evaluation,
-follow-up decision, and API trace. Use fictional answers for testing.
+The demo locally redacts your inputs and shows the evaluation, follow-up decision,
+and API trace. Use fictional answers for testing.
 
 #### Run the evaluator directly
 
