@@ -7,6 +7,7 @@ from httpx2 import Client, MockTransport, Response
 
 from answer_evaluation import RubricAssessment, create_luna_client
 from app.core.settings import Settings
+from app.interview.plan import DEMO_PLAN, InterviewPlan
 from app.main import create_app
 
 
@@ -35,7 +36,11 @@ STUDENT, OTHER_STUDENT = "c2c-0001", "c2c-0002"  # created in this order by make
 
 def fake_settings(**overrides) -> Settings:
     """Settings for tests. Ignores any local backend/.env so tests behave the same everywhere."""
-    values = {"database_url": "sqlite://", "access_codes": CODES} | overrides
+    values = {
+        "database_url": "sqlite://",
+        "access_codes": CODES,
+        "openai_api_key": "fixture-key",
+    } | overrides
     return Settings(_env_file=None, **values)
 
 
@@ -176,8 +181,8 @@ def make_client(clock, monkeypatch):
 
     monkeypatch.setattr("app.providers.hosted.create_luna_client", fake_client)
 
-    def _make(logged_in: bool = True, **overrides) -> TestClient:
-        app = create_app(fake_settings(**overrides), clock=clock)
+    def _make(logged_in: bool = True, plan: InterviewPlan = DEMO_PLAN, **overrides) -> TestClient:
+        app = create_app(fake_settings(**overrides), clock=clock, plan=plan)
         app.state.repository.create_schema()
         for _ in (STUDENT, OTHER_STUDENT):
             app.state.logins.create_user(PASSWORD)

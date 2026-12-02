@@ -1,10 +1,10 @@
 """Select a few coaching points from the answers already scored during the interview."""
 
-from collections import defaultdict
+from collections.abc import Iterator
 
 from pydantic import BaseModel
 
-from app.storage.records import Session
+from app.storage.records import Feedback, Session
 
 
 class Highlight(BaseModel):
@@ -14,48 +14,16 @@ class Highlight(BaseModel):
 
 
 def highlights(session: Session) -> tuple[list[Highlight], list[Highlight]]:
-    feedback = session.feedback
-    if feedback is None:
-        return [], []
+    feedback = session.feedback or Feedback(dimensions=[])
     main_questions = {}
     question = 0
     for index, turn in enumerate(session.turns):
         if turn.kind == "question":
             question += 1
-        if turn.answer is not None:
+        if turn.answer and turn.answer.strip():
             main_questions[index] = question
 
-    total = len(set(main_questions.values()))
-    strengths: dict[str, dict[int, str]] = defaultdict(dict)
-
-    def add_strength(name: str, index: int, quote: str) -> None:
-        if index in main_questions:
-            turn = session.turns[index]
-            if turn.kind == "question" and quote and quote in (turn.answer or ""):
-                strengths[name][index] = quote
-
-    # Earlier interviews only retained evidence for the highest observed level.
-    for dimension in feedback.dimensions:
-        if dimension.level in ("solid", "strong"):
-            for evidence in dimension.evidence:
-                add_strength(dimension.dimension, evidence.turn_index, evidence.quote)
-    for item in feedback.coaching:
-        for name, quote in item.strengths.items():
-            add_strength(name, item.turn_index, quote)
-
-    glows = []
-    for name, examples in sorted(strengths.items(), key=lambda pair: -len(pair[1])):
-        count = len(examples)
-        if count >= 3 and count * 5 >= total * 4:
-            index = min(examples)
-            skill = name.replace("_", " ")
-            glows.append(
-                Highlight(
-                    text=f"{skill.capitalize()} was a strength in {count} of {total} questions.",
-                    turn_index=index,
-                    quote=examples[index],
-                )
-            )
+    glows = _answer_glows(session, feedback, main_questions)
 
     # Use the latest coaching for each question so its follow-up can refine the advice.
     latest = {
@@ -70,4 +38,56 @@ def highlights(session: Session) -> tuple[list[Highlight], list[Highlight]]:
         if key and key not in seen:
             grows.append(Highlight(text=item.grow, turn_index=item.turn_index))
             seen.add(key)
-    return glows[:2], grows[:2]
+    return glows, grows[:2]
+
+
+def _glow_candidates(feedback: Feedback) -> Iterator[Highlight]:
+    for item in feedback.coaching:
+        if item.glow and item.glow_quote:
+            yield Highlight(text=item.glow, turn_index=item.turn_index, quote=item.glow_quote)
+
+    # Earlier interviews and recovered scores can have rubric evidence without written praise.
+    for dimension in feedback.dimensions:
+        if dimension.level in ("solid", "strong"):
+            for evidence in dimension.evidence:
+                yield _skill_glow(dimension.dimension, evidence.turn_index, evidence.quote)
+    for item in feedback.coaching:
+        for skill, quote in item.strengths.items():
+            yield _skill_glow(skill, item.turn_index, quote)
+
+
+def _skill_glow(skill: str, index: int, quote: str) -> Highlight:
+    return Highlight(
+        text=f"You showed {skill.replace('_', ' ')} in this answer.", turn_index=index, quote=quote
+    )
+
+
+def _answer_glows(
+    session: Session, feedback: Feedback, main_questions: dict[int, int]
+) -> list[Highlight]:
+    glows: list[Highlight] = []
+    used_questions: set[int] = set()
+    for candidate in _glow_candidates(feedback):
+        number = main_questions.get(candidate.turn_index)
+        if (
+            number is None
+            or number in used_questions
+            or any(g.text == candidate.text for g in glows)
+        ):
+            continue
+        answer = session.turns[candidate.turn_index].answer
+        if candidate.quote and candidate.quote.strip() and candidate.quote in answer:
+            glows.append(candidate)
+            used_questions.add(number)
+            if len(glows) == 2:
+                break
+
+    if not glows and main_questions:
+        count = len(set(main_questions.values()))
+        practice = (
+            "You took the first step by answering an interview question."
+            if count == 1
+            else f"You practiced answering {count} different interview questions."
+        )
+        glows.append(Highlight(text=practice, turn_index=next(iter(main_questions))))
+    return glows

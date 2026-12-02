@@ -1,14 +1,14 @@
 # AI Interviewer backend
 
-FastAPI runs the interview with hosted Gemini or Hugging Face. Each answer is redacted locally before evaluation. On a provider failure the answer may be retried.
+FastAPI runs the shared student interview with GPT-6 Luna through the OpenAI Responses API. Each answer is redacted locally before evaluation. On a provider failure the answer may be retried.
 
 > Status: DRAFT. The question bank in `content/questions.json` is a placeholder. Use fake data only.
 
 ## Run it
 
-The commands are in [AGENTS.md](AGENTS.md#commands). Set up the database before running the server.
+Follow the [shared local setup](../README.md#getting-started) to start the API and React frontend from the same commit on main.
 
-Copy `.env.example` to `.env` and set `ACCESS_CODES`, then create a demo account with `uv run python -m scripts.create_user`. Settings are read from `backend/.env` and from environment variables with the same names (environment variables win); see `app/core/settings.py`. A relative SQLite path such as `sqlite:///./data/interviewer.db` is always relative to `backend/`, so the server and Alembic use the same file wherever they are started from.
+Copy `.env.example` to `.env` and set `ACCESS_CODES` and configure `OPENAI_API_KEY`, then create a demo account with `uv run python -m scripts.create_user`. Settings are read from `backend/.env` and from environment variables with the same names (environment variables win); see `app/core/settings.py`. A relative SQLite path such as `sqlite:///./data/interviewer.db` is always relative to `backend/`, so the server and Alembic use the same file wherever they are started from.
 
 ## Session states
 
@@ -60,7 +60,7 @@ from the latest answer for each question. For eligible follow-ups, one streamed 
 Every LLM call is priced from `content/llm_prices.json` (USD per million tokens; GPT-6 Luna is $0.10 in, $0.50 out as of 2026-11-30) and logged against the session ID with its token counts. Text is never logged.
 
 - After each LLM call, call `service.record_llm_call(session, result, purpose)` inside the service step that made it, so the cost is saved with the session.
-- The configured `LLM_MODEL` (default `gpt-6-luna`) must be in the price table, or the server refuses to start, so a missing price is caught before any paid call.
+- The shared model and question limits live in `app/interview/plan.py`. Local environment files configure credentials, storage and server access. The API checks that Luna has a price before accepting interviews.
 - Cost is not shown to students. It is in the `llm_calls` table, and the total is logged when a session completes.
 
 ## Rules built in

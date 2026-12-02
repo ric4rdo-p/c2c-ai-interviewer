@@ -19,7 +19,7 @@ from app.storage.records import Turn
 
 
 def interview_client(settings: Settings, record: Callable[[LLMResult, str], object]) -> LunaClient:
-    config = {"LLM_MODEL": settings.llm_model}
+    config = {}
     if settings.openai_api_key:
         config["OPENAI_API_KEY"] = settings.openai_api_key.get_secret_value()
     client = create_luna_client(config=config)

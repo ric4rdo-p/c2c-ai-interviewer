@@ -9,7 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from app.core.settings import Settings
+from app.interview.plan import InterviewPlan
 from app.storage.records import Session
 
 Bank = dict[str, list["Question"]]
@@ -32,7 +32,7 @@ def load_bank(path: Path) -> Bank:
     return {category: [Question(**q) for q in qs] for category, qs in raw["categories"].items()}
 
 
-def pick_question(session: Session, bank: Bank, settings: Settings) -> Question | None:
+def pick_question(session: Session, bank: Bank, plan: InterviewPlan) -> Question | None:
     """Next question in the session's plan, or None when the plan is done.
 
     Uses bank order so the demo has a predictable sequence. If a category has run out,
@@ -40,12 +40,12 @@ def pick_question(session: Session, bank: Bank, settings: Settings) -> Question 
     """
     asked = [t for t in session.turns if t.kind == "question"]
     asked_ids = {t.question_id for t in asked}
-    if len(asked) >= len(settings.question_plan):
+    if len(asked) >= len(plan.question_plan):
         return None
     consumed = Counter(
         category for category, questions in bank.items() for q in questions if q.id in asked_ids
     )
-    for category in settings.question_plan:
+    for category in plan.question_plan:
         if consumed[category]:
             consumed[category] -= 1
             continue

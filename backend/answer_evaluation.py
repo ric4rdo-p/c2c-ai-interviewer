@@ -24,6 +24,8 @@ from pydantic import (
 )
 from pydantic_core import from_json
 
+from app.interview.plan import DEMO_PLAN, INTERVIEW_MODEL
+
 QuestionType = Literal["behavioral", "technical"]
 Score = Annotated[int, Field(ge=1, le=4)]
 NonBlank = Annotated[str, Field(pattern=r"\S")]
@@ -31,8 +33,8 @@ STARPart = Literal["situation", "task", "action", "result"]
 FollowUpAction = Literal[
     "redirect", "targeted", "example", "probe", "next_question", "end_interview"
 ]
-MAX_FOLLOW_UPS = 2
-MAX_INTERVIEWER_TURNS = 12
+MAX_FOLLOW_UPS = DEMO_PLAN.max_follow_ups
+MAX_INTERVIEWER_TURNS = DEMO_PLAN.max_turns
 _STAR_PARTS: tuple[STARPart, ...] = ("situation", "task", "action", "result")
 _RUBRIC_PATH = Path(__file__).with_name("content") / "rubric.yaml"
 _GROQ_BASE_URL = "https://api.groq.com/openai/v1"
@@ -42,7 +44,7 @@ _DEFAULT_MODEL = "openai/gpt-oss-20b"
 class EvaluationError(RuntimeError):
     def __init__(
         self,
-        kind: Literal["api", "refusal", "incomplete", "invalid_output"],
+        kind: Literal["api", "configuration", "refusal", "incomplete", "invalid_output"],
         message: str,
     ) -> None:
         super().__init__(message)
@@ -261,7 +263,9 @@ Cap STAR at 3 if context clearly shows a part first appeared after a follow-up. 
 supplied criterion exactly once, using its original wording. Off-topic means substantially
 missing the question; an incomplete answer can still be relevant. Vague can be true even when
 a follow-up would add little. Give one or two distinct, short, exact quotes when possible. Give
-a specific glow, or null if there is no observable strength. Start the grow with an action the
+a specific glow for something the student did in this answer, even a small first step such as
+asking a clarifying question or naming a test. Use your first quote to show that moment.
+Use null if no specific strength is observable. Start the grow with an action the
 student can try next time. Tie it to their reasoning, decision, or outcome. Never give a question
 number or "add more detail" as the entire suggestion.
 
@@ -309,7 +313,7 @@ _HOSTED_PROVIDERS = (
 
 
 class LunaClient(OpenAI):
-    interview_model: str = "gpt-6-luna"
+    interview_model: str = INTERVIEW_MODEL
     on_question_preview: Callable[[str], None] | None = None
     on_usage: Callable[[str, int, int, str], None] | None = None
 
@@ -328,7 +332,6 @@ def create_luna_client(
         max_retries=1,
         timeout=45.0,
     )
-    client.interview_model = env.get("LLM_MODEL", "").strip() or "gpt-6-luna"
     return client
 
 
@@ -411,7 +414,7 @@ def _luna_output(
             }
         },
     )
-    if model == "gpt-6-luna":
+    if model == INTERVIEW_MODEL:
         options["reasoning"] = {"effort": "low"}
     try:
         if preview_fields or (output_type is _FollowUpQuestion and client.on_question_preview):
@@ -445,6 +448,12 @@ def _luna_output(
         else:
             response = client.responses.create(**options)
     except (OpenAIError, HTTPError) as error:
+        status = getattr(error, "status_code", None)
+        code = getattr(error, "code", None)
+        if status in (401, 403, 404) or code == "insufficient_quota":
+            raise EvaluationError(
+                "configuration", "Check the backend OpenAI key, model access and quota."
+            ) from error
         raise EvaluationError("api", "The Luna request failed.") from error
     if client.on_usage and response.usage:
         client.on_usage(
@@ -719,10 +728,13 @@ def evaluate_live_answer(
 
     def follow_up_needed(signals: _FollowUpSignals) -> bool:
         action = select_follow_up(
-            signals, follow_ups_asked=follow_ups, interviewer_turns=turns
+            signals,
+            follow_ups_asked=follow_ups,
+            interviewer_turns=turns,
+            question_type=question_type,
         ).action
         if action == "probe":
-            return question_type == "technical" and signals.probe.evidence in answer
+            return bool(signals.probe.evidence.strip()) and signals.probe.evidence in answer
         return action in ("redirect", "targeted", "example")
 
     def read_direction(fields: dict) -> bool:
@@ -858,6 +870,7 @@ def select_follow_up(
     *,
     follow_ups_asked: int,
     interviewer_turns: int,
+    question_type: QuestionType | None = None,
 ) -> FollowUpDecision:
     """Choose one action using counts of interviewer turns already sent.
 
@@ -882,7 +895,7 @@ def select_follow_up(
     opportunities: tuple[tuple[FollowUpAction, FollowUpTarget | None], ...] = (
         ("targeted", evaluation.material_gap),
         ("example", evaluation.specificity_gap if evaluation.vague else None),
-        ("probe", evaluation.probe),
+        ("probe", evaluation.probe if question_type != "behavioral" else None),
     )
     for action, opportunity in opportunities:
         if opportunity is not None:

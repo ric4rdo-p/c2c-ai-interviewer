@@ -20,6 +20,7 @@ def include_evaluation(session: Session, evaluation: AnswerEvaluation) -> Feedba
         evaluation.grow,
         evaluation.glow,
         bool(evaluation.off_topic or evaluation.material_gap or evaluation.specificity_gap),
+        glow_quote=next(iter(evaluation.quotes), None),
     )
 
 
@@ -41,6 +42,8 @@ def include_scores(
     grow: str,
     glow: str | None,
     has_gap: bool,
+    *,
+    glow_quote: str | None = None,
 ) -> Feedback:
     previous = score(session)
     dimensions = {dimension.dimension: dimension for dimension in previous.dimensions}
@@ -63,6 +66,10 @@ def include_scores(
         notes.append(f"Turn {index + 1}: {note}")
     coaching = AnswerCoaching(
         turn_index=index,
+        glow=glow,
+        glow_quote=glow_quote
+        if glow and glow_quote and glow_quote in (session.turns[index].answer or "")
+        else None,
         strengths={name: quote for name, value, quote, _ in grades if value >= 3},
         grow=grow,
         has_gap=has_gap,

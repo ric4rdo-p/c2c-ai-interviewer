@@ -1,6 +1,6 @@
+from app.interview.plan import InterviewPlan
 from app.interview.questions import Question, pick_question, resume_question
 from app.storage.records import Turn
-from tests.conftest import fake_settings
 from tests.factories import NOW, make_session
 
 
@@ -19,7 +19,7 @@ def ask(session, question):
 
 
 def test_empty_category_moves_on_instead_of_ending():
-    settings = fake_settings(question_plan=("behavioral", "behavioral", "technical"))
+    settings = InterviewPlan(question_plan=("behavioral", "behavioral", "technical"))
     session = make_session()
     ask(session, pick_question(session, BANK, settings))  # the only behavioral question
     second = pick_question(session, BANK, settings)
@@ -29,14 +29,14 @@ def test_empty_category_moves_on_instead_of_ending():
 
 
 def test_plan_done_returns_none():
-    settings = fake_settings(question_plan=("behavioral",))
+    settings = InterviewPlan(question_plan=("behavioral",))
     session = make_session()
     ask(session, pick_question(session, BANK, settings))
     assert pick_question(session, BANK, settings) is None
 
 
 def test_students_get_the_same_ordered_demo_questions():
-    settings = fake_settings(question_plan=("technical",))
+    settings = InterviewPlan(question_plan=("technical",))
     picks = {pick_question(make_session(f"s{i}"), BANK, settings).id for i in range(30)}
     assert picks == {"t1"}
     assert pick_question(make_session("s1"), BANK, settings) == pick_question(
@@ -45,7 +45,7 @@ def test_students_get_the_same_ordered_demo_questions():
 
 
 def test_never_repeats_a_question():
-    settings = fake_settings(question_plan=("technical",) * 5)
+    settings = InterviewPlan(question_plan=("technical",) * 5)
     session = make_session()
     for _ in range(5):
         ask(session, pick_question(session, BANK, settings))
