@@ -129,6 +129,12 @@ def test_tech_terms_in_fake_resumes_survive(name):
             ["Java", "YOLO", "PyTorch", "Raspberry Pi", "Terraform", "Grafana"],
         ),
         (
+            # Rules are case-sensitive: an ordinary word after "teammate" or "mentor" stays.
+            "On a group project a teammate and I disagreed, so my mentor told us to compromise.",
+            [],
+            ["a teammate and I disagreed", "mentor told us"],
+        ),
+        (
             "My teammate Jenkins set up the pipeline while I wrote the Streamlit app.",
             ["Jenkins"],
             ["Streamlit"],
