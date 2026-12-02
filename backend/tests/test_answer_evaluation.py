@@ -5,6 +5,7 @@ import pytest
 from openai import OpenAI, OpenAIError
 
 from answer_evaluation import (
+    AnswerEvaluation,
     EvaluationError,
     FollowUpDecision,
     RubricAssessment,
@@ -36,7 +37,7 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
     evaluation_payload = {
         "star": None,
         "rubric": {
-            name: {"score": None, "evidence": None, "rationale": "Insufficient evidence."}
+            name: {"assessment": None, "rationale": "Insufficient evidence."}
             for name in RubricAssessment.model_fields
         },
         "expected_elements_addressed": ["Reproduce the issue"],
@@ -51,6 +52,10 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
         "specificity_gap": None,
         "probe": None,
     }
+    evaluation_payload["rubric"]["problem_solving"] = {
+        "assessment": {"score": 3, "evidence": "I logged the inputs"},
+        "rationale": "Describes a specific debugging step.",
+    }
     create.side_effect = [
         completion({**evaluation_payload, "quotes": ["I added a test"]}),
         completion(evaluation_payload),
@@ -64,6 +69,10 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
     follow_up = generate_follow_up_question(decision, QUESTION, ANSWER, client=client)
 
     assert evaluation.quotes == ["I logged the inputs"]
+    assert evaluation.rubric.problem_solving.score == 3
+    assert evaluation.rubric.problem_solving.evidence == "I logged the inputs"
+    assert evaluation.rubric.collaboration.score is None
+    assert evaluation.rubric.collaboration.evidence is None
     assert decision.action == "targeted"
     assert follow_up == "How did you fix the bug?"
     first, retry, wording = (call.kwargs for call in create.call_args_list)
@@ -77,6 +86,24 @@ def test_groq_evaluation_and_follow_up(monkeypatch: pytest.MonkeyPatch) -> None:
     capped = select_follow_up(evaluation, follow_ups_asked=2, interviewer_turns=1)
     assert generate_follow_up_question(capped, QUESTION, ANSWER, client=client) is None
     assert create.call_count == 3
+
+
+def test_rubric_schema_requires_score_and_evidence_together() -> None:
+    definitions = AnswerEvaluation.model_json_schema()["$defs"]
+    assert definitions["RubricAssessment"]["properties"]["collaboration"] == {
+        "$ref": "#/$defs/_GroqRubricDimension"
+    }
+    dimension = definitions["_GroqRubricDimension"]
+    assert set(dimension["required"]) == {"assessment", "rationale"}
+    assert dimension["properties"]["assessment"]["anyOf"] == [
+        {"$ref": "#/$defs/_RubricEvidence"},
+        {"type": "null"},
+    ]
+    graded = definitions["_RubricEvidence"]
+    assert set(graded["required"]) == {"score", "evidence"}
+    assert graded["additionalProperties"] is False
+    assert graded["properties"]["score"]["type"] == "integer"
+    assert graded["properties"]["evidence"]["type"] == "string"
 
 
 @pytest.mark.parametrize(

@@ -22,7 +22,7 @@ def test_demo_redacts_input_and_displays_follow_up(monkeypatch: pytest.MonkeyPat
     evaluation = {
         "star": None,
         "rubric": {
-            name: {"score": None, "evidence": None, "rationale": "Insufficient evidence."}
+            name: {"assessment": None, "rationale": "Insufficient evidence."}
             for name in RubricAssessment.model_fields
         },
         "expected_elements_addressed": [],
