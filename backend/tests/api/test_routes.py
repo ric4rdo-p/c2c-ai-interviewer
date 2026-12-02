@@ -10,13 +10,11 @@ from app.main import create_app
 from app.privacy.redaction import WITHHELD, RedactedText
 from app.storage.records import State
 from app.storage.repository import StaleSession
-from tests.conftest import fake_settings
-
-OTHER = {"X-Access-Code": "code-2"}  # a second fake student
+from tests.conftest import STUDENT, fake_settings, log_in
 
 
-def start(client, headers=None):
-    r = client.post("/sessions", headers=headers)
+def start(client):
+    r = client.post("/sessions")
     assert r.status_code in (200, 201), r.text
     return r.json()
 
@@ -38,21 +36,17 @@ def test_start_returns_first_question(client):
     assert body["next"]["type"] == "question" and body["next"]["text"]
 
 
-# --- access codes ---
+# --- login (more in test_login.py) ---
 
 
-@pytest.mark.parametrize("headers", [{"X-Access-Code": ""}, {"X-Access-Code": "wrong"}])
-def test_missing_or_wrong_access_code_is_401(client, headers):
-    assert client.post("/sessions", headers=headers).status_code == 401
-    del client.headers["X-Access-Code"]
+def test_not_logged_in_is_401(make_client):
+    client = make_client(logged_in=False)
+    assert client.post("/sessions").status_code == 401
+    client.cookies.set("c2c_login", "made-up-token")
     assert client.post("/sessions").status_code == 401
 
 
-def test_no_access_codes_configured_lets_no_one_in(make_client):
-    assert make_client(access_codes=frozenset()).post("/sessions").status_code == 401
-
-
-def test_students_cannot_reach_each_others_sessions(client):
+def test_students_cannot_reach_each_others_sessions(client, other_client):
     sid = start(client)["session_id"]
     for method, path, body in [
         ("get", f"/sessions/{sid}", None),
@@ -61,16 +55,16 @@ def test_students_cannot_reach_each_others_sessions(client):
         ("post", f"/sessions/{sid}/feedback", None),
         ("get", f"/sessions/{sid}/feedback", None),
     ]:
-        kwargs = {"headers": OTHER} | ({"json": body} if body else {})
-        assert getattr(client, method)(path, **kwargs).status_code == 404
+        kwargs = {"json": body} if body else {}
+        assert getattr(other_client, method)(path, **kwargs).status_code == 404
     assert client.get(f"/sessions/{sid}").json()["turn_count"] == 0  # nothing changed
 
 
 def test_stored_student_id_is_opaque(client):
     sid = start(client)["session_id"]
     stored = client.app.state.repository.get(sid)
-    assert stored.student_id != "code-1" and len(stored.student_id) == 32
-    assert "code-1" not in client.get(f"/sessions/{sid}").text
+    assert stored.student_id != STUDENT and len(stored.student_id) == 32
+    assert STUDENT not in client.get(f"/sessions/{sid}").text
 
 
 # --- the interview ---
@@ -136,7 +130,11 @@ def test_only_redacted_text_is_stored(client, monkeypatch):
 def test_session_never_times_out(client, clock):
     sid = start(client)["session_id"]
     clock.advance(7 * 24 * 3600)  # gone for a week
-    assert client.get(f"/sessions/{sid}").json()["state"] == "in_progress"
+    assert client.get(f"/sessions/{sid}").status_code == 401  # the login expired...
+    assert log_in(client).status_code == 200
+    assert (
+        client.get(f"/sessions/{sid}").json()["state"] == "in_progress"
+    )  # ...the interview didn't
     assert client.post(f"/sessions/{sid}/answers", json={"text": "back"}).status_code == 200
 
 
@@ -154,9 +152,9 @@ def test_starting_again_resumes_where_they_left_off(client, clock):
     assert first["resumed"] is False
 
 
-def test_new_session_after_finishing_or_for_another_student(client):
+def test_new_session_after_finishing_or_for_another_student(client, other_client):
     sid = start(client)["session_id"]
-    other = start(client, headers=OTHER)
+    other = start(other_client)
     assert other["resumed"] is False and other["session_id"] != sid
     client.post(f"/sessions/{sid}/end")
     again = start(client)
@@ -283,12 +281,13 @@ def test_cors_allows_only_configured_origin(make_client):
         headers={
             "Origin": "https://front.example",
             "Access-Control-Request-Method": "POST",
-            "Access-Control-Request-Headers": "X-Access-Code",
+            "Access-Control-Request-Headers": "Content-Type",
         },
     )
     other = client.get("/sessions/nope", headers={"Origin": "https://other.example"})
     assert allowed.headers["access-control-allow-origin"] == "https://front.example"
-    assert "x-access-code" in allowed.headers["access-control-allow-headers"].lower()
+    assert allowed.headers["access-control-allow-credentials"] == "true"  # the login cookie
+    assert "content-type" in allowed.headers["access-control-allow-headers"].lower()
     assert "access-control-allow-origin" not in other.headers
 
 

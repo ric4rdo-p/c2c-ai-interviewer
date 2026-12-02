@@ -19,6 +19,7 @@ def test_reads_the_names_used_in_env_example(tmp_path):
     assert settings.frontend_origin == "http://localhost:5173"
     assert settings.access_codes == CODES
     assert settings.llm_model == "gpt-6-luna"
+    # Compare the decoded path: on Windows the URL string percent-encodes "C:" and backslashes.
     assert make_url(settings.database_url).database == str(BACKEND_DIR / "data" / "interviewer.db")
 
 

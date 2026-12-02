@@ -49,12 +49,96 @@ docs/              Architecture, decisions, data contract
 
 ## Getting started
 
-Setup instructions will be added once the frontend and backend are scaffolded. You'll need:
+Everything runs locally. You need two terminals: one for the backend, one for the frontend. Commands below are for PowerShell on Windows; they work the same in a macOS or Linux shell.
 
-- Python 3.12 and [uv](https://docs.astral.sh/uv/)
-- Node.js 22 and npm
+### 1. Install the tools
 
-Copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`, then fill in the values.
+- Python 3.12 and [uv](https://docs.astral.sh/uv/). uv installs Python 3.12 for you if it's missing.
+- Node.js 22 and npm.
+
+### 2. Set up the backend
+
+From the repo root:
+
+```powershell
+cd backend
+Copy-Item .env.example .env
+```
+
+Open `backend/.env` and set:
+
+- `ACCESS_CODES`: one or more fake codes, comma-separated, e.g. `ACCESS_CODES=demo-code-1`. Students need one of these to log in.
+- Leave the rest as they are. `OPENAI_API_KEY` and `GOOGLE_APPLICATION_CREDENTIALS` aren't used yet: the LLM is still a stub.
+
+Then install, set up the database and create a login account:
+
+```powershell
+uv sync --locked                                # install dependencies (the first run downloads the spaCy model)
+uv run alembic upgrade head                     # create or update backend/data/interviewer.db
+uv run python -m scripts.create_user            # prints a new user ID such as c2c-0001
+```
+
+`create_user` asks you to choose a password (at least 10 characters) and type it twice. Nothing shows while you type. Only a hash is saved, so write the password down. To change it later: `uv run python -m scripts.create_user --reset-password c2c-0001`. Run this in your own terminal: the password prompt needs a keyboard.
+
+Start the server:
+
+```powershell
+uv run uvicorn app.main:create_app --factory --reload
+```
+
+It runs at `http://localhost:8000`. The first request that redacts text takes a few seconds while the PII model loads.
+
+### 3. Set up the frontend
+
+In a second terminal, from the repo root:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env    # VITE_API_URL=http://localhost:8000 is already right
+npm ci
+npm run dev
+```
+
+### 4. Open the app
+
+Go to **`http://localhost:5173`**. Use exactly this address, not `127.0.0.1` or the "Network" address Vite also prints: the backend only accepts requests from `FRONTEND_ORIGIN` (`http://localhost:5173`), and the browser only sends the login cookie when both use `localhost`.
+
+Log in with:
+
+- **Access code:** one from `ACCESS_CODES` in `backend/.env`
+- **User ID:** the one `create_user` printed, e.g. `c2c-0001`
+- **Password:** the one you chose
+
+Then you can upload a PDF resume to see what the AI sees after redaction (fake resumes are in `backend/tests/privacy/fixtures/pdf/`), take the interview, and read the feedback. Use fake data only.
+
+### After pulling new changes
+
+```powershell
+cd backend; uv sync --locked; uv run alembic upgrade head
+cd ../frontend; npm ci
+```
+
+Stop `npm run dev` before `npm ci`, or Windows may refuse to replace a file it has open (an `EPERM` error).
+
+### Run the checks
+
+| | Backend (`backend/`) | Frontend (`frontend/`) |
+| --- | --- | --- |
+| Tests | `uv run pytest` | none yet |
+| Lint | `uv run ruff check .` | `npm run lint` |
+| Format check | `uv run ruff format --check .` | `npm run format:check` |
+| Build | | `npm run build` |
+
+On Windows, `npm run format:check` can flag files only because git checked them out with Windows line endings. `npx prettier --check --end-of-line auto .` ignores that; CI runs on Linux and isn't affected.
+
+### Troubleshooting
+
+- **"Can't reach the interview server":** the backend isn't running, or the page isn't open at exactly `http://localhost:5173`. If Vite started on another port, set `FRONTEND_ORIGIN` in `backend/.env` to match and restart the backend.
+- **"Access code, user ID or password is wrong":** check all three. Five wrong tries lock the account for 15 minutes; `create_user --reset-password` unlocks it.
+- **"Not logged in" after a while:** a login lasts 8 hours (`LOGIN_TTL_HOURS`). Log in again; an unfinished interview picks up where it left off.
+- **Start with an empty database:** stop the backend, delete `backend/data/interviewer.db`, then run `uv run alembic upgrade head` and `create_user` again.
+
+More detail: `backend/README.md` (API, login, redaction) and the `AGENTS.md` in each folder (commands and rules).
 
 ### Test answer evaluation and follow-ups
 

@@ -2,6 +2,7 @@
 
 One row per interview in `sessions`, one row per question and answer in `turns`, and one row
 per LLM call in `llm_calls`. Feedback is nested and always read whole, so it stays JSON.
+Demo logins use `users` and `login_tokens`; they hold hashes, never a password or a token.
 """
 
 from datetime import UTC, datetime
@@ -103,3 +104,28 @@ class LLMCallRow(Base):
     output_tokens: Mapped[int] = mapped_column(Integer)
     cost_usd: Mapped[float] = mapped_column(Float)
     created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+
+
+class UserRow(Base):
+    """A demo login account. Holds a password hash, never the password."""
+
+    __tablename__ = "users"
+
+    user_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    password_hash: Mapped[str] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    failed_logins: Mapped[int] = mapped_column(Integer)
+    locked_until: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+
+class LoginTokenRow(Base):
+    """One login. The cookie holds the token; only its hash is stored."""
+
+    __tablename__ = "login_tokens"
+    __table_args__ = (Index("idx_login_tokens_user", "user_id"),)
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.user_id"))
+    code_hash: Mapped[str] = mapped_column(String(64))  # the access code used to log in
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)

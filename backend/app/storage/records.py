@@ -53,9 +53,29 @@ class Feedback(BaseModel):
     note: str = ""
 
 
+class User(BaseModel):
+    """A demo login account, created by C2C staff. The user ID is generated, never a name."""
+
+    user_id: str
+    password_hash: str
+    created_at: datetime
+    failed_logins: int = 0
+    locked_until: datetime | None = None
+
+
+class LoginToken(BaseModel):
+    """One login. Only hashes are kept: of the cookie's token and of the access code used."""
+
+    token_hash: str
+    user_id: str
+    code_hash: str
+    created_at: datetime
+    expires_at: datetime
+
+
 class Session(BaseModel):
     session_id: str
-    student_id: str  # opaque: a hash of the student's access code
+    student_id: str  # opaque: a hash of the student's user ID
     state: State
     started_at: datetime
     updated_at: datetime

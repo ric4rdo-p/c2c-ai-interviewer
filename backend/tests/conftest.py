@@ -29,12 +29,20 @@ def clock() -> FakeClock:
 
 
 CODES = frozenset({"code-1", "code-2"})  # fake pilot access codes
+PASSWORD = "fake-password-1"  # every fake test user has this password
+STUDENT, OTHER_STUDENT = "c2c-0001", "c2c-0002"  # created in this order by make_client
 
 
 def fake_settings(**overrides) -> Settings:
     """Settings for tests. Ignores any local backend/.env so tests behave the same everywhere."""
     values = {"database_url": "sqlite://", "access_codes": CODES} | overrides
     return Settings(_env_file=None, **values)
+
+
+def log_in(client: TestClient, user_id: str = STUDENT, code: str = "code-1", password=PASSWORD):
+    return client.post(
+        "/auth/login", json={"access_code": code, "user_id": user_id, "password": password}
+    )
 
 
 @pytest.fixture
@@ -102,10 +110,15 @@ def make_client(clock, monkeypatch):
 
     monkeypatch.setattr("app.providers.hosted.create_hosted_client", fake_client)
 
-    def _make(**overrides) -> TestClient:
+    def _make(logged_in: bool = True, **overrides) -> TestClient:
         app = create_app(fake_settings(**overrides), clock=clock)
         app.state.repository.create_schema()
-        return TestClient(app, headers={"X-Access-Code": "code-1"})
+        for _ in (STUDENT, OTHER_STUDENT):
+            app.state.logins.create_user(PASSWORD)
+        client = TestClient(app)
+        if logged_in:
+            assert log_in(client).status_code == 200
+        return client
 
     return _make
 
@@ -113,3 +126,11 @@ def make_client(clock, monkeypatch):
 @pytest.fixture
 def client(make_client) -> TestClient:
     return make_client()
+
+
+@pytest.fixture
+def other_client(client) -> TestClient:
+    """A second student, logged in on the same app as `client`."""
+    other = TestClient(client.app)
+    assert log_in(other, OTHER_STUDENT, "code-2").status_code == 200
+    return other

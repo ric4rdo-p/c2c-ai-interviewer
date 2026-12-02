@@ -11,7 +11,7 @@ backend/
   app/
     main.py       FastAPI app setup only
     api/          Routers plus request/response schemas. No business logic.
-    core/         Settings (pydantic-settings, read from env), logging, rate limit, access codes
+    core/         Settings (pydantic-settings, read from env), logging, access codes, demo login
     interview/    Session state, question selection, follow-up rules and caps
     feedback/     Rubric scoring, quote check, STAR check, filler-word count
     privacy/      PII redaction. The only module that produces RedactedText.
@@ -70,8 +70,9 @@ Run these from `backend/`.
 - Install: `uv sync --locked`
 - Configure: copy `.env.example` to `.env` and set `ACCESS_CODES` (fake codes for local use)
 - Set up or update the database: `uv run alembic upgrade head`
+- Create a demo account (C2C staff): `uv run python -m scripts.create_user`; reset a password with `--reset-password USER_ID`
 - Run the server: `uv run uvicorn app.main:create_app --factory --reload`
-- Demo a fake interview: `uv run python -m scripts.demo_interview` (in-process; add `--url URL --code CODE` for a running server)
+- Demo a fake interview: `uv run python -m scripts.demo_interview` (in-process; add `--url URL --code CODE --user USER_ID` for a running server)
 - Test: `uv run pytest`
 - Lint: `uv run ruff check .`
 - Format: `uv run ruff format .`

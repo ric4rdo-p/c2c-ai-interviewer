@@ -24,13 +24,12 @@ function describe(label: string, count: number) {
 }
 
 type Props = {
-  accessCode: string;
   onContinue: () => void;
 };
 
-export function ResumeCheck({ accessCode, onContinue }: Props) {
+export function ResumeCheck({ onContinue }: Props) {
   const { file, previewUrl, result, busy, error, choose, check } =
-    useResumeCheck(accessCode);
+    useResumeCheck();
   const removed = result
     ? Object.entries(result.removed).sort((a, b) => b[1] - a[1])
     : [];

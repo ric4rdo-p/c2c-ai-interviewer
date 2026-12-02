@@ -20,8 +20,8 @@ def test_upload_returns_only_redacted_text(client):
     assert "<PERSON>" in body["redacted_text"] and body["removed"]["PERSON"] >= 2
 
 
-def test_upload_needs_an_access_code(client):
-    assert upload(client, SOFIA.read_bytes(), headers={"X-Access-Code": "wrong"}).status_code == 401
+def test_upload_needs_a_login(make_client):
+    assert upload(make_client(logged_in=False), SOFIA.read_bytes()).status_code == 401
 
 
 def test_upload_stores_nothing(client):
